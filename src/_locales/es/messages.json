@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Slashtype: expansor de texto y plantillas"
+  },
+  "extDescription": {
+    "message": "Expansor de texto: escribe un /atajo en un campo de texto e inserta tus fragmentos, plantillas y respuestas. En todos tus equipos."
+  },
+  "menuSave": {
+    "message": "Guardar como fragmento de Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: busca tus fragmentos"
+  },
+  "connectTitle": {
+    "message": "Tus fragmentos en cada campo de texto"
+  },
+  "connectLead": {
+    "message": "Escribe un atajo como $1 en cualquier campo de la web y se convierte en el texto completo. Una sola biblioteca, compartida con Slashtype en tus Mac."
+  },
+  "connectButton": {
+    "message": "Conectar tu biblioteca"
+  },
+  "connectFree": {
+    "message": "Gratis hasta 20 fragmentos, sin tarjeta. Te registras o inicias sesión en slashtype.co."
+  },
+  "pairingTitle": {
+    "message": "Termina en la pestaña que se abrió"
+  },
+  "pairingLead": {
+    "message": "Comprueba que el código de allí coincide con este y pulsa «Connect»."
+  },
+  "pairingOpen": {
+    "message": "Abrirla de nuevo"
+  },
+  "pairingCheck": {
+    "message": "Ya lo conecté"
+  },
+  "pairingRestart": {
+    "message": "Empezar con un código nuevo"
+  },
+  "search": {
+    "message": "Busca tus fragmentos"
+  },
+  "addOpen": {
+    "message": "Añadir"
+  },
+  "addOpenTitle": {
+    "message": "Añadir un fragmento"
+  },
+  "snippetsList": {
+    "message": "Fragmentos"
+  },
+  "expandToggle": {
+    "message": "Expandir atajos mientras escribo"
+  },
+  "syncNow": {
+    "message": "Sincronizar"
+  },
+  "editSnippets": {
+    "message": "Editar fragmentos"
+  },
+  "disconnect": {
+    "message": "Desconectar"
+  },
+  "addTitle": {
+    "message": "Añadir un fragmento"
+  },
+  "addKeyword": {
+    "message": "Atajo"
+  },
+  "addName": {
+    "message": "Nombre"
+  },
+  "addOptional": {
+    "message": "(opcional)"
+  },
+  "addNameExample": {
+    "message": "Despedida de correo"
+  },
+  "addText": {
+    "message": "Texto"
+  },
+  "addTextExample": {
+    "message": "Saludos,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "También funcionan las variables: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Guardar fragmento"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "planCount": {
+    "message": "$1 de $2 fragmentos en tu biblioteca gratuita."
+  },
+  "planFull": {
+    "message": "Tu biblioteca gratuita está llena: $1 de $1 fragmentos."
+  },
+  "planUnlimited": {
+    "message": "Ilimitado con Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Fragmentos ilimitados con la biblioteca Personal"
+  },
+  "rateAsk": {
+    "message": "¿Slashtype te ahorra escribir? Una valoración ayuda a otras personas a encontrarlo."
+  },
+  "rateLink": {
+    "message": "Valorarlo en $1"
+  },
+  "rateNo": {
+    "message": "No, gracias"
+  },
+  "syncedNow": {
+    "message": "Sincronizado ahora mismo"
+  },
+  "syncedMinutes": {
+    "message": "Sincronizado hace $1 min"
+  },
+  "syncedHours": {
+    "message": "Sincronizado hace $1 h"
+  },
+  "syncedDays": {
+    "message": "Sincronizado hace $1 d"
+  },
+  "syncing": {
+    "message": "Sincronizando…"
+  },
+  "syncFailed": {
+    "message": "No se pudo sincronizar ahora"
+  },
+  "notSynced": {
+    "message": "Aún sin sincronizar"
+  },
+  "emptyLibrary": {
+    "message": "Tu biblioteca aún no tiene fragmentos. Añade uno y escribe su atajo en cualquier campo de texto."
+  },
+  "addFirst": {
+    "message": "Añade tu primer fragmento"
+  },
+  "noMatch": {
+    "message": "Ningún fragmento coincide."
+  },
+  "needKeyword": {
+    "message": "Dale un atajo, por ejemplo /sig."
+  },
+  "needText": {
+    "message": "Dale el texto que se escribirá."
+  },
+  "saved": {
+    "message": "$1 guardado. Escríbelo en cualquier campo de texto."
+  },
+  "addFullCount": {
+    "message": "Tu biblioteca gratuita está llena ($1 fragmentos)."
+  },
+  "addFull": {
+    "message": "Tu biblioteca gratuita está llena."
+  },
+  "exists": {
+    "message": "Tu biblioteca ya tiene un fragmento para $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype no pudo guardarlo. Inténtalo de nuevo."
+  },
+  "copied": {
+    "message": "$1 copiado. Haz clic en un campo de texto y pégalo."
+  },
+  "clickFirst": {
+    "message": "Haz clic primero en un campo de texto de la página y vuelve a elegir el fragmento."
+  },
+  "couldNotStart": {
+    "message": "Slashtype no pudo iniciarse. Cierra esta ventana e inténtalo de nuevo."
+  },
+  "keyOff": {
+    "message": "Este navegador se desconectó: su clave se desactivó en slashtype.co. Vuelve a conectarlo."
+  },
+  "keyOffShort": {
+    "message": "Este navegador se desconectó: su clave se desactivó en slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype está ocupado un momento. Inténtalo de nuevo en un minuto."
+  },
+  "unreachable": {
+    "message": "No se pudo contactar con Slashtype. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "connectFirst": {
+    "message": "Conecta primero tu biblioteca."
+  }
+}
