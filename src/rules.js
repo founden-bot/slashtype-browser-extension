@@ -1,0 +1,275 @@
+/*
+ * Slashtype for the browser: when a typed keyword expands, and how a snippet's placeholders are filled. The same rules
+ * as the Mac app (mac/Sources/Matcher.swift and Placeholders.swift) and the website (apps/app/src/lib/slashtype/
+ * keywords.ts and placeholders.ts), stated once more here because this file runs inside the browser extension as it is,
+ * with no build step (the content script, the popup and the tests load it).
+ *
+ *   - A keyword expands the moment its last character is typed, when it starts the text or follows a space or
+ *     punctuation, never inside a word or a path ("src/fix", "~/local", "http://x.com/cc").
+ *   - When one keyword is the start of another ("/mo" and "/monitor"), the shorter waits for the next key: a space,
+ *     Return, Tab or punctuation expands it (and stays after the text); a letter or digit goes on towards the longer.
+ *
+ * Placeholders: {clipboard}, {cursor}, {date}, {time}, {datetime}, {day}, {uuid}, with Raycast's attributes
+ * ({date format="yyyy-MM-dd" offset="+3d"}) or Alfred's spelling ({date:short}, {date +1w:dd.MM.yy}). Anything else in
+ * braces types as written.
+ */
+(function (root) {
+  "use strict";
+
+  const LETTERISH = /[\p{L}\p{M}\p{N}]/u;
+  const SPACE = /\s/u;
+  /** Characters that keep a path, an address or a word going: a keyword never starts right after one of them. */
+  const JOINERS = new Set(["/", "\\", ".", ":", "_", "-", "~", "@", "$", "%", "#", "&", "=", "+"]);
+
+  /** Whether a keyword may start right after `previous`. */
+  function startsAfter(previous) {
+    if (SPACE.test(previous)) return true;
+    if (LETTERISH.test(previous)) return false;
+    return !JOINERS.has(previous);
+  }
+
+  /** Whether `character` ends a word, so a keyword waiting for its next key expands. */
+  function ends(character) {
+    if (SPACE.test(character)) return true;
+    if (LETTERISH.test(character)) return false;
+    return !["_", "-", "/"].includes(character);
+  }
+
+  function lastCodePoint(text) {
+    const tail = Array.from(text.slice(-2));
+    return tail[tail.length - 1] || "";
+  }
+
+  /** The library's keywords, ready to match: the keywords, every start of one, and each keyword's last character. */
+  function index(keywords) {
+    const set = new Set();
+    for (const raw of keywords || []) {
+      const keyword = String(raw || "");
+      if (keyword && !SPACE.test(keyword)) set.add(keyword);
+    }
+    const prefixes = new Set();
+    const lastChars = new Set();
+    for (const keyword of set) {
+      const chars = Array.from(keyword);
+      for (let i = 1; i < chars.length; i++) prefixes.add(chars.slice(0, i).join(""));
+      lastChars.add(chars[chars.length - 1]);
+    }
+    const longestFirst = [...set].sort((a, b) => b.length - a.length);
+    return { set, prefixes, lastChars, longestFirst };
+  }
+
+  /** Whether a typed character could finish a keyword or end a waiting one (cheap test before reading the field). */
+  function mayExpand(idx, character) {
+    return idx.set.size > 0 && (idx.lastChars.has(character) || ends(character));
+  }
+
+  /**
+   * What to expand, given the text before the caret (ending with the character just typed). `atStart` says whether
+   * that text begins where the field (or the block) begins. Answers { keyword, start, end, after }: replace
+   * text[start, end) with the snippet; `after` is the character that ended a waiting keyword, which stays after it.
+   */
+  function match(idx, text, atStart) {
+    if (!text || idx.set.size === 0) return null;
+    const boundaryAt = (source, start) => (start === 0 ? atStart : startsAfter(lastCodePoint(source.slice(0, start))));
+    for (const keyword of idx.longestFirst) {
+      if (idx.prefixes.has(keyword)) continue;
+      if (text.endsWith(keyword) && boundaryAt(text, text.length - keyword.length)) {
+        return { keyword, start: text.length - keyword.length, end: text.length, after: "" };
+      }
+    }
+    const typed = lastCodePoint(text);
+    if (!ends(typed)) return null;
+    const head = text.slice(0, text.length - typed.length);
+    for (const keyword of idx.longestFirst) {
+      if (!idx.prefixes.has(keyword)) continue;
+      if (head.endsWith(keyword) && boundaryAt(head, head.length - keyword.length)) {
+        return { keyword, start: head.length - keyword.length, end: head.length, after: typed };
+      }
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // Placeholders
+  // ---------------------------------------------------------------------------------------------------------------
+
+  const NAMES = "clipboard|cursor|datetime|date|time|day|uuid";
+  const TOKEN = new RegExp(
+    `(?<!\\{)\\{(${NAMES})((?:\\s+[+-]\\d+[mhdwMy])*)(?::([^{}\\n]+))?((?:\\s+[a-z]+=(?:"[^"\\n]*"|[^\\s"{}]+))*)\\s*\\}(?!\\})`,
+    "g",
+  );
+  const ATTRIBUTE = /([a-z]+)=(?:"([^"\n]*)"|([^\s"{}]+))/g;
+  const OFFSET = /([+-])(\d+)([mhdwMy])/g;
+  const STYLES = ["short", "medium", "long", "full"];
+  const CURSOR = "\u0000cursor\u0000";
+
+  function parts(match) {
+    const name = match[1];
+    const offsets = match[2] || "";
+    const colon = match[3] === undefined ? undefined : match[3].trim();
+    const attributes = {};
+    for (const a of (match[4] || "").matchAll(ATTRIBUTE)) attributes[a[1]] = a[2] ?? a[3] ?? "";
+    const isDate = ["date", "time", "datetime", "day"].includes(name);
+    const keys = Object.keys(attributes);
+    let filled = true;
+    if (!isDate && (offsets.trim() || colon !== undefined || keys.length > 0)) filled = false;
+    if (keys.some((k) => k !== "format" && k !== "offset")) filled = false;
+    if (colon !== undefined && attributes.format !== undefined) filled = false;
+    return { name, offsets, colon, attributes, filled };
+  }
+
+  /** Whether the text holds a {clipboard} Slashtype fills (so the clipboard is read only when it is needed). */
+  function needsClipboard(text) {
+    if (!text || !text.includes("{clipboard")) return false;
+    for (const m of text.matchAll(TOKEN)) {
+      const p = parts(m);
+      if (p.filled && p.name === "clipboard") return true;
+    }
+    return false;
+  }
+
+  function addMonths(date, months) {
+    const day = date.getDate();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + months);
+    const last = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+    date.setDate(Math.min(day, last));
+  }
+
+  function shift(now, terms) {
+    const date = new Date(now.getTime());
+    for (const t of terms.matchAll(OFFSET)) {
+      const n = (t[1] === "-" ? -1 : 1) * Number(t[2]);
+      switch (t[3]) {
+        case "m": date.setMinutes(date.getMinutes() + n); break;
+        case "h": date.setHours(date.getHours() + n); break;
+        case "d": date.setDate(date.getDate() + n); break;
+        case "w": date.setDate(date.getDate() + 7 * n); break;
+        case "M": addMonths(date, n); break;
+        default: addMonths(date, 12 * n);
+      }
+    }
+    return date;
+  }
+
+  const pad = (n, width) => String(n).padStart(width, "0");
+
+  /** A date in a Unicode pattern (the patterns macOS, Raycast and Alfred use): yyyy-MM-dd, d MMM, HH:mm, EEEE ... */
+  function formatPattern(date, pattern, locale) {
+    const name = (options) => new Intl.DateTimeFormat(locale, options).format(date);
+    const part = (options, type) => new Intl.DateTimeFormat(locale, options).formatToParts(date).find((p) => p.type === type)?.value ?? "";
+    let out = "";
+    for (let i = 0; i < pattern.length; ) {
+      const c = pattern[i];
+      if (c === "'") {
+        if (pattern[i + 1] === "'") { out += "'"; i += 2; continue; }
+        const close = pattern.indexOf("'", i + 1);
+        out += close < 0 ? pattern.slice(i + 1) : pattern.slice(i + 1, close);
+        i = close < 0 ? pattern.length : close + 1;
+        continue;
+      }
+      if (!/[A-Za-z]/.test(c)) { out += c; i++; continue; }
+      let n = 1;
+      while (pattern[i + n] === c) n++;
+      i += n;
+      const h = date.getHours();
+      switch (c) {
+        case "G": out += n >= 4 ? "Anno Domini" : "AD"; break;
+        case "y": case "Y": case "u": out += n === 2 ? pad(date.getFullYear() % 100, 2) : pad(date.getFullYear(), n); break;
+        case "M": case "L":
+          out += n === 1 ? String(date.getMonth() + 1) : n === 2 ? pad(date.getMonth() + 1, 2)
+            : name({ month: n === 3 ? "short" : n === 4 ? "long" : "narrow" });
+          break;
+        case "d": out += pad(date.getDate(), n); break;
+        case "D": {
+          const start = new Date(date.getFullYear(), 0, 0);
+          out += pad(Math.floor((date - start) / 86400000), n);
+          break;
+        }
+        case "E": case "e": case "c":
+          if ((c === "e" || c === "c") && n <= 2) { out += pad(date.getDay() + 1, n); break; }
+          out += name({ weekday: n === 4 ? "long" : n >= 5 ? "narrow" : "short" });
+          break;
+        case "a": case "b": case "B": out += part({ hour: "numeric", hour12: true }, "dayPeriod") || (h < 12 ? "AM" : "PM"); break;
+        case "h": out += pad(h % 12 === 0 ? 12 : h % 12, n); break;
+        case "H": out += pad(h, n); break;
+        case "k": out += pad(h === 0 ? 24 : h, n); break;
+        case "K": out += pad(h % 12, n); break;
+        case "m": out += pad(date.getMinutes(), n); break;
+        case "s": out += pad(date.getSeconds(), n); break;
+        case "S": out += pad(date.getMilliseconds(), 3).slice(0, n).padEnd(n, "0"); break;
+        case "z": case "v": case "V": case "O":
+          out += part({ timeZoneName: n >= 4 ? "long" : "short" }, "timeZoneName");
+          break;
+        case "Z": case "x": case "X": {
+          const offset = -date.getTimezoneOffset();
+          const sign = offset >= 0 ? "+" : "-";
+          const abs = Math.abs(offset);
+          out += `${sign}${pad(Math.floor(abs / 60), 2)}${n >= 3 && c !== "Z" ? ":" : ""}${pad(abs % 60, 2)}`;
+          break;
+        }
+        default: out += c.repeat(n);
+      }
+    }
+    return out;
+  }
+
+  function uuid() {
+    if (root.crypto?.randomUUID) return root.crypto.randomUUID();
+    const b = root.crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+    return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+  }
+
+  function valueOf(match, now, clipboard, locale) {
+    const p = parts(match);
+    if (!p.filled) return null;
+    if (p.name === "clipboard") return clipboard || "";
+    if (p.name === "cursor") return CURSOR;
+    if (p.name === "uuid") return uuid().toUpperCase();
+    const moment = shift(now, `${p.offsets} ${p.attributes.offset ?? ""}`);
+    const pattern = p.attributes.format ?? (p.colon !== undefined && !STYLES.includes(p.colon) ? p.colon : undefined);
+    if (pattern) return formatPattern(moment, pattern, locale);
+    if (p.name === "day") return new Intl.DateTimeFormat(locale, { weekday: "long" }).format(moment);
+    const style = p.colon !== undefined && STYLES.includes(p.colon) ? p.colon : undefined;
+    const options = {};
+    if (p.name !== "time") options.dateStyle = style ?? "medium";
+    if (p.name !== "date") options.timeStyle = style ?? "short";
+    return new Intl.DateTimeFormat(locale, options).format(moment);
+  }
+
+  /**
+   * The snippet's text with its placeholders filled. `cursorAt` is where the first {cursor} leaves the cursor (an index
+   * into `text`), or -1 when it has none.
+   */
+  function fill(text, { now = new Date(), clipboard = "", locale } = {}) {
+    if (!text || !text.includes("{")) return { text: text || "", cursorAt: -1 };
+    let out = "";
+    let last = 0;
+    let cursorAt = -1;
+    for (const m of text.matchAll(TOKEN)) {
+      const value = valueOf(m, now, clipboard, locale);
+      if (value === null) continue;
+      out += text.slice(last, m.index);
+      if (value === CURSOR) {
+        if (cursorAt < 0) cursorAt = out.length;
+      } else {
+        out += value;
+      }
+      last = m.index + m[0].length;
+    }
+    out += text.slice(last);
+    return { text: out, cursorAt };
+  }
+
+  /** How many characters a person sees in `text` (so the cursor moves back by what they see). */
+  function graphemes(text) {
+    if (!text) return 0;
+    if (root.Intl?.Segmenter) return [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text)].length;
+    return Array.from(text).length;
+  }
+
+  root.SlashtypeRules = { startsAfter, ends, index, mayExpand, match, needsClipboard, fill, formatPattern, graphemes };
+})(typeof globalThis !== "undefined" ? globalThis : this);
