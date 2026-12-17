@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Slashtype : raccourcis texte & réponses types"
+  },
+  "extDescription": {
+    "message": "Tapez un /raccourci dans un champ de texte pour insérer vos extraits, modèles et réponses types. La même bibliothèque partout."
+  },
+  "menuSave": {
+    "message": "Enregistrer comme extrait Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype : rechercher vos extraits"
+  },
+  "connectTitle": {
+    "message": "Vos extraits dans chaque champ de texte"
+  },
+  "connectLead": {
+    "message": "Tapez un raccourci comme $1 dans n'importe quel champ sur le web et il devient le texte complet. Une seule bibliothèque, partagée avec Slashtype sur vos Mac."
+  },
+  "connectButton": {
+    "message": "Connecter votre bibliothèque"
+  },
+  "connectFree": {
+    "message": "Gratuit jusqu'à 20 extraits, sans carte. Vous vous inscrivez ou vous connectez sur slashtype.co."
+  },
+  "pairingTitle": {
+    "message": "Terminez dans l'onglet ouvert"
+  },
+  "pairingLead": {
+    "message": "Vérifiez que le code affiché là-bas correspond à celui-ci, puis cliquez sur « Connect »."
+  },
+  "pairingOpen": {
+    "message": "Le rouvrir"
+  },
+  "pairingCheck": {
+    "message": "C'est connecté"
+  },
+  "pairingRestart": {
+    "message": "Recommencer avec un nouveau code"
+  },
+  "search": {
+    "message": "Rechercher vos extraits"
+  },
+  "addOpen": {
+    "message": "Ajouter"
+  },
+  "addOpenTitle": {
+    "message": "Ajouter un extrait"
+  },
+  "snippetsList": {
+    "message": "Extraits"
+  },
+  "expandToggle": {
+    "message": "Développer les raccourcis pendant la frappe"
+  },
+  "syncNow": {
+    "message": "Synchroniser"
+  },
+  "editSnippets": {
+    "message": "Modifier les extraits"
+  },
+  "disconnect": {
+    "message": "Déconnecter"
+  },
+  "addTitle": {
+    "message": "Ajouter un extrait"
+  },
+  "addKeyword": {
+    "message": "Raccourci"
+  },
+  "addName": {
+    "message": "Nom"
+  },
+  "addOptional": {
+    "message": "(facultatif)"
+  },
+  "addNameExample": {
+    "message": "Formule de politesse"
+  },
+  "addText": {
+    "message": "Texte"
+  },
+  "addTextExample": {
+    "message": "Cordialement,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Les variables fonctionnent aussi : {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Enregistrer l'extrait"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "planCount": {
+    "message": "$1 extraits sur $2 dans votre bibliothèque gratuite."
+  },
+  "planFull": {
+    "message": "Votre bibliothèque gratuite est pleine : $1 extraits sur $1."
+  },
+  "planUnlimited": {
+    "message": "Illimité avec Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Extraits illimités avec la bibliothèque Personal"
+  },
+  "rateAsk": {
+    "message": "Slashtype vous fait gagner du temps ? Une note aide d'autres personnes à le trouver."
+  },
+  "rateLink": {
+    "message": "Le noter sur $1"
+  },
+  "rateNo": {
+    "message": "Non merci"
+  },
+  "syncedNow": {
+    "message": "Synchronisé à l'instant"
+  },
+  "syncedMinutes": {
+    "message": "Synchronisé il y a $1 min"
+  },
+  "syncedHours": {
+    "message": "Synchronisé il y a $1 h"
+  },
+  "syncedDays": {
+    "message": "Synchronisé il y a $1 j"
+  },
+  "syncing": {
+    "message": "Synchronisation…"
+  },
+  "syncFailed": {
+    "message": "Synchronisation impossible pour le moment"
+  },
+  "notSynced": {
+    "message": "Pas encore synchronisé"
+  },
+  "emptyLibrary": {
+    "message": "Votre bibliothèque ne contient encore aucun extrait. Ajoutez-en un, puis tapez son raccourci dans un champ de texte."
+  },
+  "addFirst": {
+    "message": "Ajouter votre premier extrait"
+  },
+  "noMatch": {
+    "message": "Aucun extrait ne correspond."
+  },
+  "needKeyword": {
+    "message": "Donnez-lui un raccourci, par exemple /sig."
+  },
+  "needText": {
+    "message": "Donnez-lui le texte à taper."
+  },
+  "saved": {
+    "message": "$1 enregistré. Tapez-le dans n'importe quel champ de texte."
+  },
+  "addFullCount": {
+    "message": "Votre bibliothèque gratuite est pleine ($1 extraits)."
+  },
+  "addFull": {
+    "message": "Votre bibliothèque gratuite est pleine."
+  },
+  "exists": {
+    "message": "Votre bibliothèque a déjà un extrait pour $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype n'a pas pu l'enregistrer. Réessayez."
+  },
+  "copied": {
+    "message": "$1 copié. Cliquez dans un champ de texte et collez-le."
+  },
+  "clickFirst": {
+    "message": "Cliquez d'abord dans un champ de texte de la page, puis choisissez à nouveau l'extrait."
+  },
+  "couldNotStart": {
+    "message": "Slashtype n'a pas pu démarrer. Fermez cette fenêtre et réessayez."
+  },
+  "keyOff": {
+    "message": "Ce navigateur a été déconnecté : sa clé a été désactivée sur slashtype.co. Connectez-le à nouveau."
+  },
+  "keyOffShort": {
+    "message": "Ce navigateur a été déconnecté : sa clé a été désactivée sur slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype est occupé pour un instant. Réessayez dans une minute."
+  },
+  "unreachable": {
+    "message": "Impossible de joindre Slashtype. Vérifiez votre connexion et réessayez."
+  },
+  "connectFirst": {
+    "message": "Connectez d'abord votre bibliothèque."
+  }
+}
