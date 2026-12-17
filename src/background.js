@@ -19,7 +19,7 @@
  * rating there, offering nothing for it; either of its two links puts `rated` and it never asks again.
  */
 const SITE = "https://slashtype.co";
-const STORE = "__STORE__";
+const STORE = "chrome-web-store";
 const SYNC_MINUTES = 30;
 const MENU = "slashtype-save";
 const RATE_AFTER = 20;
