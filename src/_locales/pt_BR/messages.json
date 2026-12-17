@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Slashtype: expansor de texto e atalhos"
+  },
+  "extDescription": {
+    "message": "Expansor de texto: digite um /atalho em um campo de texto e insira seus trechos, modelos e respostas prontas. Em todo aparelho."
+  },
+  "menuSave": {
+    "message": "Salvar como trecho do Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: pesquisar seus trechos"
+  },
+  "connectTitle": {
+    "message": "Seus trechos em qualquer campo de texto"
+  },
+  "connectLead": {
+    "message": "Digite um atalho como $1 em qualquer campo da web e ele vira o texto completo. Uma só biblioteca, compartilhada com o Slashtype nos seus Macs."
+  },
+  "connectButton": {
+    "message": "Conectar sua biblioteca"
+  },
+  "connectFree": {
+    "message": "Grátis para 20 trechos, sem cartão. Você se cadastra ou entra em slashtype.co."
+  },
+  "pairingTitle": {
+    "message": "Conclua na aba que abriu"
+  },
+  "pairingLead": {
+    "message": "Confira se o código de lá é igual a este e clique em \"Connect\"."
+  },
+  "pairingOpen": {
+    "message": "Abrir de novo"
+  },
+  "pairingCheck": {
+    "message": "Já conectei"
+  },
+  "pairingRestart": {
+    "message": "Começar com um novo código"
+  },
+  "search": {
+    "message": "Pesquisar seus trechos"
+  },
+  "addOpen": {
+    "message": "Adicionar"
+  },
+  "addOpenTitle": {
+    "message": "Adicionar um trecho"
+  },
+  "snippetsList": {
+    "message": "Trechos"
+  },
+  "expandToggle": {
+    "message": "Expandir atalhos enquanto digito"
+  },
+  "syncNow": {
+    "message": "Sincronizar"
+  },
+  "editSnippets": {
+    "message": "Editar trechos"
+  },
+  "disconnect": {
+    "message": "Desconectar"
+  },
+  "addTitle": {
+    "message": "Adicionar um trecho"
+  },
+  "addKeyword": {
+    "message": "Atalho"
+  },
+  "addName": {
+    "message": "Nome"
+  },
+  "addOptional": {
+    "message": "(opcional)"
+  },
+  "addNameExample": {
+    "message": "Assinatura de e-mail"
+  },
+  "addText": {
+    "message": "Texto"
+  },
+  "addTextExample": {
+    "message": "Abraços,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Variáveis também funcionam: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Salvar trecho"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "planCount": {
+    "message": "$1 de $2 trechos na sua biblioteca grátis."
+  },
+  "planFull": {
+    "message": "Sua biblioteca grátis está cheia: $1 de $1 trechos."
+  },
+  "planUnlimited": {
+    "message": "Ilimitado com o Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Trechos ilimitados com a biblioteca Personal"
+  },
+  "rateAsk": {
+    "message": "O Slashtype está poupando sua digitação? Uma avaliação ajuda outras pessoas a encontrá-lo."
+  },
+  "rateLink": {
+    "message": "Avaliar em $1"
+  },
+  "rateNo": {
+    "message": "Não, obrigado"
+  },
+  "syncedNow": {
+    "message": "Sincronizado agora"
+  },
+  "syncedMinutes": {
+    "message": "Sincronizado há $1 min"
+  },
+  "syncedHours": {
+    "message": "Sincronizado há $1 h"
+  },
+  "syncedDays": {
+    "message": "Sincronizado há $1 d"
+  },
+  "syncing": {
+    "message": "Sincronizando…"
+  },
+  "syncFailed": {
+    "message": "Não foi possível sincronizar agora"
+  },
+  "notSynced": {
+    "message": "Ainda não sincronizado"
+  },
+  "emptyLibrary": {
+    "message": "Sua biblioteca ainda não tem trechos. Adicione um e digite o atalho dele em qualquer campo de texto."
+  },
+  "addFirst": {
+    "message": "Adicionar seu primeiro trecho"
+  },
+  "noMatch": {
+    "message": "Nenhum trecho corresponde."
+  },
+  "needKeyword": {
+    "message": "Dê um atalho a ele, como /sig."
+  },
+  "needText": {
+    "message": "Dê a ele o texto a ser digitado."
+  },
+  "saved": {
+    "message": "$1 salvo. Digite-o em qualquer campo de texto."
+  },
+  "addFullCount": {
+    "message": "Sua biblioteca grátis está cheia ($1 trechos)."
+  },
+  "addFull": {
+    "message": "Sua biblioteca grátis está cheia."
+  },
+  "exists": {
+    "message": "Sua biblioteca já tem um trecho para $1."
+  },
+  "couldNotSave": {
+    "message": "O Slashtype não conseguiu salvar. Tente de novo."
+  },
+  "copied": {
+    "message": "$1 copiado. Clique em um campo de texto e cole."
+  },
+  "clickFirst": {
+    "message": "Clique primeiro em um campo de texto da página e escolha o trecho de novo."
+  },
+  "couldNotStart": {
+    "message": "O Slashtype não conseguiu iniciar. Feche esta janela e tente de novo."
+  },
+  "keyOff": {
+    "message": "Este navegador foi desconectado: a chave dele foi desativada em slashtype.co. Conecte-o de novo."
+  },
+  "keyOffShort": {
+    "message": "Este navegador foi desconectado: a chave dele foi desativada em slashtype.co."
+  },
+  "busy": {
+    "message": "O Slashtype está ocupado no momento. Tente de novo em um minuto."
+  },
+  "unreachable": {
+    "message": "Não foi possível falar com o Slashtype. Verifique sua conexão e tente de novo."
+  },
+  "connectFirst": {
+    "message": "Conecte sua biblioteca primeiro."
+  }
+}
