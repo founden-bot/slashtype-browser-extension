@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Slashtype: Text Expander & Snippets"
+  },
+  "extDescription": {
+    "message": "Text expander: type a /keyword in any text box to insert your snippets, templates and canned responses. One library on every device."
+  },
+  "menuSave": {
+    "message": "Save as a Slashtype snippet"
+  },
+  "actionTitle": {
+    "message": "Slashtype: search your snippets"
+  },
+  "connectTitle": {
+    "message": "Your snippets in every text box"
+  },
+  "connectLead": {
+    "message": "Type a keyword such as $1 in any field on the web and it becomes the full text. One library, shared with Slashtype on your Macs."
+  },
+  "connectButton": {
+    "message": "Connect your library"
+  },
+  "connectFree": {
+    "message": "Free for 20 snippets, no card. You sign up or sign in on slashtype.co."
+  },
+  "pairingTitle": {
+    "message": "Finish in the tab that opened"
+  },
+  "pairingLead": {
+    "message": "Check the code there matches this one, then press Connect."
+  },
+  "pairingOpen": {
+    "message": "Open it again"
+  },
+  "pairingCheck": {
+    "message": "I connected it"
+  },
+  "pairingRestart": {
+    "message": "Start with a new code"
+  },
+  "search": {
+    "message": "Search your snippets"
+  },
+  "addOpen": {
+    "message": "Add"
+  },
+  "addOpenTitle": {
+    "message": "Add a snippet"
+  },
+  "snippetsList": {
+    "message": "Snippets"
+  },
+  "expandToggle": {
+    "message": "Expand keywords as I type"
+  },
+  "syncNow": {
+    "message": "Sync now"
+  },
+  "editSnippets": {
+    "message": "Edit snippets"
+  },
+  "disconnect": {
+    "message": "Disconnect"
+  },
+  "addTitle": {
+    "message": "Add a snippet"
+  },
+  "addKeyword": {
+    "message": "Keyword"
+  },
+  "addName": {
+    "message": "Name"
+  },
+  "addOptional": {
+    "message": "(optional)"
+  },
+  "addNameExample": {
+    "message": "Email sign-off"
+  },
+  "addText": {
+    "message": "Text"
+  },
+  "addTextExample": {
+    "message": "Best,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Placeholders work too: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Save snippet"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "planCount": {
+    "message": "$1 of $2 snippets in your free library."
+  },
+  "planFull": {
+    "message": "Your free library is full: $1 of $1 snippets."
+  },
+  "planUnlimited": {
+    "message": "Unlimited with Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Get unlimited snippets with the Personal library"
+  },
+  "rateAsk": {
+    "message": "Is Slashtype saving you typing? A rating helps other people find it."
+  },
+  "rateLink": {
+    "message": "Rate it on $1"
+  },
+  "rateNo": {
+    "message": "No thanks"
+  },
+  "syncedNow": {
+    "message": "Synced just now"
+  },
+  "syncedMinutes": {
+    "message": "Synced $1 min ago"
+  },
+  "syncedHours": {
+    "message": "Synced $1 h ago"
+  },
+  "syncedDays": {
+    "message": "Synced $1 d ago"
+  },
+  "syncing": {
+    "message": "Syncing..."
+  },
+  "syncFailed": {
+    "message": "Could not sync just now"
+  },
+  "notSynced": {
+    "message": "Not synced yet"
+  },
+  "emptyLibrary": {
+    "message": "Your library has no snippets yet. Add one, then type its keyword in any text box."
+  },
+  "addFirst": {
+    "message": "Add your first snippet"
+  },
+  "noMatch": {
+    "message": "No snippet matches that."
+  },
+  "needKeyword": {
+    "message": "Give it a keyword, such as /sig."
+  },
+  "needText": {
+    "message": "Give it the text to type."
+  },
+  "saved": {
+    "message": "Saved $1. Type it in any text box."
+  },
+  "addFullCount": {
+    "message": "Your free library is full ($1 snippets)."
+  },
+  "addFull": {
+    "message": "Your free library is full."
+  },
+  "exists": {
+    "message": "Your library already has a snippet for $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype could not save it. Try again."
+  },
+  "copied": {
+    "message": "Copied $1. Click in a text box and paste it."
+  },
+  "clickFirst": {
+    "message": "Click in a text box on the page first, then choose the snippet again."
+  },
+  "couldNotStart": {
+    "message": "Slashtype could not start. Close this window and try again."
+  },
+  "keyOff": {
+    "message": "This browser was disconnected: its key was turned off on slashtype.co. Connect it again."
+  },
+  "keyOffShort": {
+    "message": "This browser was disconnected: its key was turned off on slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype is busy for a moment. Try again in a minute."
+  },
+  "unreachable": {
+    "message": "Could not reach Slashtype. Check your connection and try again."
+  },
+  "connectFirst": {
+    "message": "Connect your library first."
+  }
+}
