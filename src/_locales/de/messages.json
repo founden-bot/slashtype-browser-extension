@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "Slashtype: Textbausteine & Text Expander"
+  },
+  "extDescription": {
+    "message": "Textbausteine per Kürzel: Tippe ein /Kürzel in ein Textfeld und erhalte deinen Baustein, deine Vorlage oder Antwort. Überall gleich."
+  },
+  "menuSave": {
+    "message": "Als Slashtype-Textbaustein speichern"
+  },
+  "actionTitle": {
+    "message": "Slashtype: Textbausteine durchsuchen"
+  },
+  "connectTitle": {
+    "message": "Deine Textbausteine in jedem Textfeld"
+  },
+  "connectLead": {
+    "message": "Tippe ein Kürzel wie $1 in ein beliebiges Feld im Web, und es wird zum vollständigen Text. Eine Bibliothek, geteilt mit Slashtype auf deinen Macs."
+  },
+  "connectButton": {
+    "message": "Bibliothek verbinden"
+  },
+  "connectFree": {
+    "message": "Kostenlos für 20 Textbausteine, ohne Karte. Du registrierst dich oder meldest dich auf slashtype.co an."
+  },
+  "pairingTitle": {
+    "message": "Im geöffneten Tab abschließen"
+  },
+  "pairingLead": {
+    "message": "Prüfe, ob der Code dort mit diesem übereinstimmt, und klicke dann auf „Connect“."
+  },
+  "pairingOpen": {
+    "message": "Erneut öffnen"
+  },
+  "pairingCheck": {
+    "message": "Ich habe verbunden"
+  },
+  "pairingRestart": {
+    "message": "Mit neuem Code beginnen"
+  },
+  "search": {
+    "message": "Textbausteine durchsuchen"
+  },
+  "addOpen": {
+    "message": "Neu"
+  },
+  "addOpenTitle": {
+    "message": "Textbaustein hinzufügen"
+  },
+  "snippetsList": {
+    "message": "Textbausteine"
+  },
+  "expandToggle": {
+    "message": "Kürzel beim Tippen ersetzen"
+  },
+  "syncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "editSnippets": {
+    "message": "Bausteine bearbeiten"
+  },
+  "disconnect": {
+    "message": "Trennen"
+  },
+  "addTitle": {
+    "message": "Textbaustein hinzufügen"
+  },
+  "addKeyword": {
+    "message": "Kürzel"
+  },
+  "addName": {
+    "message": "Name"
+  },
+  "addOptional": {
+    "message": "(optional)"
+  },
+  "addNameExample": {
+    "message": "E-Mail-Grußformel"
+  },
+  "addText": {
+    "message": "Text"
+  },
+  "addTextExample": {
+    "message": "Viele Grüße\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Platzhalter funktionieren auch: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Baustein speichern"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "planCount": {
+    "message": "$1 von $2 Textbausteinen in deiner kostenlosen Bibliothek."
+  },
+  "planFull": {
+    "message": "Deine kostenlose Bibliothek ist voll: $1 von $1 Textbausteinen."
+  },
+  "planUnlimited": {
+    "message": "Unbegrenzt mit Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Unbegrenzte Textbausteine mit der Personal-Bibliothek"
+  },
+  "rateAsk": {
+    "message": "Spart dir Slashtype Tipparbeit? Eine Bewertung hilft anderen, es zu finden."
+  },
+  "rateLink": {
+    "message": "Auf $1 bewerten"
+  },
+  "rateNo": {
+    "message": "Nein danke"
+  },
+  "syncedNow": {
+    "message": "Gerade synchronisiert"
+  },
+  "syncedMinutes": {
+    "message": "Vor $1 Min. synchronisiert"
+  },
+  "syncedHours": {
+    "message": "Vor $1 Std. synchronisiert"
+  },
+  "syncedDays": {
+    "message": "Vor $1 Tg. synchronisiert"
+  },
+  "syncing": {
+    "message": "Wird synchronisiert …"
+  },
+  "syncFailed": {
+    "message": "Synchronisieren gerade nicht möglich"
+  },
+  "notSynced": {
+    "message": "Noch nicht synchronisiert"
+  },
+  "emptyLibrary": {
+    "message": "Deine Bibliothek hat noch keine Textbausteine. Füge einen hinzu und tippe dann sein Kürzel in ein Textfeld."
+  },
+  "addFirst": {
+    "message": "Ersten Textbaustein hinzufügen"
+  },
+  "noMatch": {
+    "message": "Kein Textbaustein passt dazu."
+  },
+  "needKeyword": {
+    "message": "Gib ihm ein Kürzel, zum Beispiel /sig."
+  },
+  "needText": {
+    "message": "Gib ihm den Text, der getippt werden soll."
+  },
+  "saved": {
+    "message": "$1 gespeichert. Tippe es in ein beliebiges Textfeld."
+  },
+  "addFullCount": {
+    "message": "Deine kostenlose Bibliothek ist voll ($1 Textbausteine)."
+  },
+  "addFull": {
+    "message": "Deine kostenlose Bibliothek ist voll."
+  },
+  "exists": {
+    "message": "Deine Bibliothek hat schon einen Textbaustein für $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype konnte ihn nicht speichern. Versuche es noch einmal."
+  },
+  "copied": {
+    "message": "$1 kopiert. Klicke in ein Textfeld und füge es ein."
+  },
+  "clickFirst": {
+    "message": "Klicke zuerst in ein Textfeld auf der Seite und wähle den Textbaustein dann erneut."
+  },
+  "couldNotStart": {
+    "message": "Slashtype konnte nicht starten. Schließe dieses Fenster und versuche es erneut."
+  },
+  "keyOff": {
+    "message": "Dieser Browser wurde getrennt: Sein Schlüssel wurde auf slashtype.co deaktiviert. Verbinde ihn erneut."
+  },
+  "keyOffShort": {
+    "message": "Dieser Browser wurde getrennt: Sein Schlüssel wurde auf slashtype.co deaktiviert."
+  },
+  "busy": {
+    "message": "Slashtype ist gerade ausgelastet. Versuche es in einer Minute erneut."
+  },
+  "unreachable": {
+    "message": "Slashtype ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
+  },
+  "connectFirst": {
+    "message": "Verbinde zuerst deine Bibliothek."
+  }
+}
