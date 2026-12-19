@@ -47,7 +47,7 @@ MIT
 
 Use this extension alongside **Slashtype 0.3.3** on macOS (Apple Silicon + Intel, macOS 13+, notarized) to sync one snippet library across up to 5 Macs ($39 once for life, no subscription, or included on Setapp) or up to 25 team Macs ($240/year flat):
 
-- **Direct DMG (v0.3.3):** [Slashtype-0.3.3.dmg](https://slashtype.co/download/Slashtype-0.3.3.dmg)
+- **Direct DMG (v0.3.3):** [Slashtype-0.3.3.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-slashtype-browser-extension)
 - **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
 - **Setapp:** [slashtype.co/setapp](https://slashtype.co/setapp)
 - **Localized TextExpander Switcher Guides:** [English](https://slashtype.co/textexpander-alternative) | [Deutsch](https://slashtype.co/de/textexpander-alternative-mac) | [Français](https://slashtype.co/fr/alternative-textexpander-mac) | [Español](https://slashtype.co/es/alternativa-textexpander-mac) | [Nederlands](https://slashtype.co/nl/textexpander-alternatief-mac) | [日本語](https://slashtype.co/ja/textexpander-mac)
