@@ -8,7 +8,7 @@
 - **Firefox Add-ons (AMO):** [Install Slashtype on Firefox](https://addons.mozilla.org/addon/slashtype-text-expander/)
 - **macOS Native App (works inside Chrome, Arc, Brave, Safari, Terminal, VS Code & Slack — no Chrome extension needed):**
   - [Download notarized Mac app (.dmg)](https://slashtype.co/download/Slashtype.dmg?utm_source=github)
-  - [Install via Setapp (Membership & Single App)](https://go.setapp.com/stp1703?refAppID=2256)
+  - [Compare Setapp (3 Macs) and direct (5 Macs)](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions)
   - Homebrew: `brew install --cask founden-bot/slashtype/slashtype`
 - **Raycast & Alfred:** [Official Raycast Store Extension](https://www.raycast.com/slashtype/slashtype) · [Official Alfred 5 Workflow](https://github.com/founden-bot/alfred-slashtype)
 
@@ -31,7 +31,7 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 ## Pricing
 
 - **Free:** Up to 20 snippets on 1 Mac + unlimited browser extensions, no trial timer.
-- **Personal:** **$39 once for life** (no subscription; or $24/yr / $3/mo) for unlimited snippets across up to 5 Macs — also included on [Setapp](https://go.setapp.com/stp1703?refAppID=2256).
+- **Personal:** **$39 once for life** (no subscription; or $24/yr / $3/mo) for unlimited snippets across up to 5 Macs. For up to 3 Macs, you can also buy the app separately on [Setapp](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions).
 - **Team:** **$240/year flat** (or $29/mo) for up to 25 team Macs, zero per-seat fees. See [slashtype.co/pricing](https://slashtype.co/pricing?utm_source=github).
 
 ## Free Tools for Switchers
@@ -45,9 +45,9 @@ MIT
 
 ## Pair with Slashtype for macOS (Native Swift Desktop App)
 
-Use this extension alongside **Slashtype** on macOS (Apple Silicon + Intel, macOS 13+, notarized) to sync one snippet library across up to 5 Macs ($39 once for life, no subscription, or included on Setapp) or up to 25 team Macs ($240/year flat):
+Use this extension alongside **Slashtype** on macOS (Apple Silicon + Intel, macOS 13+, notarized) to sync one snippet library across up to 5 Macs ($39 once for life, no subscription) or up to 25 team Macs ($240/year flat):
 
 - **Direct DMG:** [Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-slashtype-browser-extension)
 - **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
-- **Setapp:** [slashtype.co/setapp](https://slashtype.co/setapp)
+- **Setapp:** [slashtype.co/setapp](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions)
 - **Localized TextExpander Switcher Guides:** [English](https://slashtype.co/textexpander-alternative) | [Deutsch](https://slashtype.co/de/textexpander-alternative-mac) | [Français](https://slashtype.co/fr/alternative-textexpander-mac) | [Español](https://slashtype.co/es/alternativa-textexpander-mac) | [Nederlands](https://slashtype.co/nl/textexpander-alternatief-mac) | [日本語](https://slashtype.co/ja/textexpander-mac)
