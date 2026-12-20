@@ -20,7 +20,7 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 2. Open `chrome://extensions` (or `brave://extensions`), enable **Developer mode**, click **Load unpacked**, and select the `src/` folder.
 3. Click the Slashtype toolbar icon to connect your free library (20 snippets, no card) or import your existing TextExpander CSV, Raycast JSON, Alfred `.alfredsnippets`, Espanso YAML, or aText CSV at [slashtype.co/app/import](https://slashtype.co/app/import?utm_source=github).
 
-> **On macOS?** You don't need any browser extension in Chrome, Arc, Brave, or Safari — the native ~570 KB Swift Mac app expands `/keywords` system-wide across every browser and desktop app with zero browser memory overhead.
+> **On macOS?** You don't need any browser extension in Chrome, Arc, Brave, or Safari — the native Swift Mac app expands `/keywords` system-wide across every browser and desktop app with zero browser memory overhead.
 
 ## Privacy & Permissions
 
@@ -43,11 +43,11 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 
 MIT
 
-## Pair with Slashtype 0.3.4 for macOS (Native Swift Desktop App)
+## Pair with Slashtype for macOS (Native Swift Desktop App)
 
-Use this extension alongside **Slashtype 0.3.4** on macOS (Apple Silicon + Intel, macOS 13+, notarized) to sync one snippet library across up to 5 Macs ($39 once for life, no subscription, or included on Setapp) or up to 25 team Macs ($240/year flat):
+Use this extension alongside **Slashtype** on macOS (Apple Silicon + Intel, macOS 13+, notarized) to sync one snippet library across up to 5 Macs ($39 once for life, no subscription, or included on Setapp) or up to 25 team Macs ($240/year flat):
 
-- **Direct DMG (v0.3.4):** [Slashtype-0.3.4.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-slashtype-browser-extension)
+- **Direct DMG:** [Slashtype.dmg](https://slashtype.co/download/Slashtype.dmg?utm_source=github-slashtype-browser-extension)
 - **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
 - **Setapp:** [slashtype.co/setapp](https://slashtype.co/setapp)
 - **Localized TextExpander Switcher Guides:** [English](https://slashtype.co/textexpander-alternative) | [Deutsch](https://slashtype.co/de/textexpander-alternative-mac) | [Français](https://slashtype.co/fr/alternative-textexpander-mac) | [Español](https://slashtype.co/es/alternativa-textexpander-mac) | [Nederlands](https://slashtype.co/nl/textexpander-alternatief-mac) | [日本語](https://slashtype.co/ja/textexpander-mac)
