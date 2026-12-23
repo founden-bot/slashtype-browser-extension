@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Template Teks & Text Expander - Slashtype"
+  },
+  "extDescription": {
+    "message": "Pintasan teks: ketik /pintasan di kolom teks mana pun, langsung jadi template, balasan, atau teks lengkap Anda. Tanpa akun."
+  },
+  "menuSave": {
+    "message": "Simpan sebagai template Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: cari template Anda"
+  },
+  "connectButton": {
+    "message": "Hubungkan pustaka"
+  },
+  "pairingTitle": {
+    "message": "Selesaikan di tab yang terbuka"
+  },
+  "pairingLead": {
+    "message": "Pastikan kode di sana sama dengan kode ini, lalu klik \"Connect\"."
+  },
+  "pairingOpen": {
+    "message": "Buka lagi"
+  },
+  "pairingCheck": {
+    "message": "Sudah saya hubungkan"
+  },
+  "pairingRestart": {
+    "message": "Mulai dengan kode baru"
+  },
+  "search": {
+    "message": "Cari template Anda"
+  },
+  "addOpen": {
+    "message": "Tambah"
+  },
+  "addOpenTitle": {
+    "message": "Tambah template"
+  },
+  "snippetsList": {
+    "message": "Template"
+  },
+  "expandToggle": {
+    "message": "Ganti pintasan saat saya mengetik"
+  },
+  "syncNow": {
+    "message": "Sinkronkan sekarang"
+  },
+  "editSnippets": {
+    "message": "Edit template"
+  },
+  "disconnect": {
+    "message": "Putuskan"
+  },
+  "addTitle": {
+    "message": "Tambah template"
+  },
+  "addKeyword": {
+    "message": "Pintasan"
+  },
+  "addName": {
+    "message": "Nama"
+  },
+  "addOptional": {
+    "message": "(opsional)"
+  },
+  "addNameExample": {
+    "message": "Penutup email"
+  },
+  "addText": {
+    "message": "Teks"
+  },
+  "addTextExample": {
+    "message": "Salam,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Bisa juga memakai variabel: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Simpan template"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "planCount": {
+    "message": "$1 dari $2 template gratis."
+  },
+  "planFull": {
+    "message": "Semua $1 template gratis sudah terpakai."
+  },
+  "planUnlimited": {
+    "message": "Tanpa batas dengan Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Dapatkan template tanpa batas dengan pustaka Personal"
+  },
+  "rateAsk": {
+    "message": "Apakah Slashtype menghemat waktu mengetik Anda? Rating Anda membantu orang lain menemukannya."
+  },
+  "rateLink": {
+    "message": "Beri rating di $1"
+  },
+  "rateNo": {
+    "message": "Tidak, terima kasih"
+  },
+  "syncedNow": {
+    "message": "Baru saja disinkronkan"
+  },
+  "syncedMinutes": {
+    "message": "Disinkronkan $1 mnt lalu"
+  },
+  "syncedHours": {
+    "message": "Disinkronkan $1 jam lalu"
+  },
+  "syncedDays": {
+    "message": "Disinkronkan $1 hari lalu"
+  },
+  "syncing": {
+    "message": "Menyinkronkan..."
+  },
+  "syncFailed": {
+    "message": "Belum bisa disinkronkan saat ini"
+  },
+  "notSynced": {
+    "message": "Belum disinkronkan"
+  },
+  "emptyLibrary": {
+    "message": "Belum ada template. Tambahkan satu, lalu ketik pintasannya di kolom teks mana pun."
+  },
+  "addFirst": {
+    "message": "Tambahkan template pertama Anda"
+  },
+  "noMatch": {
+    "message": "Tidak ada template yang cocok."
+  },
+  "needKeyword": {
+    "message": "Isi pintasannya, misalnya /alamat."
+  },
+  "needText": {
+    "message": "Isi teks yang akan diketikkan."
+  },
+  "saved": {
+    "message": "$1 tersimpan. Ketik di kolom teks mana pun."
+  },
+  "addFullCount": {
+    "message": "Semua $1 template gratis sudah terpakai."
+  },
+  "addFull": {
+    "message": "Semua template gratis Anda sudah terpakai."
+  },
+  "exists": {
+    "message": "Anda sudah punya template untuk $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype tidak dapat menyimpannya. Coba lagi."
+  },
+  "copied": {
+    "message": "$1 disalin. Klik di kolom teks, lalu tempelkan."
+  },
+  "clickFirst": {
+    "message": "Klik dulu di kolom teks pada halaman, lalu pilih templatenya lagi."
+  },
+  "couldNotStart": {
+    "message": "Slashtype tidak dapat dimulai. Tutup jendela ini, lalu coba lagi."
+  },
+  "keyOff": {
+    "message": "Browser ini terputus: kuncinya dinonaktifkan di slashtype.co. Hubungkan lagi."
+  },
+  "keyOffShort": {
+    "message": "Browser ini terputus: kuncinya dinonaktifkan di slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype sedang sibuk. Coba lagi dalam satu menit."
+  },
+  "unreachable": {
+    "message": "Tidak dapat terhubung ke Slashtype. Periksa koneksi Anda, lalu coba lagi."
+  },
+  "change": {
+    "message": "Ubah"
+  },
+  "changeTitle": {
+    "message": "Ubah template ini"
+  },
+  "delete": {
+    "message": "Hapus template ini"
+  },
+  "deleted": {
+    "message": "$1 dihapus."
+  },
+  "keywordSpaces": {
+    "message": "Pintasan tidak boleh berisi spasi."
+  },
+  "offerToggle": {
+    "message": "Tampilkan template yang cocok saat saya mengetik pintasan"
+  },
+  "ownNote": {
+    "message": "Template Anda hanya tersimpan di browser ini. Hubungkan pustaka Slashtype gratis agar template Anda juga ada di perangkat lain."
+  },
+  "starter1Keyword": {
+    "message": "/tgl"
+  },
+  "starter1Name": {
+    "message": "Tanggal hari ini"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/makasih"
+  },
+  "starter2Name": {
+    "message": "Terima kasih, balasan menyusul"
+  },
+  "starter2Text": {
+    "message": "Terima kasih atas pesan Anda. Akan saya cek dan saya balas dalam satu hari kerja."
+  },
+  "starter3Keyword": {
+    "message": "/salam"
+  },
+  "starter3Name": {
+    "message": "Penutup, kursor menunggu nama Anda"
+  },
+  "starter3Text": {
+    "message": "Salam hormat,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Ketik $1 di kotak ini"
+  },
+  "welcomeBox": {
+    "message": "Coba di sini"
+  },
+  "welcomeDone": {
+    "message": "Semudah itu. Cara kerjanya sama di kolom teks situs web yang Anda gunakan."
+  },
+  "welcomeMore": {
+    "message": "Dua lagi untuk dicoba: $1 dan $2."
+  },
+  "welcomeOwn": {
+    "message": "Buat template sendiri"
+  },
+  "welcomeOwnExample": {
+    "message": "Alamat, balasan yang sering dikirim, tautan..."
+  },
+  "welcomeKnow": {
+    "message": "Perlu diketahui"
+  },
+  "welcomeReload": {
+    "message": "Halaman yang sudah terbuka sebelumnya perlu dimuat ulang sekali agar pintasan Anda berfungsi di sana."
+  },
+  "welcomeToolbar": {
+    "message": "Lewat tombol Slashtype di toolbar browser, Anda bisa mencari, menambah, dan mengubah template. Mungkin tersembunyi di balik ikon puzzle."
+  },
+  "welcomePrivate": {
+    "message": "Template Anda tetap di browser ini sampai Anda menghubungkan pustaka. Apa yang Anda ketik di situs web tidak pernah disimpan atau dikirim."
+  },
+  "welcomeConnect": {
+    "message": "Sudah memakai Slashtype, atau ingin template ini di perangkat Anda yang lain?"
+  },
+  "locale": {
+    "message": "id"
+  }
+}

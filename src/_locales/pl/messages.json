@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Skróty tekstowe i szablony - Slashtype"
+  },
+  "extDescription": {
+    "message": "Autotekst w przeglądarce: wpisz /skrót w polu tekstowym, a wstawi się szablon wiadomości lub gotowa odpowiedź. Bez konta."
+  },
+  "menuSave": {
+    "message": "Zapisz jako szablon Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: szukaj w szablonach"
+  },
+  "connectButton": {
+    "message": "Połącz bibliotekę"
+  },
+  "pairingTitle": {
+    "message": "Dokończ w karcie, która się otworzyła"
+  },
+  "pairingLead": {
+    "message": "Sprawdź, czy kod w tamtej karcie jest taki sam jak ten, i kliknij „Connect”."
+  },
+  "pairingOpen": {
+    "message": "Otwórz ponownie"
+  },
+  "pairingCheck": {
+    "message": "Już połączono"
+  },
+  "pairingRestart": {
+    "message": "Zacznij od nowego kodu"
+  },
+  "search": {
+    "message": "Szukaj w szablonach"
+  },
+  "addOpen": {
+    "message": "Dodaj"
+  },
+  "addOpenTitle": {
+    "message": "Dodaj szablon"
+  },
+  "snippetsList": {
+    "message": "Szablony"
+  },
+  "expandToggle": {
+    "message": "Zamieniaj skróty na tekst, gdy piszę"
+  },
+  "syncNow": {
+    "message": "Synchronizuj"
+  },
+  "editSnippets": {
+    "message": "Edytuj szablony"
+  },
+  "disconnect": {
+    "message": "Odłącz"
+  },
+  "addTitle": {
+    "message": "Dodaj szablon"
+  },
+  "addKeyword": {
+    "message": "Skrót"
+  },
+  "addName": {
+    "message": "Nazwa"
+  },
+  "addOptional": {
+    "message": "(opcjonalnie)"
+  },
+  "addNameExample": {
+    "message": "Zakończenie e-maila"
+  },
+  "addText": {
+    "message": "Tekst"
+  },
+  "addTextExample": {
+    "message": "Pozdrawiam\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Działają też zmienne: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Zapisz szablon"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "planCount": {
+    "message": "Darmowe szablony: $1 z $2."
+  },
+  "planFull": {
+    "message": "Wszystkie darmowe szablony ($1) są już wykorzystane."
+  },
+  "planUnlimited": {
+    "message": "Bez limitu z Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Szablony bez limitu w bibliotece Personal"
+  },
+  "rateAsk": {
+    "message": "Slashtype oszczędza Ci pisania? Twoja ocena pomoże innym go znaleźć."
+  },
+  "rateLink": {
+    "message": "Oceń w $1"
+  },
+  "rateNo": {
+    "message": "Nie, dziękuję"
+  },
+  "syncedNow": {
+    "message": "Zsynchronizowano przed chwilą"
+  },
+  "syncedMinutes": {
+    "message": "Zsynchronizowano $1 min temu"
+  },
+  "syncedHours": {
+    "message": "Zsynchronizowano $1 godz. temu"
+  },
+  "syncedDays": {
+    "message": "Zsynchronizowano $1 d temu"
+  },
+  "syncing": {
+    "message": "Synchronizuję…"
+  },
+  "syncFailed": {
+    "message": "Nie udało się teraz zsynchronizować"
+  },
+  "notSynced": {
+    "message": "Jeszcze nie zsynchronizowano"
+  },
+  "emptyLibrary": {
+    "message": "Nie masz jeszcze szablonów. Dodaj pierwszy, a potem wpisz jego skrót w dowolnym polu tekstowym."
+  },
+  "addFirst": {
+    "message": "Dodaj pierwszy szablon"
+  },
+  "noMatch": {
+    "message": "Żaden szablon nie pasuje."
+  },
+  "needKeyword": {
+    "message": "Podaj skrót, na przykład /podpis."
+  },
+  "needText": {
+    "message": "Podaj tekst do wstawienia."
+  },
+  "saved": {
+    "message": "Zapisano $1. Wpisz ten skrót w dowolnym polu tekstowym."
+  },
+  "addFullCount": {
+    "message": "Wszystkie darmowe szablony ($1) są już wykorzystane."
+  },
+  "addFull": {
+    "message": "Wszystkie darmowe szablony są już wykorzystane."
+  },
+  "exists": {
+    "message": "Masz już szablon ze skrótem $1."
+  },
+  "couldNotSave": {
+    "message": "Nie udało się zapisać szablonu. Spróbuj ponownie."
+  },
+  "copied": {
+    "message": "Skopiowano tekst $1. Kliknij pole tekstowe i wklej go."
+  },
+  "clickFirst": {
+    "message": "Najpierw kliknij pole tekstowe na stronie, a potem wybierz szablon jeszcze raz."
+  },
+  "couldNotStart": {
+    "message": "Nie udało się uruchomić Slashtype. Zamknij to okno i spróbuj ponownie."
+  },
+  "keyOff": {
+    "message": "Ta przeglądarka została odłączona: jej klucz wyłączono na slashtype.co. Połącz ją ponownie."
+  },
+  "keyOffShort": {
+    "message": "Ta przeglądarka została odłączona: jej klucz wyłączono na slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype jest chwilowo przeciążony. Spróbuj ponownie za minutę."
+  },
+  "unreachable": {
+    "message": "Nie można połączyć się ze Slashtype. Sprawdź połączenie z internetem i spróbuj ponownie."
+  },
+  "change": {
+    "message": "Edytuj"
+  },
+  "changeTitle": {
+    "message": "Edytuj ten szablon"
+  },
+  "delete": {
+    "message": "Usuń ten szablon"
+  },
+  "deleted": {
+    "message": "Usunięto $1."
+  },
+  "keywordSpaces": {
+    "message": "Skrót nie może zawierać spacji."
+  },
+  "offerToggle": {
+    "message": "Pokazuj pasujące szablony, gdy wpisuję skrót"
+  },
+  "ownNote": {
+    "message": "Twoje szablony są tylko w tej przeglądarce. Połącz darmową bibliotekę Slashtype, aby mieć je też na innych urządzeniach."
+  },
+  "starter1Keyword": {
+    "message": "/data"
+  },
+  "starter1Name": {
+    "message": "Dzisiejsza data"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/dzieki"
+  },
+  "starter2Name": {
+    "message": "Podziękowanie, odpowiedź wkrótce"
+  },
+  "starter2Text": {
+    "message": "Dziękuję za wiadomość. Zajmę się tym i odpowiem w ciągu jednego dnia roboczego."
+  },
+  "starter3Keyword": {
+    "message": "/pozdr"
+  },
+  "starter3Name": {
+    "message": "Zakończenie, kursor czeka na Twoje imię"
+  },
+  "starter3Text": {
+    "message": "Pozdrawiam serdecznie\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Wpisz $1 w polu poniżej"
+  },
+  "welcomeBox": {
+    "message": "Wypróbuj tutaj"
+  },
+  "welcomeDone": {
+    "message": "Gotowe. Tak samo działa to w polach tekstowych na stronach, z których korzystasz."
+  },
+  "welcomeMore": {
+    "message": "Wypróbuj jeszcze dwa: $1 i $2."
+  },
+  "welcomeOwn": {
+    "message": "Dodaj własny szablon"
+  },
+  "welcomeOwnExample": {
+    "message": "Adres, częsta odpowiedź, link..."
+  },
+  "welcomeKnow": {
+    "message": "Warto wiedzieć"
+  },
+  "welcomeReload": {
+    "message": "Strony, które były już otwarte, trzeba raz odświeżyć, żeby skróty na nich działały."
+  },
+  "welcomeToolbar": {
+    "message": "Przyciskiem Slashtype na pasku narzędzi wyszukasz, dodasz i zmienisz szablony. Może być ukryty pod ikoną puzzla."
+  },
+  "welcomePrivate": {
+    "message": "Szablony zostają w tej przeglądarce, dopóki nie połączysz biblioteki. To, co piszesz na stronach, nigdy nie jest zapisywane ani wysyłane."
+  },
+  "welcomeConnect": {
+    "message": "Używasz już Slashtype albo chcesz mieć te szablony na innych urządzeniach?"
+  },
+  "locale": {
+    "message": "pl"
+  }
+}

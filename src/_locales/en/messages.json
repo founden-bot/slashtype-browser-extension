@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Slashtype: Text Expander & Snippets"
+    "message": "Text Expander & Snippets - Slashtype"
   },
   "extDescription": {
     "message": "Text expander: type a /keyword in any text box to insert your snippets, templates and canned responses. No account needed."
@@ -256,5 +256,8 @@
   },
   "welcomeConnect": {
     "message": "Already use Slashtype, or want these snippets on your other devices?"
+  },
+  "locale": {
+    "message": "en"
   }
 }

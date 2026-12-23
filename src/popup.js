@@ -120,9 +120,11 @@
       li.setAttribute("aria-selected", String(i === selected));
       const kw = document.createElement("span");
       kw.className = "kw";
+      kw.dir = "auto";
       kw.textContent = s.keyword;
       const what = document.createElement("span");
       what.className = "what";
+      what.dir = "auto";
       what.textContent = s.name || oneLine(s.text);
       li.append(kw, what);
       if (s.here) {

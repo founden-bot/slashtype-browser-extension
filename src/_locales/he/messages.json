@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "קיצורי טקסט ותבניות הודעות - Slashtype"
+  },
+  "extDescription": {
+    "message": "קיצורי טקסט ותבניות: מקלידים /קיצור בכל תיבת טקסט, ובמקומו מופיעה התבנית, התשובה או החתימה ששמרתם. לא צריך חשבון."
+  },
+  "menuSave": {
+    "message": "שמירה כתבנית ב-Slashtype"
+  },
+  "actionTitle": {
+    "message": "חיפוש בתבניות - Slashtype"
+  },
+  "connectButton": {
+    "message": "חיבור ספרייה"
+  },
+  "pairingTitle": {
+    "message": "מסיימים בכרטיסייה שנפתחה"
+  },
+  "pairingLead": {
+    "message": "ודאו שהקוד שם זהה לקוד הזה, ואז לחצו על \"Connect\"."
+  },
+  "pairingOpen": {
+    "message": "פתיחה מחדש"
+  },
+  "pairingCheck": {
+    "message": "חיברתי"
+  },
+  "pairingRestart": {
+    "message": "התחלה עם קוד חדש"
+  },
+  "search": {
+    "message": "חיפוש בתבניות"
+  },
+  "addOpen": {
+    "message": "הוספה"
+  },
+  "addOpenTitle": {
+    "message": "הוספת תבנית"
+  },
+  "snippetsList": {
+    "message": "תבניות"
+  },
+  "expandToggle": {
+    "message": "החלפת קיצורים תוך כדי הקלדה"
+  },
+  "syncNow": {
+    "message": "סנכרון עכשיו"
+  },
+  "editSnippets": {
+    "message": "עריכת התבניות"
+  },
+  "disconnect": {
+    "message": "ניתוק"
+  },
+  "addTitle": {
+    "message": "הוספת תבנית"
+  },
+  "addKeyword": {
+    "message": "קיצור"
+  },
+  "addName": {
+    "message": "שם"
+  },
+  "addOptional": {
+    "message": "(אופציונלי)"
+  },
+  "addNameExample": {
+    "message": "חתימה למייל"
+  },
+  "addText": {
+    "message": "טקסט"
+  },
+  "addTextExample": {
+    "message": "בברכה,\nנועם"
+  },
+  "addPlaceholders": {
+    "message": "אפשר לשלב גם משתנים: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "שמירת התבנית"
+  },
+  "cancel": {
+    "message": "ביטול"
+  },
+  "planCount": {
+    "message": "בשימוש: $1 מתוך $2 תבניות חינמיות."
+  },
+  "planFull": {
+    "message": "כל $1 התבניות החינמיות בשימוש."
+  },
+  "planUnlimited": {
+    "message": "ללא הגבלה עם Personal"
+  },
+  "planGetUnlimited": {
+    "message": "תבניות ללא הגבלה עם ספריית Personal"
+  },
+  "rateAsk": {
+    "message": "האם Slashtype חוסך לכם הקלדה? דירוג יעזור לאחרים למצוא אותו."
+  },
+  "rateLink": {
+    "message": "לדירוג ב-$1"
+  },
+  "rateNo": {
+    "message": "לא, תודה"
+  },
+  "syncedNow": {
+    "message": "סונכרן ממש עכשיו"
+  },
+  "syncedMinutes": {
+    "message": "סונכרן לפני $1 דק׳"
+  },
+  "syncedHours": {
+    "message": "סונכרן לפני $1 שע׳"
+  },
+  "syncedDays": {
+    "message": "ימים מאז הסנכרון: $1"
+  },
+  "syncing": {
+    "message": "מתבצע סנכרון..."
+  },
+  "syncFailed": {
+    "message": "הסנכרון לא הצליח כרגע"
+  },
+  "notSynced": {
+    "message": "עדיין לא סונכרן"
+  },
+  "emptyLibrary": {
+    "message": "אין עדיין תבניות. הוסיפו אחת, ואז הקלידו את הקיצור שלה בכל תיבת טקסט."
+  },
+  "addFirst": {
+    "message": "הוספת התבנית הראשונה"
+  },
+  "noMatch": {
+    "message": "אין תבנית מתאימה."
+  },
+  "needKeyword": {
+    "message": "הזינו קיצור, למשל /חתימה."
+  },
+  "needText": {
+    "message": "הזינו את הטקסט של התבנית."
+  },
+  "saved": {
+    "message": "הקיצור $1 נשמר. הקלידו אותו בכל תיבת טקסט."
+  },
+  "addFullCount": {
+    "message": "כל $1 התבניות החינמיות בשימוש."
+  },
+  "addFull": {
+    "message": "כל התבניות החינמיות שלכם בשימוש."
+  },
+  "exists": {
+    "message": "כבר יש לכם תבנית עם הקיצור $1."
+  },
+  "couldNotSave": {
+    "message": "לא ניתן לשמור את התבנית ב-Slashtype. נסו שוב."
+  },
+  "copied": {
+    "message": "התבנית $1 הועתקה. לחצו בתוך תיבת טקסט והדביקו אותה."
+  },
+  "clickFirst": {
+    "message": "לחצו קודם בתוך תיבת טקסט בדף, ואז בחרו שוב את התבנית."
+  },
+  "couldNotStart": {
+    "message": "לא ניתן להפעיל את Slashtype. סגרו את החלון הזה ונסו שוב."
+  },
+  "keyOff": {
+    "message": "הדפדפן הזה נותק: המפתח שלו כובה ב-slashtype.co. חברו אותו שוב."
+  },
+  "keyOffShort": {
+    "message": "הדפדפן הזה נותק: המפתח שלו כובה ב-slashtype.co."
+  },
+  "busy": {
+    "message": "השירות של Slashtype עמוס כרגע. נסו שוב בעוד דקה."
+  },
+  "unreachable": {
+    "message": "אין חיבור אל Slashtype. בדקו את החיבור לאינטרנט ונסו שוב."
+  },
+  "change": {
+    "message": "עריכה"
+  },
+  "changeTitle": {
+    "message": "עריכת התבנית"
+  },
+  "delete": {
+    "message": "מחיקת התבנית"
+  },
+  "deleted": {
+    "message": "התבנית $1 נמחקה."
+  },
+  "keywordSpaces": {
+    "message": "אי אפשר להשתמש ברווחים בקיצור."
+  },
+  "offerToggle": {
+    "message": "הצגת תבניות מתאימות בזמן הקלדת קיצור"
+  },
+  "ownNote": {
+    "message": "התבניות שלכם נשמרות בדפדפן הזה בלבד. חברו ספריית Slashtype חינמית כדי שיהיו לכם גם במכשירים האחרים."
+  },
+  "starter1Keyword": {
+    "message": "/תאריך"
+  },
+  "starter1Name": {
+    "message": "התאריך של היום"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/תודה"
+  },
+  "starter2Name": {
+    "message": "תודה, תשובה בהמשך"
+  },
+  "starter2Text": {
+    "message": "תודה על פנייתך. אבדוק את הנושא ואחזור אליך בתוך יום עסקים אחד."
+  },
+  "starter3Keyword": {
+    "message": "/חתימה"
+  },
+  "starter3Name": {
+    "message": "סיום מייל, הסמן מחכה לשם שלכם"
+  },
+  "starter3Text": {
+    "message": "בברכה,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "הקלידו $1 בתיבה"
+  },
+  "welcomeBox": {
+    "message": "נסו כאן"
+  },
+  "welcomeDone": {
+    "message": "זהו. ככה זה עובד בתיבות הטקסט של האתרים שאתם משתמשים בהם."
+  },
+  "welcomeMore": {
+    "message": "נסו גם את $1 ואת $2."
+  },
+  "welcomeOwn": {
+    "message": "צרו תבנית משלכם"
+  },
+  "welcomeOwnExample": {
+    "message": "כתובת, תשובה שאתם שולחים הרבה, קישור..."
+  },
+  "welcomeKnow": {
+    "message": "כדאי לדעת"
+  },
+  "welcomeReload": {
+    "message": "דפים שכבר היו פתוחים צריך לרענן פעם אחת כדי שהקיצורים יעבדו בהם."
+  },
+  "welcomeToolbar": {
+    "message": "דרך הלחצן של Slashtype בסרגל הכלים של הדפדפן מחפשים, מוסיפים ועורכים תבניות. ייתכן שהוא מסתתר מאחורי סמל הפאזל."
+  },
+  "welcomePrivate": {
+    "message": "התבניות שלכם נשארות בדפדפן הזה עד שתחברו ספרייה. מה שאתם מקלידים באתרים אף פעם לא נשמר ולא נשלח."
+  },
+  "welcomeConnect": {
+    "message": "כבר משתמשים ב-Slashtype, או רוצים את התבניות האלה גם במכשירים האחרים שלכם?"
+  },
+  "locale": {
+    "message": "he"
+  }
+}

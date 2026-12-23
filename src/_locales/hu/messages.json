@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Szövegsablonok és szövegbővítő - Slashtype"
+  },
+  "extDescription": {
+    "message": "Szövegsablonok rövidítéssel: írjon be egy /rövidítést, és megjelenik a teljes szöveg, sablon vagy kész válasz. Fiók nélkül."
+  },
+  "menuSave": {
+    "message": "Mentés Slashtype-sablonként"
+  },
+  "actionTitle": {
+    "message": "Slashtype: keresés a sablonok között"
+  },
+  "connectButton": {
+    "message": "Könyvtár csatlakoztatása"
+  },
+  "pairingTitle": {
+    "message": "Fejezze be a megnyílt lapon"
+  },
+  "pairingLead": {
+    "message": "Ellenőrizze, hogy ott is ez a kód látható-e, majd kattintson a „Connect” gombra."
+  },
+  "pairingOpen": {
+    "message": "Megnyitás újra"
+  },
+  "pairingCheck": {
+    "message": "Csatlakoztattam"
+  },
+  "pairingRestart": {
+    "message": "Újrakezdés új kóddal"
+  },
+  "search": {
+    "message": "Keresés a sablonok között"
+  },
+  "addOpen": {
+    "message": "Új"
+  },
+  "addOpenTitle": {
+    "message": "Új sablon"
+  },
+  "snippetsList": {
+    "message": "Sablonok"
+  },
+  "expandToggle": {
+    "message": "Rövidítések cseréje gépelés közben"
+  },
+  "syncNow": {
+    "message": "Szinkronizálás"
+  },
+  "editSnippets": {
+    "message": "Sablonok szerkesztése"
+  },
+  "disconnect": {
+    "message": "Leválasztás"
+  },
+  "addTitle": {
+    "message": "Új sablon"
+  },
+  "addKeyword": {
+    "message": "Rövidítés"
+  },
+  "addName": {
+    "message": "Név"
+  },
+  "addOptional": {
+    "message": "(nem kötelező)"
+  },
+  "addNameExample": {
+    "message": "E-mail lezárása"
+  },
+  "addText": {
+    "message": "Szöveg"
+  },
+  "addTextExample": {
+    "message": "Üdvözlettel:\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Változók is használhatók: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Sablon mentése"
+  },
+  "cancel": {
+    "message": "Mégse"
+  },
+  "planCount": {
+    "message": "Ingyenes sablonok: $1/$2."
+  },
+  "planFull": {
+    "message": "Az összes ingyenes sablonhely ($1) betelt."
+  },
+  "planUnlimited": {
+    "message": "Korlátlanul a Personal könyvtárral"
+  },
+  "planGetUnlimited": {
+    "message": "Korlátlan számú sablon a Personal könyvtárral"
+  },
+  "rateAsk": {
+    "message": "Kevesebbet kell gépelnie a Slashtype-pal? Értékelésével segít, hogy mások is megtalálják."
+  },
+  "rateLink": {
+    "message": "Értékelés itt: $1"
+  },
+  "rateNo": {
+    "message": "Köszönöm, nem"
+  },
+  "syncedNow": {
+    "message": "Most szinkronizálva"
+  },
+  "syncedMinutes": {
+    "message": "Szinkronizálva $1 perce"
+  },
+  "syncedHours": {
+    "message": "Szinkronizálva $1 órája"
+  },
+  "syncedDays": {
+    "message": "Szinkronizálva $1 napja"
+  },
+  "syncing": {
+    "message": "Szinkronizálás…"
+  },
+  "syncFailed": {
+    "message": "Most nem sikerült szinkronizálni"
+  },
+  "notSynced": {
+    "message": "Még nincs szinkronizálva"
+  },
+  "emptyLibrary": {
+    "message": "Még nincs sablonja. Vegyen fel egyet, majd írja be a rövidítését bármelyik szövegmezőbe."
+  },
+  "addFirst": {
+    "message": "Első sablon hozzáadása"
+  },
+  "noMatch": {
+    "message": "Nincs ilyen sablon."
+  },
+  "needKeyword": {
+    "message": "Adjon meg egy rövidítést, például: /alairas."
+  },
+  "needText": {
+    "message": "Adja meg a beillesztendő szöveget."
+  },
+  "saved": {
+    "message": "$1 mentve. Írja be bármelyik szövegmezőbe."
+  },
+  "addFullCount": {
+    "message": "Az összes ingyenes sablonhely ($1) betelt."
+  },
+  "addFull": {
+    "message": "Az összes ingyenes sablonhely betelt."
+  },
+  "exists": {
+    "message": "Már van sablonja ezzel a rövidítéssel: $1."
+  },
+  "couldNotSave": {
+    "message": "A sablont nem sikerült menteni. Próbálja újra."
+  },
+  "copied": {
+    "message": "$1 szövege a vágólapon van. Kattintson egy szövegmezőbe, és illessze be."
+  },
+  "clickFirst": {
+    "message": "Először kattintson az oldal egyik szövegmezőjébe, majd válassza ki újra a sablont."
+  },
+  "couldNotStart": {
+    "message": "A Slashtype nem tudott elindulni. Zárja be ezt az ablakot, és próbálja újra."
+  },
+  "keyOff": {
+    "message": "Ez a böngésző már nincs csatlakoztatva: a kulcsát kikapcsolták a slashtype.co oldalon. Csatlakoztassa újra."
+  },
+  "keyOffShort": {
+    "message": "Ez a böngésző már nincs csatlakoztatva: a kulcsát kikapcsolták a slashtype.co oldalon."
+  },
+  "busy": {
+    "message": "A Slashtype most túlterhelt. Próbálja újra egy perc múlva."
+  },
+  "unreachable": {
+    "message": "A Slashtype nem érhető el. Ellenőrizze az internetkapcsolatot, és próbálja újra."
+  },
+  "change": {
+    "message": "Módosítás"
+  },
+  "changeTitle": {
+    "message": "Sablon módosítása"
+  },
+  "delete": {
+    "message": "Sablon törlése"
+  },
+  "deleted": {
+    "message": "$1 törölve."
+  },
+  "keywordSpaces": {
+    "message": "A rövidítésben nem lehet szóköz."
+  },
+  "offerToggle": {
+    "message": "Egyező sablonok megjelenítése rövidítés beírásakor"
+  },
+  "ownNote": {
+    "message": "A sablonjai csak ebben a böngészőben vannak meg. Csatlakoztasson egy ingyenes Slashtype-könyvtárat, és a többi eszközén is elérheti őket."
+  },
+  "starter1Keyword": {
+    "message": "/datum"
+  },
+  "starter1Name": {
+    "message": "Mai dátum"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/koszonom"
+  },
+  "starter2Name": {
+    "message": "Köszönet, később válaszolok"
+  },
+  "starter2Text": {
+    "message": "Köszönöm az üzenetét. Utánanézek, és egy munkanapon belül válaszolok."
+  },
+  "starter3Keyword": {
+    "message": "/udv"
+  },
+  "starter3Name": {
+    "message": "Elköszönés, a kurzor a nevére vár"
+  },
+  "starter3Text": {
+    "message": "Üdvözlettel:\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Írja be a mezőbe: $1"
+  },
+  "welcomeBox": {
+    "message": "Próbálja ki itt"
+  },
+  "welcomeDone": {
+    "message": "Ennyi az egész. Így működik az Ön által használt webhelyek szövegmezőiben is."
+  },
+  "welcomeMore": {
+    "message": "Még kettő, amit kipróbálhat: $1 és $2."
+  },
+  "welcomeOwn": {
+    "message": "Készítsen sajátot"
+  },
+  "welcomeOwnExample": {
+    "message": "Egy cím, egy gyakori válasz, egy link..."
+  },
+  "welcomeKnow": {
+    "message": "Jó tudni"
+  },
+  "welcomeReload": {
+    "message": "A már megnyitott oldalakat egyszer újra kell tölteni, hogy ott is működjenek a rövidítések."
+  },
+  "welcomeToolbar": {
+    "message": "Az eszköztár Slashtype gombjával sablont kereshet, felvehet és módosíthat. Lehet, hogy a gomb a kirakós ikon mögött van."
+  },
+  "welcomePrivate": {
+    "message": "A sablonjai ebben a böngészőben maradnak, amíg nem csatlakoztat könyvtárat. Amit a webhelyeken gépel, azt a Slashtype soha nem tárolja és nem küldi el."
+  },
+  "welcomeConnect": {
+    "message": "Már használja a Slashtype-ot, vagy más eszközein is szeretné ezeket a sablonokat?"
+  },
+  "locale": {
+    "message": "hu"
+  }
+}

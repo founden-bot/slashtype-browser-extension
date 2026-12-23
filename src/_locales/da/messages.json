@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Autotekst & standardtekster - Slashtype"
+  },
+  "extDescription": {
+    "message": "Text expander: Skriv en /forkortelse i et tekstfelt, og få hele teksten: standardtekster, skabeloner og standardsvar. Uden konto."
+  },
+  "menuSave": {
+    "message": "Gem som standardtekst i Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: søg i dine standardtekster"
+  },
+  "connectButton": {
+    "message": "Tilslut et bibliotek"
+  },
+  "pairingTitle": {
+    "message": "Gør det færdigt i den fane, der blev åbnet"
+  },
+  "pairingLead": {
+    "message": "Tjek, at koden dér er den samme som her, og klik så på »Connect«."
+  },
+  "pairingOpen": {
+    "message": "Åbn igen"
+  },
+  "pairingCheck": {
+    "message": "Jeg har tilsluttet det"
+  },
+  "pairingRestart": {
+    "message": "Start med en ny kode"
+  },
+  "search": {
+    "message": "Søg i dine standardtekster"
+  },
+  "addOpen": {
+    "message": "Ny"
+  },
+  "addOpenTitle": {
+    "message": "Tilføj en standardtekst"
+  },
+  "snippetsList": {
+    "message": "Standardtekster"
+  },
+  "expandToggle": {
+    "message": "Udskift forkortelser, mens jeg skriver"
+  },
+  "syncNow": {
+    "message": "Synkroniser nu"
+  },
+  "editSnippets": {
+    "message": "Rediger standardtekster"
+  },
+  "disconnect": {
+    "message": "Frakobl"
+  },
+  "addTitle": {
+    "message": "Tilføj en standardtekst"
+  },
+  "addKeyword": {
+    "message": "Forkortelse"
+  },
+  "addName": {
+    "message": "Navn"
+  },
+  "addOptional": {
+    "message": "(valgfrit)"
+  },
+  "addNameExample": {
+    "message": "Hilsen i mails"
+  },
+  "addText": {
+    "message": "Tekst"
+  },
+  "addTextExample": {
+    "message": "Venlig hilsen\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Pladsholdere virker også: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Gem standardtekst"
+  },
+  "cancel": {
+    "message": "Annuller"
+  },
+  "planCount": {
+    "message": "$1 af $2 gratis standardtekster."
+  },
+  "planFull": {
+    "message": "Du har brugt alle $1 gratis standardtekster."
+  },
+  "planUnlimited": {
+    "message": "Ubegrænset med Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Få ubegrænset mange standardtekster med Personal-biblioteket"
+  },
+  "rateAsk": {
+    "message": "Skriver du mindre takket være Slashtype? En anmeldelse hjælper andre med at finde det."
+  },
+  "rateLink": {
+    "message": "Anmeld på $1"
+  },
+  "rateNo": {
+    "message": "Nej tak"
+  },
+  "syncedNow": {
+    "message": "Lige synkroniseret"
+  },
+  "syncedMinutes": {
+    "message": "Synkroniseret for $1 min. siden"
+  },
+  "syncedHours": {
+    "message": "Synkroniseret for $1 t. siden"
+  },
+  "syncedDays": {
+    "message": "Synkroniseret for $1 d. siden"
+  },
+  "syncing": {
+    "message": "Synkroniserer..."
+  },
+  "syncFailed": {
+    "message": "Kunne ikke synkronisere lige nu"
+  },
+  "notSynced": {
+    "message": "Ikke synkroniseret endnu"
+  },
+  "emptyLibrary": {
+    "message": "Ingen standardtekster endnu. Tilføj en, og skriv så dens forkortelse i et tekstfelt."
+  },
+  "addFirst": {
+    "message": "Tilføj din første standardtekst"
+  },
+  "noMatch": {
+    "message": "Ingen standardtekst passer."
+  },
+  "needKeyword": {
+    "message": "Angiv en forkortelse, f.eks. /adresse."
+  },
+  "needText": {
+    "message": "Angiv den tekst, der skal skrives."
+  },
+  "saved": {
+    "message": "$1 er gemt. Skriv den i et hvilket som helst tekstfelt."
+  },
+  "addFullCount": {
+    "message": "Du har brugt alle $1 gratis standardtekster."
+  },
+  "addFull": {
+    "message": "Du har brugt alle dine gratis standardtekster."
+  },
+  "exists": {
+    "message": "Du har allerede en standardtekst til $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype kunne ikke gemme standardteksten. Prøv igen."
+  },
+  "copied": {
+    "message": "$1 er kopieret. Klik i et tekstfelt, og sæt den ind."
+  },
+  "clickFirst": {
+    "message": "Klik først i et tekstfelt på siden, og vælg så standardteksten igen."
+  },
+  "couldNotStart": {
+    "message": "Slashtype kunne ikke starte. Luk vinduet, og prøv igen."
+  },
+  "keyOff": {
+    "message": "Browseren er frakoblet: Dens nøgle er slået fra på slashtype.co. Tilslut den igen."
+  },
+  "keyOffShort": {
+    "message": "Browseren er frakoblet: Dens nøgle er slået fra på slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype har travlt lige nu. Prøv igen om et minut."
+  },
+  "unreachable": {
+    "message": "Der er ikke forbindelse til Slashtype. Tjek din internetforbindelse, og prøv igen."
+  },
+  "change": {
+    "message": "Rediger"
+  },
+  "changeTitle": {
+    "message": "Rediger standardteksten"
+  },
+  "delete": {
+    "message": "Slet standardteksten"
+  },
+  "deleted": {
+    "message": "$1 er slettet."
+  },
+  "keywordSpaces": {
+    "message": "En forkortelse må ikke indeholde mellemrum."
+  },
+  "offerToggle": {
+    "message": "Vis standardtekster, der passer, mens jeg skriver en forkortelse"
+  },
+  "ownNote": {
+    "message": "Dine standardtekster ligger kun i denne browser. Tilslut et gratis Slashtype-bibliotek, så har du dem også på dine andre enheder."
+  },
+  "starter1Keyword": {
+    "message": "/dato"
+  },
+  "starter1Name": {
+    "message": "Dags dato"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/tak"
+  },
+  "starter2Name": {
+    "message": "Tak, svar følger"
+  },
+  "starter2Text": {
+    "message": "Tak for din besked. Jeg kigger på det og vender tilbage inden for en arbejdsdag."
+  },
+  "starter3Keyword": {
+    "message": "/mvh"
+  },
+  "starter3Name": {
+    "message": "Afslutning, markøren venter på dit navn"
+  },
+  "starter3Text": {
+    "message": "Med venlig hilsen\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Skriv $1 i feltet"
+  },
+  "welcomeBox": {
+    "message": "Prøv her"
+  },
+  "welcomeDone": {
+    "message": "Så let er det. Sådan virker det i tekstfelterne på de websites, du bruger."
+  },
+  "welcomeMore": {
+    "message": "Prøv også disse to: $1 og $2."
+  },
+  "welcomeOwn": {
+    "message": "Lav din egen"
+  },
+  "welcomeOwnExample": {
+    "message": "En adresse, et svar, du tit sender, et link..."
+  },
+  "welcomeKnow": {
+    "message": "Godt at vide"
+  },
+  "welcomeReload": {
+    "message": "Sider, der allerede var åbne, skal genindlæses én gang, før dine forkortelser virker dér."
+  },
+  "welcomeToolbar": {
+    "message": "Med Slashtype-knappen på browserens værktøjslinje kan du søge i, tilføje og redigere standardtekster. Den gemmer sig måske bag puslespilsbrikken."
+  },
+  "welcomePrivate": {
+    "message": "Dine standardtekster bliver i denne browser, indtil du tilslutter et bibliotek. Det, du skriver på websites, bliver aldrig gemt eller sendt."
+  },
+  "welcomeConnect": {
+    "message": "Bruger du allerede Slashtype, eller vil du have dine standardtekster på dine andre enheder?"
+  },
+  "locale": {
+    "message": "da"
+  }
+}

@@ -70,8 +70,10 @@
    * What to expand, given the text before the caret (ending with the character just typed). `atStart` says whether
    * that text begins where the field (or the block) begins. Answers { keyword, start, end, after }: replace
    * text[start, end) with the snippet; `after` is the character that ended a waiting keyword, which stays after it.
+   * `late`: the text before that character came through an input method (Korean, Japanese, Chinese, an accent made of
+   * two keys), which hands a word over only with the key after it, so any keyword may have waited for this one.
    */
-  function match(idx, text, atStart) {
+  function match(idx, text, atStart, late = false) {
     if (!text || idx.set.size === 0) return null;
     const boundaryAt = (source, start) => (start === 0 ? atStart : startsAfter(lastCodePoint(source.slice(0, start))));
     for (const keyword of idx.longestFirst) {
@@ -84,7 +86,7 @@
     if (!ends(typed)) return null;
     const head = text.slice(0, text.length - typed.length);
     for (const keyword of idx.longestFirst) {
-      if (!idx.prefixes.has(keyword)) continue;
+      if (!late && !idx.prefixes.has(keyword)) continue;
       if (head.endsWith(keyword) && boundaryAt(head, head.length - keyword.length)) {
         return { keyword, start: head.length - keyword.length, end: head.length, after: typed };
       }

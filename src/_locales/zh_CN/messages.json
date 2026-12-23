@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "快捷短语与文本扩展 - Slashtype"
+  },
+  "extDescription": {
+    "message": "好用的文本扩展工具：在任意输入框输入 /缩写，保存好的快捷短语、模板和常用回复就会自动填入。无需注册账号。"
+  },
+  "menuSave": {
+    "message": "保存为 Slashtype 快捷短语"
+  },
+  "actionTitle": {
+    "message": "Slashtype：搜索快捷短语"
+  },
+  "connectButton": {
+    "message": "连接短语库"
+  },
+  "pairingTitle": {
+    "message": "请在打开的标签页中完成连接"
+  },
+  "pairingLead": {
+    "message": "确认那里显示的代码与下方一致，然后点击“Connect”。"
+  },
+  "pairingOpen": {
+    "message": "重新打开"
+  },
+  "pairingCheck": {
+    "message": "我已连接"
+  },
+  "pairingRestart": {
+    "message": "换一个新代码"
+  },
+  "search": {
+    "message": "搜索快捷短语"
+  },
+  "addOpen": {
+    "message": "添加"
+  },
+  "addOpenTitle": {
+    "message": "添加快捷短语"
+  },
+  "snippetsList": {
+    "message": "快捷短语"
+  },
+  "expandToggle": {
+    "message": "输入缩写时自动替换成快捷短语"
+  },
+  "syncNow": {
+    "message": "立即同步"
+  },
+  "editSnippets": {
+    "message": "编辑快捷短语"
+  },
+  "disconnect": {
+    "message": "断开连接"
+  },
+  "addTitle": {
+    "message": "添加快捷短语"
+  },
+  "addKeyword": {
+    "message": "缩写"
+  },
+  "addName": {
+    "message": "名称"
+  },
+  "addOptional": {
+    "message": "（可选）"
+  },
+  "addNameExample": {
+    "message": "邮件落款"
+  },
+  "addText": {
+    "message": "内容"
+  },
+  "addTextExample": {
+    "message": "祝好！\n小林"
+  },
+  "addPlaceholders": {
+    "message": "还可以使用 {cursor}、{date}、{clipboard}。"
+  },
+  "addSave": {
+    "message": "保存快捷短语"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "planCount": {
+    "message": "免费快捷短语已用 $1/$2 条。"
+  },
+  "planFull": {
+    "message": "$1 条免费快捷短语已全部用完。"
+  },
+  "planUnlimited": {
+    "message": "Personal 不限数量"
+  },
+  "planGetUnlimited": {
+    "message": "使用 Personal 短语库，数量不限"
+  },
+  "rateAsk": {
+    "message": "Slashtype 帮你少打字了吗？给个评分，能帮更多人找到它。"
+  },
+  "rateLink": {
+    "message": "去 $1 评分"
+  },
+  "rateNo": {
+    "message": "不用了"
+  },
+  "syncedNow": {
+    "message": "刚刚同步"
+  },
+  "syncedMinutes": {
+    "message": "$1 分钟前同步"
+  },
+  "syncedHours": {
+    "message": "$1 小时前同步"
+  },
+  "syncedDays": {
+    "message": "$1 天前同步"
+  },
+  "syncing": {
+    "message": "正在同步..."
+  },
+  "syncFailed": {
+    "message": "暂时无法同步"
+  },
+  "notSynced": {
+    "message": "尚未同步"
+  },
+  "emptyLibrary": {
+    "message": "还没有快捷短语。先添加一条，再到任意输入框里输入它的缩写。"
+  },
+  "addFirst": {
+    "message": "添加第一条快捷短语"
+  },
+  "noMatch": {
+    "message": "没有匹配的快捷短语。"
+  },
+  "needKeyword": {
+    "message": "请填写缩写，例如 /dizhi。"
+  },
+  "needText": {
+    "message": "请填写内容。"
+  },
+  "saved": {
+    "message": "$1 已保存。到任意输入框里输入它试试。"
+  },
+  "addFullCount": {
+    "message": "$1 条免费快捷短语已全部用完。"
+  },
+  "addFull": {
+    "message": "免费快捷短语已全部用完。"
+  },
+  "exists": {
+    "message": "$1 已经有对应的快捷短语了。"
+  },
+  "couldNotSave": {
+    "message": "保存失败，请重试。"
+  },
+  "copied": {
+    "message": "已复制 $1 的内容。点击输入框，然后粘贴。"
+  },
+  "clickFirst": {
+    "message": "请先点击网页上的输入框，再重新选择快捷短语。"
+  },
+  "couldNotStart": {
+    "message": "Slashtype 无法启动。请关闭此窗口后重试。"
+  },
+  "keyOff": {
+    "message": "此浏览器已断开连接：它的密钥已在 slashtype.co 上停用。请重新连接。"
+  },
+  "keyOffShort": {
+    "message": "此浏览器已断开连接：它的密钥已在 slashtype.co 上停用。"
+  },
+  "busy": {
+    "message": "Slashtype 现在有点忙，请过一分钟再试。"
+  },
+  "unreachable": {
+    "message": "无法连接到 Slashtype。请检查网络后重试。"
+  },
+  "change": {
+    "message": "修改"
+  },
+  "changeTitle": {
+    "message": "修改快捷短语"
+  },
+  "delete": {
+    "message": "删除这条快捷短语"
+  },
+  "deleted": {
+    "message": "已删除 $1。"
+  },
+  "keywordSpaces": {
+    "message": "缩写中不能有空格。"
+  },
+  "offerToggle": {
+    "message": "输入缩写时显示匹配的快捷短语"
+  },
+  "ownNote": {
+    "message": "快捷短语只保存在此浏览器中。连接免费的 Slashtype 短语库后，其他设备上也能使用。"
+  },
+  "starter1Keyword": {
+    "message": "/riqi"
+  },
+  "starter1Name": {
+    "message": "今天的日期"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/xiexie"
+  },
+  "starter2Name": {
+    "message": "感谢来信，稍后回复"
+  },
+  "starter2Text": {
+    "message": "您好，来信已收到，感谢您的联系。我会尽快处理，并在一个工作日内回复您。"
+  },
+  "starter3Keyword": {
+    "message": "/luokuan"
+  },
+  "starter3Name": {
+    "message": "邮件落款，光标停在署名处"
+  },
+  "starter3Text": {
+    "message": "顺颂商祺！\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "切换到英文输入，在下面输入 $1"
+  },
+  "welcomeBox": {
+    "message": "在这里试试"
+  },
+  "welcomeDone": {
+    "message": "就这么简单。在你常用网站的输入框里，也是这样用。"
+  },
+  "welcomeMore": {
+    "message": "再试试另外两个：$1 和 $2。"
+  },
+  "welcomeOwn": {
+    "message": "添加你自己的快捷短语"
+  },
+  "welcomeOwnExample": {
+    "message": "地址、经常发送的回复、链接……"
+  },
+  "welcomeKnow": {
+    "message": "使用须知"
+  },
+  "welcomeReload": {
+    "message": "之前已打开的网页需要刷新一次，缩写才能生效。请用英文输入法输入缩写，并放在开头、空格或标点之后。"
+  },
+  "welcomeToolbar": {
+    "message": "点击浏览器工具栏上的 Slashtype 按钮，可以搜索、添加和修改快捷短语。如果没看到按钮，请点开拼图图标。"
+  },
+  "welcomePrivate": {
+    "message": "在你连接短语库之前，快捷短语只保存在此浏览器中。你在网站上输入的内容绝不会被保存或发送。"
+  },
+  "welcomeConnect": {
+    "message": "已经在用 Slashtype，或者想在其他设备上使用这些快捷短语？"
+  },
+  "locale": {
+    "message": "zh_CN"
+  }
+}

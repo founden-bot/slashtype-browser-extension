@@ -17,7 +17,7 @@
     <section aria-labelledby="try-title">
       <h1 id="try-title" data-i18n="welcomeTitle">Type <code id="try-keyword"></code> in the box</h1>
       <label class="visually-hidden" for="try" data-i18n="welcomeBox">Try it here</label>
-      <textarea id="try" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="try" dir="auto" rows="6" autocomplete="off" spellcheck="false"></textarea>
       <p id="try-done" class="done" role="status" hidden data-i18n="welcomeDone">That's it. It works like this in every text box on the web.</p>
       <p id="try-more" class="small"></p>
     </section>
@@ -26,9 +26,9 @@
       <h2 id="own-title" data-i18n="welcomeOwn">Make your own</h2>
       <form id="own-form" novalidate>
         <label for="own-keyword" data-i18n="addKeyword">Keyword</label>
-        <input id="own-keyword" autocomplete="off" spellcheck="false" maxlength="64" value="/">
+        <input id="own-keyword" dir="auto" autocomplete="off" spellcheck="false" maxlength="64" value="/">
         <label for="own-text" data-i18n="addText">Text</label>
-        <textarea id="own-text" rows="4" data-i18n-placeholder="welcomeOwnExample"></textarea>
+        <textarea id="own-text" dir="auto" rows="4" data-i18n-placeholder="welcomeOwnExample"></textarea>
         <p id="own-problem" class="problem" role="alert" hidden></p>
         <button type="submit" data-i18n="addSave">Save snippet</button>
         <p id="own-saved" class="done" role="status" hidden></p>

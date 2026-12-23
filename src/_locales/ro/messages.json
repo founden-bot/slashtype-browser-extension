@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Șabloane de text și scurtături - Slashtype"
+  },
+  "extDescription": {
+    "message": "Șabloane de text: scrie o /scurtătură într-un câmp de text și apare textul complet, mesajul sau răspunsul predefinit. Fără cont."
+  },
+  "menuSave": {
+    "message": "Salvează ca șablon Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: caută în șabloane"
+  },
+  "connectButton": {
+    "message": "Conectează o bibliotecă"
+  },
+  "pairingTitle": {
+    "message": "Finalizează în fila care s-a deschis"
+  },
+  "pairingLead": {
+    "message": "Verifică dacă acolo apare același cod ca aici, apoi apasă pe „Connect”."
+  },
+  "pairingOpen": {
+    "message": "Deschide din nou"
+  },
+  "pairingCheck": {
+    "message": "Am conectat"
+  },
+  "pairingRestart": {
+    "message": "Începe cu un cod nou"
+  },
+  "search": {
+    "message": "Caută în șabloane"
+  },
+  "addOpen": {
+    "message": "Adaugă"
+  },
+  "addOpenTitle": {
+    "message": "Adaugă un șablon"
+  },
+  "snippetsList": {
+    "message": "Șabloane"
+  },
+  "expandToggle": {
+    "message": "Înlocuiește scurtăturile în timp ce scriu"
+  },
+  "syncNow": {
+    "message": "Sincronizează"
+  },
+  "editSnippets": {
+    "message": "Editează șabloanele"
+  },
+  "disconnect": {
+    "message": "Deconectează"
+  },
+  "addTitle": {
+    "message": "Adaugă un șablon"
+  },
+  "addKeyword": {
+    "message": "Scurtătură"
+  },
+  "addName": {
+    "message": "Nume"
+  },
+  "addOptional": {
+    "message": "(opțional)"
+  },
+  "addNameExample": {
+    "message": "Încheiere de e-mail"
+  },
+  "addText": {
+    "message": "Text"
+  },
+  "addTextExample": {
+    "message": "Toate cele bune,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Poți folosi și variabile: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Salvează șablonul"
+  },
+  "cancel": {
+    "message": "Anulează"
+  },
+  "planCount": {
+    "message": "Șabloane gratuite: $1 din $2."
+  },
+  "planFull": {
+    "message": "Toate șabloanele gratuite ($1) sunt folosite."
+  },
+  "planUnlimited": {
+    "message": "Nelimitat cu Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Șabloane nelimitate cu biblioteca Personal"
+  },
+  "rateAsk": {
+    "message": "Slashtype te ajută să scrii mai puțin? O evaluare îi ajută și pe alții să îl găsească."
+  },
+  "rateLink": {
+    "message": "Evaluează în $1"
+  },
+  "rateNo": {
+    "message": "Nu, mulțumesc"
+  },
+  "syncedNow": {
+    "message": "Sincronizat chiar acum"
+  },
+  "syncedMinutes": {
+    "message": "Sincronizat acum $1 min"
+  },
+  "syncedHours": {
+    "message": "Sincronizat acum $1 h"
+  },
+  "syncedDays": {
+    "message": "Sincronizat acum $1 z"
+  },
+  "syncing": {
+    "message": "Se sincronizează…"
+  },
+  "syncFailed": {
+    "message": "Nu s-a putut sincroniza acum"
+  },
+  "notSynced": {
+    "message": "Încă nesincronizat"
+  },
+  "emptyLibrary": {
+    "message": "Nu ai încă niciun șablon. Adaugă unul, apoi scrie-i scurtătura în orice câmp de text."
+  },
+  "addFirst": {
+    "message": "Adaugă primul șablon"
+  },
+  "noMatch": {
+    "message": "Niciun șablon nu se potrivește."
+  },
+  "needKeyword": {
+    "message": "Alege o scurtătură, de exemplu /semnatura."
+  },
+  "needText": {
+    "message": "Scrie textul care va fi inserat."
+  },
+  "saved": {
+    "message": "Am salvat $1. Scrie scurtătura în orice câmp de text."
+  },
+  "addFullCount": {
+    "message": "Toate șabloanele gratuite ($1) sunt folosite."
+  },
+  "addFull": {
+    "message": "Toate șabloanele gratuite sunt folosite."
+  },
+  "exists": {
+    "message": "Ai deja un șablon cu scurtătura $1."
+  },
+  "couldNotSave": {
+    "message": "Șablonul nu a putut fi salvat. Încearcă din nou."
+  },
+  "copied": {
+    "message": "Am copiat textul pentru $1. Dă clic într-un câmp de text și lipește-l."
+  },
+  "clickFirst": {
+    "message": "Dă mai întâi clic într-un câmp de text din pagină, apoi alege din nou șablonul."
+  },
+  "couldNotStart": {
+    "message": "Slashtype nu a putut porni. Închide această fereastră și încearcă din nou."
+  },
+  "keyOff": {
+    "message": "Acest browser a fost deconectat: cheia lui a fost dezactivată pe slashtype.co. Conectează-l din nou."
+  },
+  "keyOffShort": {
+    "message": "Acest browser a fost deconectat: cheia lui a fost dezactivată pe slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype este ocupat momentan. Încearcă din nou peste un minut."
+  },
+  "unreachable": {
+    "message": "Nu ne-am putut conecta la Slashtype. Verifică conexiunea la internet și încearcă din nou."
+  },
+  "change": {
+    "message": "Modifică"
+  },
+  "changeTitle": {
+    "message": "Modifică acest șablon"
+  },
+  "delete": {
+    "message": "Șterge acest șablon"
+  },
+  "deleted": {
+    "message": "Am șters $1."
+  },
+  "keywordSpaces": {
+    "message": "O scurtătură nu poate conține spații."
+  },
+  "offerToggle": {
+    "message": "Arată șabloanele potrivite când scriu o scurtătură"
+  },
+  "ownNote": {
+    "message": "Șabloanele tale sunt păstrate doar în acest browser. Conectează o bibliotecă Slashtype gratuită ca să le ai și pe celelalte dispozitive."
+  },
+  "starter1Keyword": {
+    "message": "/data"
+  },
+  "starter1Name": {
+    "message": "Data de azi"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/mersi"
+  },
+  "starter2Name": {
+    "message": "Mulțumesc, răspunsul urmează"
+  },
+  "starter2Text": {
+    "message": "Mulțumesc pentru mesaj. Verific și revin cu un răspuns în cel mult o zi lucrătoare."
+  },
+  "starter3Keyword": {
+    "message": "/stima"
+  },
+  "starter3Name": {
+    "message": "Încheiere, cursorul îți așteaptă numele"
+  },
+  "starter3Text": {
+    "message": "Cu stimă,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Scrie $1 în casetă"
+  },
+  "welcomeBox": {
+    "message": "Încearcă aici"
+  },
+  "welcomeDone": {
+    "message": "Asta e tot. Așa funcționează în câmpurile de text de pe site-urile pe care le folosești."
+  },
+  "welcomeMore": {
+    "message": "Încă două de încercat: $1 și $2."
+  },
+  "welcomeOwn": {
+    "message": "Creează-ți propriul șablon"
+  },
+  "welcomeOwnExample": {
+    "message": "O adresă, un răspuns pe care îl trimiți des, un link..."
+  },
+  "welcomeKnow": {
+    "message": "Bine de știut"
+  },
+  "welcomeReload": {
+    "message": "Paginile deja deschise trebuie reîncărcate o dată pentru ca scurtăturile să funcționeze și acolo."
+  },
+  "welcomeToolbar": {
+    "message": "Cu butonul Slashtype din bara de instrumente cauți, adaugi și modifici șabloane. Îl poți găsi și sub pictograma puzzle."
+  },
+  "welcomePrivate": {
+    "message": "Șabloanele tale rămân în acest browser până când conectezi o bibliotecă. Ce scrii pe site-uri nu este niciodată stocat sau trimis."
+  },
+  "welcomeConnect": {
+    "message": "Folosești deja Slashtype sau vrei aceste șabloane și pe celelalte dispozitive?"
+  },
+  "locale": {
+    "message": "ro"
+  }
+}

@@ -4,6 +4,8 @@
 
 From version 1.3.0 it works the moment you add it, without an account: up to 20 snippets stay in your browser and nothing is sent. Type two characters of a keyword and the matching snippets appear by the cursor. Connect a free Slashtype library when you want the same snippets in your other browsers and in every app on your Mac or Windows PC.
 
+It speaks 29 languages (`src/_locales`), right to left in Arabic and Hebrew, and works with input methods such as those for Korean, Japanese and Chinese. A wording that is off in your language? A correction to its `messages.json` is welcome.
+
 ## Official Store Installs
 
 - **Microsoft Edge Add-ons:** [Install Slashtype on Edge](https://microsoftedge.microsoft.com/addons/detail/lpmliicfbpblhgjpckomlainmdkkcbbp)

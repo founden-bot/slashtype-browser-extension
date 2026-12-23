@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Slashtype: tekstuitbreiding & tekstsjablonen"
+    "message": "Tekstuitbreiding & tekstsjablonen - Slashtype"
   },
   "extDescription": {
     "message": "Tekstuitbreiding: typ een /trefwoord in een tekstvak en krijg je tekstfragment, sjabloon of standaardantwoord. Zonder account."
@@ -256,5 +256,8 @@
   },
   "welcomeConnect": {
     "message": "Gebruik je Slashtype al, of wil je deze tekstfragmenten op je andere apparaten?"
+  },
+  "locale": {
+    "message": "nl"
   }
 }

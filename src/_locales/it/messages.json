@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Espansore di testo e snippet - Slashtype"
+  },
+  "extDescription": {
+    "message": "Espansore di testo: digita un'abbreviazione come /grazie e compare lo snippet, il modello o la risposta rapida. Senza account."
+  },
+  "menuSave": {
+    "message": "Salva come snippet di Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: cerca tra i tuoi snippet"
+  },
+  "connectButton": {
+    "message": "Collega una libreria"
+  },
+  "pairingTitle": {
+    "message": "Completa nella scheda che si è aperta"
+  },
+  "pairingLead": {
+    "message": "Controlla che il codice in quella scheda sia uguale a questo, poi fai clic su \"Connect\"."
+  },
+  "pairingOpen": {
+    "message": "Apri di nuovo"
+  },
+  "pairingCheck": {
+    "message": "Collegamento fatto"
+  },
+  "pairingRestart": {
+    "message": "Ricomincia con un nuovo codice"
+  },
+  "search": {
+    "message": "Cerca tra i tuoi snippet"
+  },
+  "addOpen": {
+    "message": "Aggiungi"
+  },
+  "addOpenTitle": {
+    "message": "Aggiungi uno snippet"
+  },
+  "snippetsList": {
+    "message": "Snippet"
+  },
+  "expandToggle": {
+    "message": "Espandi le abbreviazioni mentre scrivo"
+  },
+  "syncNow": {
+    "message": "Sincronizza ora"
+  },
+  "editSnippets": {
+    "message": "Modifica snippet"
+  },
+  "disconnect": {
+    "message": "Scollega"
+  },
+  "addTitle": {
+    "message": "Aggiungi uno snippet"
+  },
+  "addKeyword": {
+    "message": "Abbreviazione"
+  },
+  "addName": {
+    "message": "Nome"
+  },
+  "addOptional": {
+    "message": "(facoltativo)"
+  },
+  "addNameExample": {
+    "message": "Saluti finali"
+  },
+  "addText": {
+    "message": "Testo"
+  },
+  "addTextExample": {
+    "message": "Un saluto,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Puoi usare anche i segnaposto: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Salva snippet"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "planCount": {
+    "message": "Snippet gratuiti: $1 su $2."
+  },
+  "planFull": {
+    "message": "Hai usato tutti i $1 snippet gratuiti."
+  },
+  "planUnlimited": {
+    "message": "Illimitati con Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Snippet illimitati con la libreria Personal"
+  },
+  "rateAsk": {
+    "message": "Slashtype ti fa scrivere di meno? Una valutazione aiuta altre persone a trovarlo."
+  },
+  "rateLink": {
+    "message": "Valutalo su $1"
+  },
+  "rateNo": {
+    "message": "No, grazie"
+  },
+  "syncedNow": {
+    "message": "Appena sincronizzato"
+  },
+  "syncedMinutes": {
+    "message": "Sincronizzato $1 min fa"
+  },
+  "syncedHours": {
+    "message": "Sincronizzato $1 h fa"
+  },
+  "syncedDays": {
+    "message": "Sincronizzato $1 g fa"
+  },
+  "syncing": {
+    "message": "Sincronizzazione in corso…"
+  },
+  "syncFailed": {
+    "message": "Ora non è possibile sincronizzare"
+  },
+  "notSynced": {
+    "message": "Non ancora sincronizzato"
+  },
+  "emptyLibrary": {
+    "message": "Non hai ancora snippet. Aggiungine uno, poi digita la sua abbreviazione in un campo di testo."
+  },
+  "addFirst": {
+    "message": "Aggiungi il tuo primo snippet"
+  },
+  "noMatch": {
+    "message": "Nessuno snippet trovato."
+  },
+  "needKeyword": {
+    "message": "Scegli un'abbreviazione, ad esempio /firma."
+  },
+  "needText": {
+    "message": "Inserisci il testo dello snippet."
+  },
+  "saved": {
+    "message": "$1 salvata. Digitala in qualsiasi campo di testo."
+  },
+  "addFullCount": {
+    "message": "Hai usato tutti i $1 snippet gratuiti."
+  },
+  "addFull": {
+    "message": "Hai usato tutti gli snippet gratuiti."
+  },
+  "exists": {
+    "message": "Hai già uno snippet con l'abbreviazione $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype non è riuscito a salvarlo. Riprova."
+  },
+  "copied": {
+    "message": "Testo di $1 copiato. Fai clic in un campo di testo e incollalo."
+  },
+  "clickFirst": {
+    "message": "Prima fai clic in un campo di testo della pagina, poi scegli di nuovo lo snippet."
+  },
+  "couldNotStart": {
+    "message": "Slashtype non è riuscito ad avviarsi. Chiudi questa finestra e riprova."
+  },
+  "keyOff": {
+    "message": "Questo browser è stato scollegato: la sua chiave è stata disattivata su slashtype.co. Collegalo di nuovo."
+  },
+  "keyOffShort": {
+    "message": "Questo browser è stato scollegato: la sua chiave è stata disattivata su slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype è momentaneamente occupato. Riprova tra un minuto."
+  },
+  "unreachable": {
+    "message": "Impossibile raggiungere Slashtype. Controlla la connessione e riprova."
+  },
+  "change": {
+    "message": "Modifica"
+  },
+  "changeTitle": {
+    "message": "Modifica questo snippet"
+  },
+  "delete": {
+    "message": "Elimina questo snippet"
+  },
+  "deleted": {
+    "message": "$1 eliminata."
+  },
+  "keywordSpaces": {
+    "message": "Un'abbreviazione non può contenere spazi."
+  },
+  "offerToggle": {
+    "message": "Mostra gli snippet corrispondenti mentre digito un'abbreviazione"
+  },
+  "ownNote": {
+    "message": "I tuoi snippet sono salvati solo in questo browser. Collega una libreria Slashtype gratuita per averli anche sugli altri tuoi dispositivi."
+  },
+  "starter1Keyword": {
+    "message": "/data"
+  },
+  "starter1Name": {
+    "message": "Data di oggi"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/grazie"
+  },
+  "starter2Name": {
+    "message": "Grazie, risposta in arrivo"
+  },
+  "starter2Text": {
+    "message": "Grazie per il messaggio. Verifico e rispondo entro un giorno lavorativo."
+  },
+  "starter3Keyword": {
+    "message": "/saluti"
+  },
+  "starter3Name": {
+    "message": "Saluti finali, il cursore aspetta il tuo nome"
+  },
+  "starter3Text": {
+    "message": "Cordiali saluti,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Digita $1 nel riquadro"
+  },
+  "welcomeBox": {
+    "message": "Provalo qui"
+  },
+  "welcomeDone": {
+    "message": "Tutto qui. Funziona così nei campi di testo dei siti che usi."
+  },
+  "welcomeMore": {
+    "message": "Altre due da provare: $1 e $2."
+  },
+  "welcomeOwn": {
+    "message": "Creane uno tuo"
+  },
+  "welcomeOwnExample": {
+    "message": "Un indirizzo, una risposta che invii spesso, un link..."
+  },
+  "welcomeKnow": {
+    "message": "Buono a sapersi"
+  },
+  "welcomeReload": {
+    "message": "Le pagine che erano già aperte vanno ricaricate una volta perché le abbreviazioni funzionino anche lì."
+  },
+  "welcomeToolbar": {
+    "message": "Con il pulsante Slashtype nella barra degli strumenti cerchi, aggiungi e modifichi gli snippet. Potrebbe essere nascosto dietro l'icona del puzzle."
+  },
+  "welcomePrivate": {
+    "message": "I tuoi snippet restano in questo browser finché non colleghi una libreria. Ciò che scrivi sui siti web non viene mai salvato né inviato."
+  },
+  "welcomeConnect": {
+    "message": "Usi già Slashtype o vuoi questi snippet anche sugli altri tuoi dispositivi?"
+  },
+  "locale": {
+    "message": "it"
+  }
+}

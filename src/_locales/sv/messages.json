@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Textmallar & Text Expander - Slashtype"
+  },
+  "extDescription": {
+    "message": "Skriv en /förkortning i valfritt textfält och få hela texten: textsnuttar, mallar och standardsvar. Inget konto behövs."
+  },
+  "menuSave": {
+    "message": "Spara som textsnutt i Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: sök bland dina textsnuttar"
+  },
+  "connectButton": {
+    "message": "Anslut ett bibliotek"
+  },
+  "pairingTitle": {
+    "message": "Slutför i fliken som öppnades"
+  },
+  "pairingLead": {
+    "message": "Kontrollera att koden där är samma som här och klicka sedan på ”Connect”."
+  },
+  "pairingOpen": {
+    "message": "Öppna igen"
+  },
+  "pairingCheck": {
+    "message": "Jag har anslutit"
+  },
+  "pairingRestart": {
+    "message": "Börja om med en ny kod"
+  },
+  "search": {
+    "message": "Sök bland dina textsnuttar"
+  },
+  "addOpen": {
+    "message": "Ny"
+  },
+  "addOpenTitle": {
+    "message": "Lägg till en textsnutt"
+  },
+  "snippetsList": {
+    "message": "Textsnuttar"
+  },
+  "expandToggle": {
+    "message": "Byt ut förkortningar medan jag skriver"
+  },
+  "syncNow": {
+    "message": "Synka nu"
+  },
+  "editSnippets": {
+    "message": "Redigera textsnuttar"
+  },
+  "disconnect": {
+    "message": "Koppla från"
+  },
+  "addTitle": {
+    "message": "Lägg till en textsnutt"
+  },
+  "addKeyword": {
+    "message": "Förkortning"
+  },
+  "addName": {
+    "message": "Namn"
+  },
+  "addOptional": {
+    "message": "(valfritt)"
+  },
+  "addNameExample": {
+    "message": "Avslutning i mejl"
+  },
+  "addText": {
+    "message": "Text"
+  },
+  "addTextExample": {
+    "message": "Vänliga hälsningar\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Platshållare fungerar också: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Spara textsnutten"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "planCount": {
+    "message": "$1 av $2 gratis textsnuttar."
+  },
+  "planFull": {
+    "message": "Du har använt alla $1 gratis textsnuttar."
+  },
+  "planUnlimited": {
+    "message": "Obegränsat med Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Få obegränsat med textsnuttar med Personal-biblioteket"
+  },
+  "rateAsk": {
+    "message": "Skriver du mindre tack vare Slashtype? Ett betyg hjälper andra att hitta det."
+  },
+  "rateLink": {
+    "message": "Betygsätt på $1"
+  },
+  "rateNo": {
+    "message": "Nej tack"
+  },
+  "syncedNow": {
+    "message": "Synkat nyss"
+  },
+  "syncedMinutes": {
+    "message": "Synkat för $1 min sedan"
+  },
+  "syncedHours": {
+    "message": "Synkat för $1 tim sedan"
+  },
+  "syncedDays": {
+    "message": "Synkat för $1 d sedan"
+  },
+  "syncing": {
+    "message": "Synkar..."
+  },
+  "syncFailed": {
+    "message": "Det gick inte att synka just nu"
+  },
+  "notSynced": {
+    "message": "Inte synkat än"
+  },
+  "emptyLibrary": {
+    "message": "Inga textsnuttar än. Lägg till en och skriv sedan dess förkortning i ett textfält."
+  },
+  "addFirst": {
+    "message": "Lägg till din första textsnutt"
+  },
+  "noMatch": {
+    "message": "Ingen textsnutt matchar."
+  },
+  "needKeyword": {
+    "message": "Ange en förkortning, till exempel /adress."
+  },
+  "needText": {
+    "message": "Ange texten som ska skrivas."
+  },
+  "saved": {
+    "message": "$1 har sparats. Skriv den i valfritt textfält."
+  },
+  "addFullCount": {
+    "message": "Du har använt alla $1 gratis textsnuttar."
+  },
+  "addFull": {
+    "message": "Du har använt alla dina gratis textsnuttar."
+  },
+  "exists": {
+    "message": "Du har redan en textsnutt för $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype kunde inte spara textsnutten. Försök igen."
+  },
+  "copied": {
+    "message": "$1 har kopierats. Klicka i ett textfält och klistra in."
+  },
+  "clickFirst": {
+    "message": "Klicka först i ett textfält på sidan och välj sedan textsnutten igen."
+  },
+  "couldNotStart": {
+    "message": "Slashtype kunde inte starta. Stäng det här fönstret och försök igen."
+  },
+  "keyOff": {
+    "message": "Webbläsaren är frånkopplad: dess nyckel har stängts av på slashtype.co. Anslut den igen."
+  },
+  "keyOffShort": {
+    "message": "Webbläsaren är frånkopplad: dess nyckel har stängts av på slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype är upptaget just nu. Försök igen om en minut."
+  },
+  "unreachable": {
+    "message": "Det gick inte att nå Slashtype. Kontrollera anslutningen och försök igen."
+  },
+  "change": {
+    "message": "Ändra"
+  },
+  "changeTitle": {
+    "message": "Ändra textsnutten"
+  },
+  "delete": {
+    "message": "Ta bort textsnutten"
+  },
+  "deleted": {
+    "message": "$1 har tagits bort."
+  },
+  "keywordSpaces": {
+    "message": "En förkortning kan inte innehålla mellanslag."
+  },
+  "offerToggle": {
+    "message": "Visa textsnuttar som matchar när jag skriver en förkortning"
+  },
+  "ownNote": {
+    "message": "Dina textsnuttar finns bara i den här webbläsaren. Anslut ett gratis Slashtype-bibliotek så har du dem på dina andra enheter också."
+  },
+  "starter1Keyword": {
+    "message": "/datum"
+  },
+  "starter1Name": {
+    "message": "Dagens datum"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/tack"
+  },
+  "starter2Name": {
+    "message": "Tack, svar kommer"
+  },
+  "starter2Text": {
+    "message": "Tack för ditt meddelande. Jag tittar på det och återkommer inom en arbetsdag."
+  },
+  "starter3Keyword": {
+    "message": "/mvh"
+  },
+  "starter3Name": {
+    "message": "Avslutning, markören väntar på ditt namn"
+  },
+  "starter3Text": {
+    "message": "Med vänliga hälsningar\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Skriv $1 i rutan"
+  },
+  "welcomeBox": {
+    "message": "Prova här"
+  },
+  "welcomeDone": {
+    "message": "Så enkelt är det. Det fungerar likadant i textfälten på webbplatserna du använder."
+  },
+  "welcomeMore": {
+    "message": "Två till att prova: $1 och $2."
+  },
+  "welcomeOwn": {
+    "message": "Gör en egen"
+  },
+  "welcomeOwnExample": {
+    "message": "En adress, ett svar du ofta skickar, en länk..."
+  },
+  "welcomeKnow": {
+    "message": "Bra att veta"
+  },
+  "welcomeReload": {
+    "message": "Sidor som redan var öppna behöver laddas om en gång innan dina förkortningar fungerar där."
+  },
+  "welcomeToolbar": {
+    "message": "Med Slashtype-knappen i webbläsarens verktygsfält söker du efter, lägger till och ändrar textsnuttar. Den kan ligga bakom pusselbiten."
+  },
+  "welcomePrivate": {
+    "message": "Dina textsnuttar stannar i den här webbläsaren tills du ansluter ett bibliotek. Det du skriver på webbplatser sparas aldrig och skickas aldrig."
+  },
+  "welcomeConnect": {
+    "message": "Använder du redan Slashtype, eller vill du ha textsnuttarna på dina andra enheter?"
+  },
+  "locale": {
+    "message": "sv"
+  }
+}

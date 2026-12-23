@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Slashtype: Textbausteine & Text Expander"
+    "message": "Textbausteine & Text Expander - Slashtype"
   },
   "extDescription": {
     "message": "Textbausteine per Kürzel: Tippe ein /Kürzel in ein Textfeld und erhalte deinen Baustein, deine Vorlage oder Antwort. Ohne Konto."
@@ -256,5 +256,8 @@
   },
   "welcomeConnect": {
     "message": "Nutzt du Slashtype schon, oder möchtest du diese Textbausteine auf deinen anderen Geräten?"
+  },
+  "locale": {
+    "message": "de"
   }
 }

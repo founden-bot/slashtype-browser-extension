@@ -1,8 +1,9 @@
 /*
  * Slashtype in every page: when a keyword of the person's snippets is typed in a text field, it becomes the snippet's
- * full text (the rules are rules.js, loaded before this file). Nothing typed leaves the page: the text just before the
- * caret is read here only while a keyword is being typed (from the sign it begins with to its last character) and
- * compared with the snippets this extension keeps in its own storage (background.js).
+ * full text (the rules are rules.js, loaded before this file). Nothing typed leaves the page: at most LOOK_BACK
+ * characters before the caret are read here, when a typed character begins a keyword, while one is being typed and when
+ * a character could end one, only to compare them with the snippets this extension keeps in its own storage
+ * (background.js).
  *
  * While a keyword is being typed, a small list by the caret offers the snippets it may become (from 1.3.0): a click
  * takes one, Tab takes the first, Escape closes it, and typing on works as if it were not there. It stays away while the
@@ -313,10 +314,12 @@
       const row = node("div", { display: "flex", alignItems: "baseline", gap: "10px", padding: "7px 8px", borderRadius: "5px", cursor: "pointer", background: i === 0 ? c.first : "transparent" });
       row.setAttribute("role", "option");
       row.setAttribute("aria-selected", String(i === 0));
-      row.append(
+      const [key, name] = [
         node("span", { flex: "none", maxWidth: "50%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: c.key, font: "600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" }, keyword),
         node("span", { flex: "1", minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: c.muted }, names.get(keyword)?.slice(0, 90) || ""),
-      );
+      ];
+      key.dir = name.dir = "auto";
+      row.append(key, name);
       if (i === 0) row.append(node("span", { flex: "none", color: c.muted, border: `1px solid ${c.line}`, borderRadius: "4px", padding: "0 5px", fontSize: "11px" }, "Tab"));
       row.addEventListener("mouseenter", () => { for (const r of list.children) r.style.background = r === row ? c.first : "transparent"; });
       row.addEventListener("mousedown", (event) => {
@@ -360,14 +363,17 @@
   let pressedAt = -Infinity;
   const PRESSED_WITHIN = 1000;
 
+  /** Whether what was typed last came through an input method (rules.js, match: `late`). */
+  let composed = false;
+
   /** After a key: a keyword that is complete becomes its snippet; one still being typed is offered what it may become. */
-  async function look(field, typed, complete) {
+  async function look(field, typed, complete, late = false) {
     const turn = ++looks;
     await tick();
     const before = beforeCaret(field);
     if (!before) return closeOffers();
     if (complete && before.text.endsWith(typed)) {
-      const hit = R.match(idx, before.text, before.from === 0);
+      const hit = R.match(idx, before.text, before.from === 0, late);
       if (hit) {
         begun = false;
         closeOffers();
@@ -386,22 +392,41 @@
     showOffers(field, found, { node: before.node, start: end - found.typed.length, end, typed: found.typed });
   }
 
-  document.addEventListener("input", (event) => {
-    if (inserting || !expanding || idx.set.size === 0 || event.isComposing) return;
-    if (!event.isTrusted || performance.now() - pressedAt > PRESSED_WITHIN) return;
-    const typed = event.inputType === "insertText" && typeof event.data === "string" && Array.from(event.data).length === 1 ? event.data : "";
+  function typedInto(event, typed, late) {
     const complete = typed !== "" && R.mayExpand(idx, typed);
     if (offering && idx.firstSigns.has(typed)) begun = true;
     if (!complete && !begun) return;
     const target = typeof event.composedPath === "function" ? event.composedPath()[0] : event.target;
     const field = fieldOf(target) ?? fieldOf(deepActive());
-    if (field) void look(field, typed, complete);
+    if (field) void look(field, typed, complete, late);
+  }
+  const mayLook = () => !inserting && expanding && idx.set.size > 0 && performance.now() - pressedAt <= PRESSED_WITHIN;
+
+  document.addEventListener("input", (event) => {
+    // What an input method puts in is read when it hands the word over (compositionend, below), not while it is made.
+    if (event.isComposing || event.inputType === "insertCompositionText") return;
+    const late = composed;
+    composed = false;
+    if (!event.isTrusted || !mayLook()) return;
+    typedInto(event, event.inputType === "insertText" && typeof event.data === "string" && Array.from(event.data).length === 1 ? event.data : "", late);
+  }, true);
+
+  // Chrome marks compositionend as if a page had made it, so the word is taken from the last real compositionupdate, and
+  // each is looked at once: a page's own events still show it nothing.
+  let making = "";
+  document.addEventListener("compositionupdate", (event) => {
+    if (event.isTrusted) making = event.data;
+  }, true);
+  document.addEventListener("compositionend", (event) => {
+    composed = making !== "" && event.data === making;
+    making = "";
+    if (composed && mayLook()) typedInto(event, Array.from(event.data).at(-1), false);
   }, true);
 
   window.addEventListener("keydown", (event) => {
     if (!event.isTrusted) return;
     pressedAt = performance.now();
-    if (!shown) return;
+    if (!shown || event.isComposing) return;
     const plain = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
     if (plain && (event.key === "Tab" || event.key === "Escape")) {
       event.preventDefault();

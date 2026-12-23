@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Slashtype: expansor de texto y plantillas"
+    "message": "Expansor de texto y plantillas - Slashtype"
   },
   "extDescription": {
     "message": "Expansor de texto: escribe un /atajo en un campo de texto e inserta tus fragmentos, plantillas y respuestas. Sin cuenta."
@@ -256,5 +256,8 @@
   },
   "welcomeConnect": {
     "message": "¿Ya usas Slashtype o quieres estos fragmentos en tus otros dispositivos?"
+  },
+  "locale": {
+    "message": "es"
   }
 }

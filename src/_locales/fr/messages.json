@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Slashtype : raccourcis texte & réponses types"
+    "message": "Raccourcis texte & réponses types - Slashtype"
   },
   "extDescription": {
     "message": "Tapez un /raccourci dans un champ de texte pour insérer vos extraits, modèles et réponses types. Aucun compte nécessaire."
@@ -256,5 +256,8 @@
   },
   "welcomeConnect": {
     "message": "Vous utilisez déjà Slashtype, ou voulez ces extraits sur vos autres appareils ?"
+  },
+  "locale": {
+    "message": "fr"
   }
 }

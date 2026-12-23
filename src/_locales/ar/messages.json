@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "ردود جاهزة واختصارات النصوص - Slashtype"
+  },
+  "extDescription": {
+    "message": "اختصارات للنصوص والردود الجاهزة: اكتب /اختصار في أي حقل نص فيتحوّل إلى النص الكامل أو القالب الذي حفظته. دون الحاجة إلى حساب."
+  },
+  "menuSave": {
+    "message": "حفظ كنص جاهز في Slashtype"
+  },
+  "actionTitle": {
+    "message": "البحث في نصوصك الجاهزة - Slashtype"
+  },
+  "connectButton": {
+    "message": "ربط مكتبة"
+  },
+  "pairingTitle": {
+    "message": "أكمِل في علامة التبويب التي فُتحت"
+  },
+  "pairingLead": {
+    "message": "تأكّد من أن الرمز هناك يطابق هذا الرمز، ثم اضغط على الزر «Connect»."
+  },
+  "pairingOpen": {
+    "message": "فتحها مرة أخرى"
+  },
+  "pairingCheck": {
+    "message": "تم الربط"
+  },
+  "pairingRestart": {
+    "message": "البدء برمز جديد"
+  },
+  "search": {
+    "message": "ابحث في نصوصك الجاهزة"
+  },
+  "addOpen": {
+    "message": "إضافة"
+  },
+  "addOpenTitle": {
+    "message": "إضافة نص جاهز"
+  },
+  "snippetsList": {
+    "message": "النصوص الجاهزة"
+  },
+  "expandToggle": {
+    "message": "استبدال الاختصارات أثناء الكتابة"
+  },
+  "syncNow": {
+    "message": "المزامنة الآن"
+  },
+  "editSnippets": {
+    "message": "تعديل النصوص الجاهزة"
+  },
+  "disconnect": {
+    "message": "إلغاء الربط"
+  },
+  "addTitle": {
+    "message": "إضافة نص جاهز"
+  },
+  "addKeyword": {
+    "message": "الاختصار"
+  },
+  "addName": {
+    "message": "الاسم"
+  },
+  "addOptional": {
+    "message": "(اختياري)"
+  },
+  "addNameExample": {
+    "message": "خاتمة البريد الإلكتروني"
+  },
+  "addText": {
+    "message": "النص"
+  },
+  "addTextExample": {
+    "message": "مع خالص التحية،\nنور"
+  },
+  "addPlaceholders": {
+    "message": "يمكنك أيضًا استخدام المتغيرات {cursor} و{date} و{clipboard}."
+  },
+  "addSave": {
+    "message": "حفظ النص الجاهز"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "planCount": {
+    "message": "استخدمت $1 من أصل $2 نصًا جاهزًا مجانيًا."
+  },
+  "planFull": {
+    "message": "استخدمت كل النصوص الجاهزة المجانية ($1)."
+  },
+  "planUnlimited": {
+    "message": "بلا حدود مع Personal"
+  },
+  "planGetUnlimited": {
+    "message": "نصوص جاهزة بلا حدود مع مكتبة Personal"
+  },
+  "rateAsk": {
+    "message": "هل يوفّر عليك Slashtype عناء الكتابة؟ تقييمك يساعد الآخرين في العثور عليه."
+  },
+  "rateLink": {
+    "message": "قيّمه على $1"
+  },
+  "rateNo": {
+    "message": "لا، شكرًا"
+  },
+  "syncedNow": {
+    "message": "تمت المزامنة الآن"
+  },
+  "syncedMinutes": {
+    "message": "تمت المزامنة قبل $1 د"
+  },
+  "syncedHours": {
+    "message": "تمت المزامنة قبل $1 س"
+  },
+  "syncedDays": {
+    "message": "تمت المزامنة قبل $1 ي"
+  },
+  "syncing": {
+    "message": "تجري المزامنة..."
+  },
+  "syncFailed": {
+    "message": "تعذّرت المزامنة الآن"
+  },
+  "notSynced": {
+    "message": "لم تتم المزامنة بعد"
+  },
+  "emptyLibrary": {
+    "message": "لا توجد نصوص جاهزة بعد. أضف نصًا، ثم اكتب اختصاره في أي حقل نص."
+  },
+  "addFirst": {
+    "message": "إضافة أول نص جاهز"
+  },
+  "noMatch": {
+    "message": "لا يوجد نص جاهز مطابق."
+  },
+  "needKeyword": {
+    "message": "أدخِل اختصارًا، مثل /توقيع."
+  },
+  "needText": {
+    "message": "أدخِل محتوى النص الجاهز."
+  },
+  "saved": {
+    "message": "تم حفظ $1. اكتبه في أي حقل نص."
+  },
+  "addFullCount": {
+    "message": "استخدمت كل النصوص الجاهزة المجانية ($1)."
+  },
+  "addFull": {
+    "message": "استخدمت كل نصوصك الجاهزة المجانية."
+  },
+  "exists": {
+    "message": "لديك بالفعل نص جاهز بالاختصار $1."
+  },
+  "couldNotSave": {
+    "message": "تعذّر حفظ النص الجاهز في Slashtype. حاول مرة أخرى."
+  },
+  "copied": {
+    "message": "تم نسخ النص الجاهز $1. انقر داخل حقل نص والصقه."
+  },
+  "clickFirst": {
+    "message": "انقر أولًا داخل حقل نص في الصفحة، ثم اختر النص الجاهز مرة أخرى."
+  },
+  "couldNotStart": {
+    "message": "تعذّر تشغيل Slashtype. أغلق هذه النافذة وحاول مرة أخرى."
+  },
+  "keyOff": {
+    "message": "أُلغي ربط هذا المتصفح لأن مفتاحه أُوقف على slashtype.co. اربطه مرة أخرى."
+  },
+  "keyOffShort": {
+    "message": "أُلغي ربط هذا المتصفح لأن مفتاحه أُوقف على slashtype.co."
+  },
+  "busy": {
+    "message": "خدمة Slashtype مشغولة حاليًا. حاول مرة أخرى بعد دقيقة."
+  },
+  "unreachable": {
+    "message": "تعذّر الاتصال بخدمة Slashtype. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى."
+  },
+  "change": {
+    "message": "تعديل"
+  },
+  "changeTitle": {
+    "message": "تعديل النص الجاهز"
+  },
+  "delete": {
+    "message": "حذف النص الجاهز"
+  },
+  "deleted": {
+    "message": "تم حذف $1."
+  },
+  "keywordSpaces": {
+    "message": "لا يمكن أن يحتوي الاختصار على مسافات."
+  },
+  "offerToggle": {
+    "message": "عرض النصوص الجاهزة المطابقة أثناء كتابة الاختصار"
+  },
+  "ownNote": {
+    "message": "تُحفظ نصوصك الجاهزة في هذا المتصفح فقط. اربط مكتبة Slashtype مجانية لتجدها على أجهزتك الأخرى أيضًا."
+  },
+  "starter1Keyword": {
+    "message": "/تاريخ"
+  },
+  "starter1Name": {
+    "message": "تاريخ اليوم"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/شكرا"
+  },
+  "starter2Name": {
+    "message": "شكر، والرد لاحقًا"
+  },
+  "starter2Text": {
+    "message": "شكرًا على رسالتكم. سأتابع الأمر وأرد عليكم خلال يوم عمل واحد."
+  },
+  "starter3Keyword": {
+    "message": "/توقيع"
+  },
+  "starter3Name": {
+    "message": "خاتمة، والمؤشر ينتظر اسمك"
+  },
+  "starter3Text": {
+    "message": "مع خالص التحية،\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "اكتب $1 في الحقل"
+  },
+  "welcomeBox": {
+    "message": "جرّبه هنا"
+  },
+  "welcomeDone": {
+    "message": "هذا كل شيء. وهكذا يعمل في حقول النص على المواقع التي تستخدمها."
+  },
+  "welcomeMore": {
+    "message": "جرّب أيضًا $1 ثم $2."
+  },
+  "welcomeOwn": {
+    "message": "أنشئ نصك الجاهز"
+  },
+  "welcomeOwnExample": {
+    "message": "عنوان، أو رد ترسله كثيرًا، أو رابط..."
+  },
+  "welcomeKnow": {
+    "message": "معلومات مفيدة"
+  },
+  "welcomeReload": {
+    "message": "الصفحات التي كانت مفتوحة من قبل تحتاج إلى إعادة تحميل مرة واحدة حتى تعمل اختصاراتك فيها."
+  },
+  "welcomeToolbar": {
+    "message": "من زر Slashtype في شريط أدوات المتصفح يمكنك البحث في نصوصك الجاهزة وإضافتها وتعديلها. قد تجده تحت أيقونة قطعة الأحجية."
+  },
+  "welcomePrivate": {
+    "message": "تبقى نصوصك الجاهزة في هذا المتصفح إلى أن تربط مكتبة. ما تكتبه على المواقع لا يُخزَّن ولا يُرسَل أبدًا."
+  },
+  "welcomeConnect": {
+    "message": "هل تستخدم Slashtype بالفعل، أو تريد هذه النصوص الجاهزة على أجهزتك الأخرى؟"
+  },
+  "locale": {
+    "message": "ar"
+  }
+}

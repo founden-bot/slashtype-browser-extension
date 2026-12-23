@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Slashtype: expansor de texto e atalhos"
+    "message": "Expansor de texto e atalhos - Slashtype"
   },
   "extDescription": {
     "message": "Expansor de texto: digite um /atalho em um campo de texto e insira seus trechos, modelos e respostas prontas. Sem criar conta."
@@ -256,5 +256,8 @@
   },
   "welcomeConnect": {
     "message": "Já usa o Slashtype ou quer estes trechos nos seus outros aparelhos?"
+  },
+  "locale": {
+    "message": "pt_BR"
   }
 }
