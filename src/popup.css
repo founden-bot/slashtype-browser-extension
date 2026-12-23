@@ -25,7 +25,7 @@ p { margin: 0 0 10px; }
 code, .kw { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--primary); }
 .small { font-size: 12px; color: var(--muted); }
 .problem { color: var(--primary); font-size: 12px; }
-.note { font-size: 12px; border: 1px solid var(--line); padding: 6px 8px; }
+.note { font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 button {
   font: inherit;
   cursor: pointer;
@@ -34,12 +34,15 @@ button {
   color: #fff;
   padding: 8px 12px;
   min-height: 34px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 button.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 button.link { background: none; border: none; color: var(--muted); padding: 0; min-height: 0; text-decoration: underline; text-underline-offset: 3px; font-size: 12px; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-#connect-button { width: 100%; margin: 4px 0 8px; }
+.own { border-top: 1px solid var(--line); padding-top: 10px; }
+.own p { margin-bottom: 8px; }
+#connect-button { width: 100%; }
+.links { display: flex; gap: 14px; }
 .row { display: flex; gap: 8px; margin-bottom: 10px; }
 .row button { flex: 1; }
 .code { font: 700 24px "JetBrains Mono", ui-monospace, monospace; letter-spacing: 3px; margin: 6px 0 12px; }
@@ -53,16 +56,17 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  border-radius: 2px;
+  border-radius: 6px;
 }
 #results { list-style: none; margin: 8px 0; padding: 0; max-height: 300px; overflow-y: auto; }
-#results li { padding: 7px 8px; cursor: pointer; border: 1px solid transparent; display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+#results li { padding: 7px 8px; cursor: pointer; border: 1px solid transparent; border-radius: 6px; display: flex; gap: 10px; align-items: baseline; min-width: 0; }
 #results li[aria-selected="true"] { border-color: var(--primary); }
 #results li .kw { flex: none; font-size: 12px; }
-#results li .what { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#results li .what { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+#results li .link { flex: none; }
 .toggle { display: flex; align-items: center; gap: 8px; margin: 10px 0; cursor: pointer; }
 .toggle input { accent-color: var(--primary); width: 16px; height: 16px; margin: 0; }
-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+footer:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; border-top: 1px solid var(--line); padding-top: 8px; }
 footer a { color: var(--muted); font-size: 12px; text-underline-offset: 3px; }
 #synced { margin-right: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -70,7 +74,7 @@ footer a { color: var(--muted); font-size: 12px; text-underline-offset: 3px; }
 #empty button { width: 100%; margin-top: 8px; }
 .plan { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
 .plan a { color: var(--primary); text-underline-offset: 3px; }
-.plan.full { color: var(--ink); border: 1px solid var(--primary); padding: 6px 8px; }
+.plan.full { color: var(--ink); border: 1px solid var(--primary); border-radius: 6px; padding: 6px 8px; }
 #add-form label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
 #add-form input, #add-form textarea {
   width: 100%;
@@ -79,7 +83,7 @@ footer a { color: var(--muted); font-size: 12px; text-underline-offset: 3px; }
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  border-radius: 2px;
+  border-radius: 6px;
 }
 #add-keyword { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 #add-form textarea { resize: vertical; min-height: 96px; }

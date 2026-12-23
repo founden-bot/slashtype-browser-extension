@@ -1,8 +1,15 @@
 /*
- * Slashtype in every page: when a keyword of the person's library is typed in a text field, it becomes the snippet's
- * full text (the rules are rules.js, loaded before this file). Nothing typed leaves the page: the field's text before
- * the caret is read here, at the moment a keyword's last character is typed, and compared with the library this
- * extension keeps in its own storage (background.js fetches it from the person's Slashtype account).
+ * Slashtype in every page: when a keyword of the person's snippets is typed in a text field, it becomes the snippet's
+ * full text (the rules are rules.js, loaded before this file). Nothing typed leaves the page: the text just before the
+ * caret is read here only while a keyword is being typed (from the sign it begins with to its last character) and
+ * compared with the snippets this extension keeps in its own storage (background.js).
+ *
+ * While a keyword is being typed, a small list by the caret offers the snippets it may become (from 1.3.0): a click
+ * takes one, Tab takes the first, Escape closes it, and typing on works as if it were not there. It stays away while the
+ * page shows a list of its own for the same field, and the toolbar window turns it off.
+ *
+ * Only what a person types counts (pressedAt): a page that writes a keyword into a field by itself, to see what it turns
+ * into, gets nothing.
  *
  * Password fields, email fields (they have no caret position) and fields that cannot be edited are never read.
  *
@@ -20,25 +27,31 @@
   const VALUE_TYPES = new Set(["", "text", "search", "url", "tel"]);
 
   let expanding = true;
+  let offering = true;
   let idx = R.index([]);
   let texts = new Map();
+  let names = new Map();
   let inserting = false;
   let lastField = null;
 
   function useLibrary(library) {
     const snippets = Array.isArray(library?.snippets) ? library.snippets : [];
     texts = new Map(snippets.map((s) => [String(s.keyword), String(s.text ?? "")]));
+    names = new Map(snippets.map((s) => [String(s.keyword), String(s.name || s.text || "").replace(/\s+/g, " ").trim()]));
     idx = R.index([...texts.keys()]);
   }
 
-  api.storage.local.get(["library", "expand"]).then((stored) => {
+  api.storage.local.get(["library", "expand", "offer"]).then((stored) => {
     useLibrary(stored.library);
     expanding = stored.expand !== false;
+    offering = stored.offer !== false;
   }, () => {});
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     if (changes.library) useLibrary(changes.library.newValue);
     if (changes.expand) expanding = changes.expand.newValue !== false;
+    if (changes.offer) offering = changes.offer.newValue !== false;
+    closeOffers();
   });
 
   /** The editable field a node is, or null: a text input or textarea, or a rich text editor (contenteditable). */
@@ -104,24 +117,23 @@
     return el.tagName === "INPUT" ? text.replace(/[\r\n]/g, "") : text;
   }
 
-  async function expandInValue(el, typed) {
-    await tick();
-    if (!el.isConnected || deepActive() !== el) return;
+  /** The text just before the caret of a text input or textarea, or null (text is selected, or it lost the focus). */
+  function beforeCaretInValue(el) {
+    if (!el.isConnected || deepActive() !== el) return null;
     const caret = el.selectionStart;
-    if (caret == null || caret !== el.selectionEnd) return;
+    if (caret == null || caret !== el.selectionEnd) return null;
     const from = Math.max(0, caret - LOOK_BACK);
-    const before = el.value.slice(from, caret);
-    if (!before.endsWith(typed)) return;
-    const hit = R.match(idx, before, from === 0);
-    if (!hit) return;
-    const snippet = texts.get(hit.keyword);
+    return { text: el.value.slice(from, caret), from };
+  }
+
+  /** Puts the snippet in place of its keyword, el.value[start, end). */
+  async function putInValue(el, { keyword, start, end, typed = keyword, after = "" }) {
+    const snippet = texts.get(keyword);
     if (snippet == null) return;
-    const start = from + hit.start;
-    const end = from + hit.end;
     const value = await filled(snippet);
-    if (el.value.slice(start, end) !== hit.keyword || el.value.slice(end, end + hit.after.length) !== hit.after) return;
+    if (el.value.slice(start, end) !== typed || el.value.slice(end, end + after.length) !== after) return;
     const inserted = replaceInValue(el, start, end, value.text);
-    let caretAt = start + inserted.length + hit.after.length;
+    let caretAt = start + inserted.length + after.length;
     if (value.cursorAt >= 0) {
       const head = value.text.slice(0, value.cursorAt);
       caretAt = start + (el.tagName === "INPUT" ? head.replace(/[\r\n]/g, "") : head).length;
@@ -177,25 +189,25 @@
     for (let i = 0; i < count; i++) sel.modify("move", direction, "character");
   }
 
-  async function expandInRich(host, typed) {
-    await tick();
+  /** The text just before the caret in a rich editor (of the text node it stands in), or null. */
+  function beforeCaretInRich(host) {
     const sel = selectionIn(host);
-    if (!sel || !sel.isCollapsed) return;
+    if (!sel || !sel.isCollapsed) return null;
     const node = sel.anchorNode;
-    const offset = sel.anchorOffset;
-    if (!node || node.nodeType !== Node.TEXT_NODE || !host.contains(node)) return;
-    const from = Math.max(0, offset - LOOK_BACK);
-    const before = node.data.slice(from, offset);
-    if (!before.endsWith(typed)) return;
-    const hit = R.match(idx, before, from === 0);
-    if (!hit) return;
-    const snippet = texts.get(hit.keyword);
+    if (!node || node.nodeType !== Node.TEXT_NODE || !host.contains(node)) return null;
+    const from = Math.max(0, sel.anchorOffset - LOOK_BACK);
+    return { text: node.data.slice(from, sel.anchorOffset), from, node };
+  }
+
+  /** Puts the snippet in place of its keyword, node.data[start, end). */
+  async function putInRich(host, { node, keyword, start, end, typed = keyword, after = "" }) {
+    const snippet = texts.get(keyword);
     if (snippet == null) return;
     const value = await filled(snippet);
-    if (!node.isConnected || node.data.slice(from + hit.start, from + hit.end) !== hit.keyword) return;
+    if (!node.isConnected || node.data.slice(start, end) !== typed) return;
     const range = document.createRange();
-    range.setStart(node, from + hit.start);
-    range.setEnd(node, from + hit.end);
+    range.setStart(node, start);
+    range.setEnd(node, end);
     const current = selectionIn(host);
     if (!current) return;
     current.removeAllRanges();
@@ -204,25 +216,214 @@
     if (!insertRich(host, value.text)) return;
     await tick();
     if (value.cursorAt >= 0) moveCaret(host, "backward", R.graphemes(value.text.slice(value.cursorAt)));
-    else if (hit.after) moveCaret(host, "forward", 1);
+    else if (after) moveCaret(host, "forward", 1);
     counted();
+  }
+
+  const beforeCaret = (field) => (field.kind === "value" ? beforeCaretInValue(field.el) : beforeCaretInRich(field.el));
+  const putIn = (field, at) => (field.kind === "value" ? putInValue(field.el, at) : putInRich(field.el, at));
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // The list of snippets a keyword being typed may become
+  // ---------------------------------------------------------------------------------------------------------------
+
+  /** Whether a keyword is being typed: from the sign it begins with, until nothing starts that way any more. */
+  let begun = false;
+  /** The list on show: { host, field, typed, keywords, at } or null. */
+  let shown = null;
+
+  function closeOffers() {
+    shown?.host.remove();
+    shown = null;
+  }
+
+  /** Whether the page itself has a list open for this field (its own commands, mentions, suggestions). */
+  function pageHasList(el) {
+    return el.getAttribute("aria-expanded") === "true" || Boolean(el.getAttribute("aria-activedescendant"))
+      || Boolean(el.closest('[role="combobox"][aria-expanded="true"]'));
+  }
+
+  const MIRRORED = ["boxSizing", "width", "borderTopWidth", "borderLeftWidth", "borderRightWidth", "borderTopStyle", "borderLeftStyle",
+    "borderRightStyle", "paddingTop", "paddingLeft", "paddingRight", "fontFamily", "fontSize", "fontWeight", "fontStyle",
+    "fontStretch", "letterSpacing", "wordSpacing", "lineHeight", "textTransform", "textIndent", "tabSize", "direction", "textAlign"];
+
+  /** Where the keyword being typed stands on the screen. An input does not say it, so its text is laid out once more. */
+  function placeOf(field, at, root) {
+    if (field.kind === "rich") {
+      const range = document.createRange();
+      range.setStart(at.node, at.start);
+      range.setEnd(at.node, at.end);
+      const r = range.getBoundingClientRect();
+      return { left: r.left, top: r.top, bottom: r.bottom };
+    }
+    const el = field.el;
+    const box = el.getBoundingClientRect();
+    if (el.tagName === "INPUT" && box.height < 60) {
+      const inside = laidOut(el, at.start, root, "pre");
+      return { left: Math.min(Math.max(box.left + inside.left - el.scrollLeft, box.left), box.right - 40), top: box.top, bottom: box.bottom };
+    }
+    const inside = laidOut(el, at.start, root, "pre-wrap");
+    const top = box.top + inside.top - el.scrollTop;
+    return { left: box.left + inside.left - el.scrollLeft, top, bottom: Math.min(top + inside.height, box.bottom) };
+  }
+
+  function laidOut(el, upTo, root, whiteSpace) {
+    const style = getComputedStyle(el);
+    const mirror = document.createElement("div");
+    for (const p of MIRRORED) mirror.style[p] = style[p];
+    Object.assign(mirror.style, { position: "absolute", visibility: "hidden", top: "0", left: "0", whiteSpace, overflowWrap: "break-word" });
+    if (whiteSpace === "pre") mirror.style.width = "auto";
+    mirror.textContent = el.value.slice(0, upTo);
+    const mark = document.createElement("span");
+    mark.textContent = "\u200b";
+    mirror.append(mark);
+    root.append(mirror);
+    const at = { left: mark.offsetLeft, top: mark.offsetTop, height: mark.offsetHeight };
+    mirror.remove();
+    return at;
+  }
+
+  function node(tag, style, text) {
+    const el = document.createElement(tag);
+    Object.assign(el.style, style);
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  /** Every style is set on the elements themselves, inside a closed shadow root: a page's own styles and its content
+   *  security policy leave it as it is. */
+  function showOffers(field, found, at) {
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const c = dark ? { paper: "#1C1917", ink: "#F2EFE9", muted: "#A59D93", line: "#3A3531", key: "#F0795F", first: "#2A2522" }
+      : { paper: "#FFFFFF", ink: "#1C1917", muted: "#6B645C", line: "#E2DDD3", key: "#BE301A", first: "#F7F5F0" };
+    closeOffers();
+    const host = node("div", { all: "initial" });
+    Object.assign(host.style, { position: "fixed", left: "0", top: "0", zIndex: "2147483647", display: "block" });
+    const root = host.attachShadow({ mode: "closed" });
+    (field.el.closest("dialog[open]") ?? document.fullscreenElement ?? document.documentElement).append(host);
+    const place = placeOf(field, at, root);
+    const list = node("div", {
+      boxSizing: "border-box", width: "320px", maxWidth: "calc(100vw - 16px)", padding: "4px", background: c.paper, color: c.ink,
+      border: `1px solid ${c.line}`, borderRadius: "8px", boxShadow: "0 8px 24px rgba(28,25,23,.18)", font: '13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif',
+      textAlign: "left", direction: "ltr", cursor: "default", userSelect: "none",
+    });
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Slashtype");
+    found.keywords.forEach((keyword, i) => {
+      const row = node("div", { display: "flex", alignItems: "baseline", gap: "10px", padding: "7px 8px", borderRadius: "5px", cursor: "pointer", background: i === 0 ? c.first : "transparent" });
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(i === 0));
+      row.append(
+        node("span", { flex: "none", maxWidth: "50%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: c.key, font: "600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" }, keyword),
+        node("span", { flex: "1", minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: c.muted }, names.get(keyword)?.slice(0, 90) || ""),
+      );
+      if (i === 0) row.append(node("span", { flex: "none", color: c.muted, border: `1px solid ${c.line}`, borderRadius: "4px", padding: "0 5px", fontSize: "11px" }, "Tab"));
+      row.addEventListener("mouseenter", () => { for (const r of list.children) r.style.background = r === row ? c.first : "transparent"; });
+      row.addEventListener("mousedown", (event) => {
+        if (event.isTrusted && event.button === 0) take(keyword);
+      });
+      list.append(row);
+    });
+    // The field keeps the focus: a press on the list is the list's alone. (pointerdown is only stopped, never cancelled:
+    // cancelling it takes the mousedown away as well.)
+    for (const type of ["pointerdown", "mousedown", "mouseup", "click", "touchstart"]) {
+      host.addEventListener(type, (event) => {
+        if (type === "mousedown") event.preventDefault();
+        event.stopPropagation();
+      });
+    }
+    root.append(list);
+    const size = list.getBoundingClientRect();
+    const below = place.bottom + 6 + size.height <= innerHeight || place.top - 6 - size.height < 0;
+    const want = { left: Math.max(8, Math.min(place.left, innerWidth - size.width - 8)), top: below ? place.bottom + 6 : place.top - 6 - size.height };
+    // Inside a dialog that is moved by a transform, "fixed" counts from the dialog: what the browser made of 0, 0 is taken off.
+    host.style.left = `${want.left - size.left}px`;
+    host.style.top = `${want.top - size.top}px`;
+    shown = { host, field, at };
+    shown.keywords = found.keywords;
+  }
+
+  function take(keyword) {
+    if (!shown) return;
+    const { field, at } = shown;
+    closeOffers();
+    begun = false;
+    void putIn(field, { ...at, keyword });
   }
 
   // ---------------------------------------------------------------------------------------------------------------
   // Typing
   // ---------------------------------------------------------------------------------------------------------------
 
+  let looks = 0;
+  /** When a key was last really pressed: a page can make input events, never a trusted key press. */
+  let pressedAt = -Infinity;
+  const PRESSED_WITHIN = 1000;
+
+  /** After a key: a keyword that is complete becomes its snippet; one still being typed is offered what it may become. */
+  async function look(field, typed, complete) {
+    const turn = ++looks;
+    await tick();
+    const before = beforeCaret(field);
+    if (!before) return closeOffers();
+    if (complete && before.text.endsWith(typed)) {
+      const hit = R.match(idx, before.text, before.from === 0);
+      if (hit) {
+        begun = false;
+        closeOffers();
+        await putIn(field, { ...hit, node: before.node, start: before.from + hit.start, end: before.from + hit.end });
+        return;
+      }
+    }
+    if (turn !== looks || !begun) return;
+    const found = offering && !pageHasList(field.el) ? R.offers(idx, before.text, before.from === 0) : null;
+    if (!found) {
+      closeOffers();
+      begun = idx.firstSigns.has(typed);
+      return;
+    }
+    const end = before.from + before.text.length;
+    showOffers(field, found, { node: before.node, start: end - found.typed.length, end, typed: found.typed });
+  }
+
   document.addEventListener("input", (event) => {
-    if (inserting || !expanding || idx.set.size === 0) return;
-    if (event.isComposing || event.inputType !== "insertText" || typeof event.data !== "string") return;
-    const typed = event.data;
-    if (Array.from(typed).length !== 1 || !R.mayExpand(idx, typed)) return;
+    if (inserting || !expanding || idx.set.size === 0 || event.isComposing) return;
+    if (!event.isTrusted || performance.now() - pressedAt > PRESSED_WITHIN) return;
+    const typed = event.inputType === "insertText" && typeof event.data === "string" && Array.from(event.data).length === 1 ? event.data : "";
+    const complete = typed !== "" && R.mayExpand(idx, typed);
+    if (offering && idx.firstSigns.has(typed)) begun = true;
+    if (!complete && !begun) return;
     const target = typeof event.composedPath === "function" ? event.composedPath()[0] : event.target;
     const field = fieldOf(target) ?? fieldOf(deepActive());
-    if (!field) return;
-    if (field.kind === "value") void expandInValue(field.el, typed);
-    else void expandInRich(field.el, typed);
+    if (field) void look(field, typed, complete);
   }, true);
+
+  window.addEventListener("keydown", (event) => {
+    if (!event.isTrusted) return;
+    pressedAt = performance.now();
+    if (!shown) return;
+    const plain = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+    if (plain && (event.key === "Tab" || event.key === "Escape")) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (event.key === "Tab") take(shown.keywords[0]);
+      else {
+        begun = false;
+        closeOffers();
+      }
+    } else if (/^(Arrow|Page|Home|End|Enter)/.test(event.key)) {
+      begun = false;
+      closeOffers();
+    }
+  }, true);
+  document.addEventListener("focusout", closeOffers, true);
+  document.addEventListener("mousedown", (event) => {
+    if (shown && event.target !== shown.host) closeOffers();
+  }, true);
+  document.addEventListener("scroll", (event) => {
+    if (shown && event.target?.contains?.(shown.field.el)) closeOffers();
+  }, true);
+  window.addEventListener("resize", closeOffers);
 
   document.addEventListener("focusin", (event) => {
     const target = typeof event.composedPath === "function" ? event.composedPath()[0] : event.target;

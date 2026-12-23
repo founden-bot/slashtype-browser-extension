@@ -40,7 +40,8 @@
     return tail[tail.length - 1] || "";
   }
 
-  /** The library's keywords, ready to match: the keywords, every start of one, and each keyword's last character. */
+  /** The library's keywords, ready to match: the keywords, every start of one, each keyword's last character, and the
+   *  signs keywords begin with ("/", ";"), where the list of offers may start. */
   function index(keywords) {
     const set = new Set();
     for (const raw of keywords || []) {
@@ -49,13 +50,15 @@
     }
     const prefixes = new Set();
     const lastChars = new Set();
+    const firstSigns = new Set();
     for (const keyword of set) {
       const chars = Array.from(keyword);
       for (let i = 1; i < chars.length; i++) prefixes.add(chars.slice(0, i).join(""));
       lastChars.add(chars[chars.length - 1]);
+      if (!LETTERISH.test(chars[0])) firstSigns.add(chars[0]);
     }
     const longestFirst = [...set].sort((a, b) => b.length - a.length);
-    return { set, prefixes, lastChars, longestFirst };
+    return { set, prefixes, lastChars, firstSigns, longestFirst };
   }
 
   /** Whether a typed character could finish a keyword or end a waiting one (cheap test before reading the field). */
@@ -85,6 +88,24 @@
       if (head.endsWith(keyword) && boundaryAt(head, head.length - keyword.length)) {
         return { keyword, start: head.length - keyword.length, end: head.length, after: typed };
       }
+    }
+    return null;
+  }
+
+  /**
+   * The snippets a person may be on their way to: the keywords that start with what stands before the caret, once two
+   * characters of one are there ("/s"), where a keyword may start. Only keywords that begin with a sign, so no ordinary
+   * word is ever answered with a list. Answers { typed, keywords } (at most `most`, the shortest first), or null.
+   */
+  function offers(idx, text, atStart, most = 5) {
+    if (!text || idx.set.size === 0) return null;
+    const longest = Math.min(text.length, idx.longestFirst[0].length);
+    for (let n = longest; n >= 2; n--) {
+      const typed = text.slice(-n);
+      if (SPACE.test(typed) || LETTERISH.test(typed[0])) continue;
+      if (typed.length === text.length ? !atStart : !startsAfter(lastCodePoint(text.slice(0, -n)))) continue;
+      const keywords = [...idx.set].filter((k) => k.startsWith(typed)).sort((a, b) => a.length - b.length || a.localeCompare(b));
+      if (keywords.length) return { typed, keywords: keywords.slice(0, most) };
     }
     return null;
   }
@@ -271,5 +292,5 @@
     return Array.from(text).length;
   }
 
-  root.SlashtypeRules = { startsAfter, ends, index, mayExpand, match, needsClipboard, fill, formatPattern, graphemes };
+  root.SlashtypeRules = { startsAfter, ends, index, mayExpand, match, offers, needsClipboard, fill, formatPattern, graphemes };
 })(typeof globalThis !== "undefined" ? globalThis : this);

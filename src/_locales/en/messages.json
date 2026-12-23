@@ -3,7 +3,7 @@
     "message": "Slashtype: Text Expander & Snippets"
   },
   "extDescription": {
-    "message": "Text expander: type a /keyword in any text box to insert your snippets, templates and canned responses. One library on every device."
+    "message": "Text expander: type a /keyword in any text box to insert your snippets, templates and canned responses. No account needed."
   },
   "menuSave": {
     "message": "Save as a Slashtype snippet"
@@ -11,17 +11,8 @@
   "actionTitle": {
     "message": "Slashtype: search your snippets"
   },
-  "connectTitle": {
-    "message": "Your snippets in every text box"
-  },
-  "connectLead": {
-    "message": "Type a keyword such as $1 in any field on the web and it becomes the full text. One library, shared with Slashtype on your Macs."
-  },
   "connectButton": {
-    "message": "Connect your library"
-  },
-  "connectFree": {
-    "message": "Free for 20 snippets, no card. You sign up or sign in on slashtype.co."
+    "message": "Connect a library"
   },
   "pairingTitle": {
     "message": "Finish in the tab that opened"
@@ -93,10 +84,10 @@
     "message": "Cancel"
   },
   "planCount": {
-    "message": "$1 of $2 snippets in your free library."
+    "message": "$1 of $2 free snippets."
   },
   "planFull": {
-    "message": "Your free library is full: $1 of $1 snippets."
+    "message": "All $1 free snippets are in use."
   },
   "planUnlimited": {
     "message": "Unlimited with Personal"
@@ -135,7 +126,7 @@
     "message": "Not synced yet"
   },
   "emptyLibrary": {
-    "message": "Your library has no snippets yet. Add one, then type its keyword in any text box."
+    "message": "No snippets yet. Add one, then type its keyword in any text box."
   },
   "addFirst": {
     "message": "Add your first snippet"
@@ -153,13 +144,13 @@
     "message": "Saved $1. Type it in any text box."
   },
   "addFullCount": {
-    "message": "Your free library is full ($1 snippets)."
+    "message": "All $1 free snippets are in use."
   },
   "addFull": {
-    "message": "Your free library is full."
+    "message": "Your free snippets are all in use."
   },
   "exists": {
-    "message": "Your library already has a snippet for $1."
+    "message": "You already have a snippet for $1."
   },
   "couldNotSave": {
     "message": "Slashtype could not save it. Try again."
@@ -185,7 +176,85 @@
   "unreachable": {
     "message": "Could not reach Slashtype. Check your connection and try again."
   },
-  "connectFirst": {
-    "message": "Connect your library first."
+  "change": {
+    "message": "Change"
+  },
+  "changeTitle": {
+    "message": "Change this snippet"
+  },
+  "delete": {
+    "message": "Delete this snippet"
+  },
+  "deleted": {
+    "message": "Deleted $1."
+  },
+  "keywordSpaces": {
+    "message": "A keyword has no spaces."
+  },
+  "offerToggle": {
+    "message": "Show matching snippets while I type a keyword"
+  },
+  "ownNote": {
+    "message": "Your snippets are kept in this browser only. Connect a free Slashtype library to have them on your other devices too."
+  },
+  "starter1Keyword": {
+    "message": "/date"
+  },
+  "starter1Name": {
+    "message": "Today's date"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/thanks"
+  },
+  "starter2Name": {
+    "message": "Thank you, reply to follow"
+  },
+  "starter2Text": {
+    "message": "Thank you for your message. I'll look into it and get back to you within one working day."
+  },
+  "starter3Keyword": {
+    "message": "/regards"
+  },
+  "starter3Name": {
+    "message": "Sign-off, the cursor waits for your name"
+  },
+  "starter3Text": {
+    "message": "Best regards,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Type $1 in the box"
+  },
+  "welcomeBox": {
+    "message": "Try it here"
+  },
+  "welcomeDone": {
+    "message": "That's it. It works like this in the text boxes of the websites you use."
+  },
+  "welcomeMore": {
+    "message": "Two more to try: $1 and $2."
+  },
+  "welcomeOwn": {
+    "message": "Make your own"
+  },
+  "welcomeOwnExample": {
+    "message": "An address, a reply you send often, a link..."
+  },
+  "welcomeKnow": {
+    "message": "Good to know"
+  },
+  "welcomeReload": {
+    "message": "Pages that were already open need one reload before your keywords work there."
+  },
+  "welcomeToolbar": {
+    "message": "The Slashtype button in your browser's toolbar searches, adds and changes snippets. It may be behind the puzzle piece."
+  },
+  "welcomePrivate": {
+    "message": "Your snippets stay in this browser until you connect a library. What you type on websites is never stored or sent."
+  },
+  "welcomeConnect": {
+    "message": "Already use Slashtype, or want these snippets on your other devices?"
   }
 }

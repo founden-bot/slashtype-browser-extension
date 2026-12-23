@@ -1,40 +1,24 @@
-/* The toolbar button's window: connect this browser to a Slashtype library, search it and put a snippet into the
- * field you were typing in, add a snippet (also text selected on a page, through the right-click entry), see how full a
- * free library is, turn typing expansion on or off. background.js does the connecting, adding and syncing. */
+/* The toolbar button's window: search the snippets and put one into the field you were typing in, add one (also text
+ * selected on a page, through the right-click entry), change or delete the ones kept in this browser, connect a
+ * Slashtype library, see how full a free one is, turn typing expansion and the list of offers on or off.
+ * background.js does the keeping, connecting, adding and syncing. */
 (() => {
   "use strict";
   const api = globalThis.browser ?? globalThis.chrome;
   const R = globalThis.SlashtypeRules;
+  const { t, parts, translate } = globalThis.SlashtypeWords;
   const $ = (id) => document.getElementById(id);
-  const sections = ["connect", "pairing", "library", "add"];
+  const sections = ["pairing", "library", "add"];
   const openedToAdd = new URLSearchParams(location.search).has("add");
   let snippets = [];
   let shown = [];
   let selected = 0;
   let current = null;
+  /** The keyword of the snippet being changed, or null while the form adds a new one. */
+  let changing = null;
 
   const send = (type, extra = {}) => api.runtime.sendMessage({ type, ...extra });
 
-  /** A message in the browser's language (_locales), with $1, $2 filled; English where a language has none. */
-  const t = (key, ...subs) => api.i18n?.getMessage(key, subs.map(String)) || key;
-
-  /** A message whose $1, $2 are nodes (a link, a code sample), as the nodes and the text around them. */
-  function parts(key, ...nodes) {
-    const marked = t(key, ...nodes.map((_, i) => `\u0001${i}\u0001`));
-    return marked.split(/\u0001(\d)\u0001/).map((piece, i) => (i % 2 ? nodes[Number(piece)] : piece)).filter((piece) => piece !== "");
-  }
-
-  /** The window's own words, from data-i18n (text), data-i18n-placeholder, -title and -aria-label. */
-  function translate() {
-    document.documentElement.lang = (api.i18n?.getMessage("@@ui_locale") || "en").replace("_", "-");
-    for (const el of document.querySelectorAll("[data-i18n]")) {
-      const code = el.querySelector("code");
-      el.replaceChildren(...(code ? parts(el.dataset.i18n, code) : [t(el.dataset.i18n)]));
-    }
-    for (const [attr, name] of [["i18nPlaceholder", "placeholder"], ["i18nTitle", "title"], ["i18nAriaLabel", "aria-label"]]) {
-      for (const el of document.querySelectorAll(`[data-${attr.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}]`)) el.setAttribute(name, t(el.dataset[attr]));
-    }
-  }
   translate();
 
   function show(id) {
@@ -63,18 +47,25 @@
     return a;
   }
 
+  /** What a person has here: a connected library's plan, or as many snippets as this browser keeps without one. */
+  function planNow() {
+    if (current?.connected) return current.plan;
+    return { personal: false, freeSnippets: current?.keptLimit ?? null, upgrade: `${current?.site}/pricing` };
+  }
+
   /** How full a free library is, and where the Personal library lifts the limit. Nothing for the full library. */
   function renderPlan() {
-    const plan = current?.plan;
+    const plan = planNow();
     const line = $("plan");
     const free = plan && !plan.personal ? plan.freeSnippets : null;
     line.hidden = !free;
     if (!free) return;
-    const full = snippets.length >= free;
+    const count = current?.connected ? snippets.length : current?.kept ?? snippets.length;
+    const full = count >= free;
     line.classList.toggle("full", full);
     const upgrade = plan.upgrade ? link(full ? t("planGetUnlimited") : t("planUnlimited"), fromHere(plan.upgrade, full ? "library-full" : "plan-line")) : null;
     line.replaceChildren(
-      `${full ? t("planFull", free) : t("planCount", snippets.length, free)} `,
+      `${full ? t("planFull", free) : t("planCount", count, free)} `,
       ...(upgrade ? [upgrade] : []),
     );
   }
@@ -134,6 +125,18 @@
       what.className = "what";
       what.textContent = s.name || oneLine(s.text);
       li.append(kw, what);
+      if (s.here) {
+        const change = document.createElement("button");
+        change.type = "button";
+        change.className = "link";
+        change.textContent = t("change");
+        change.setAttribute("aria-label", `${t("change")}: ${s.keyword}`);
+        change.addEventListener("click", (event) => {
+          event.stopPropagation();
+          openChange(s);
+        });
+        li.append(change);
+      }
       li.addEventListener("click", () => void choose(s));
       return li;
     }));
@@ -157,22 +160,46 @@
     renderPlan();
   }
 
-  function openAdd(text) {
+  /** The form, for a new snippet (`text` is what was selected on a page) or for changing one kept in this browser. */
+  function openForm(snippet) {
+    changing = snippet.was ?? null;
     show("add");
+    $("add-title").textContent = t(changing ? "changeTitle" : "addTitle");
     $("add-problem").hidden = true;
-    $("add-keyword").value = $("add-keyword").value || "/";
-    if (text) $("add-text").value = text;
+    $("add-delete").hidden = !changing;
+    $("add-keyword").value = snippet.keyword;
+    $("add-name").value = snippet.name;
+    $("add-text").value = snippet.text;
     $("add-save").disabled = false;
     const keyword = $("add-keyword");
     keyword.focus();
     keyword.setSelectionRange(keyword.value.length, keyword.value.length);
   }
 
+  const openAdd = (text) => openForm({ keyword: "/", name: "", text });
+  const openChange = (s) => openForm({ ...s, was: s.keyword });
+
   function closeAdd() {
-    $("add-form").reset();
+    changing = null;
     void send("slashtype:forget-draft");
     show("library");
     $("search").focus();
+  }
+
+  /** Back to the list, with a line that says what just happened. */
+  async function done(line) {
+    changing = null;
+    show("library");
+    await render(await send("slashtype:status"));
+    $("copied").textContent = line;
+    $("copied").hidden = false;
+  }
+
+  async function remove() {
+    const keyword = changing;
+    if (!keyword) return;
+    await send("slashtype:delete", { keyword });
+    await done(t("deleted", keyword));
   }
 
   async function saveAdd(event) {
@@ -195,25 +222,21 @@
     $("add-save").disabled = true;
     let answer;
     try {
-      answer = await send("slashtype:add", { snippet });
+      answer = await (changing ? send("slashtype:change", { snippet, was: changing }) : send("slashtype:add", { snippet }));
     } catch (error) {
       answer = { ok: false, error: String(error?.message ?? error) };
     }
     $("add-save").disabled = false;
     if (answer?.ok) {
-      $("add-form").reset();
       if (openedToAdd) {
         window.close();
         return;
       }
-      show("library");
-      await render(await send("slashtype:status"));
-      $("copied").textContent = t("saved", answer.keyword);
-      $("copied").hidden = false;
+      await done(t("saved", answer.keyword));
       return;
     }
     if (answer?.reason === "limit") {
-      const free = current?.plan?.freeSnippets;
+      const free = planNow()?.freeSnippets;
       problem.replaceChildren(
         `${free ? t("addFullCount", free) : t("addFull")} `,
         ...(answer.upgrade ? [link(t("planGetUnlimited"), fromHere(answer.upgrade, "add-limit"))] : []),
@@ -252,17 +275,22 @@
   async function render(status) {
     current = status;
     if (!status || status.error) {
-      show("connect");
-      $("connect-problem").textContent = status?.error ?? t("couldNotStart");
-      $("connect-problem").hidden = false;
+      show("library");
+      $("problem").textContent = status?.error ?? t("couldNotStart");
+      $("problem").hidden = false;
       return;
     }
-    if (status.connected) {
+    if (status.connected || !status.pairing) {
       const adding = !$("add").hidden;
       show(adding ? "add" : "library");
       const stored = await api.storage.local.get("library");
       snippets = Array.isArray(stored.library?.snippets) ? stored.library.snippets : [];
       $("expand").checked = status.expand;
+      $("offer").checked = status.offer;
+      $("own").hidden = status.connected;
+      $("connected").hidden = !status.connected;
+      $("problem").textContent = t("keyOff");
+      $("problem").hidden = status.connected || status.problem !== "key_off";
       $("synced").textContent = status.problem === "offline" ? t("syncFailed") : status.syncedAt ? ago(status.syncedAt) : t("notSynced");
       $("edit").href = utm("/app");
       renderList();
@@ -272,15 +300,8 @@
       else $("search").focus();
       return;
     }
-    if (status.pairing) {
-      show("pairing");
-      $("pairing-code").textContent = status.pairing.code;
-      return;
-    }
-    show("connect");
-    const problem = $("connect-problem");
-    problem.hidden = status.problem !== "key_off";
-    problem.textContent = t("keyOff");
+    show("pairing");
+    $("pairing-code").textContent = status.pairing.code;
   }
 
   async function act(type, extra) {
@@ -292,6 +313,7 @@
   }
 
   $("connect-button").addEventListener("click", () => void act("slashtype:connect"));
+  $("pairing-cancel").addEventListener("click", () => void act("slashtype:disconnect"));
   $("pairing-open").addEventListener("click", () => void act("slashtype:connect"));
   $("pairing-restart").addEventListener("click", () => void act("slashtype:connect", { fresh: true }));
   $("pairing-check").addEventListener("click", () => void act("slashtype:sync"));
@@ -301,7 +323,9 @@
   });
   $("disconnect").addEventListener("click", () => void act("slashtype:disconnect"));
   $("expand").addEventListener("change", (event) => void api.storage.local.set({ expand: event.target.checked }));
+  $("offer").addEventListener("change", (event) => void api.storage.local.set({ offer: event.target.checked }));
   $("add-open").addEventListener("click", () => openAdd(""));
+  $("add-delete").addEventListener("click", () => void remove());
   $("add-cancel").addEventListener("click", () => {
     if (openedToAdd) window.close();
     else closeAdd();
@@ -316,7 +340,7 @@
   // Text chosen with the right-click entry while this window opens arrives a moment later.
   api.storage.onChanged.addListener((changes, area) => {
     const text = changes.draft?.newValue?.text;
-    if (area === "local" && text && current?.connected && $("add").hidden) openAdd(text);
+    if (area === "local" && text && current && $("add").hidden) openAdd(text);
   });
   $("search").addEventListener("input", () => {
     selected = 0;

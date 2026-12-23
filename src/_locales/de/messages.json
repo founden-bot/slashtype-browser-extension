@@ -3,7 +3,7 @@
     "message": "Slashtype: Textbausteine & Text Expander"
   },
   "extDescription": {
-    "message": "Textbausteine per Kürzel: Tippe ein /Kürzel in ein Textfeld und erhalte deinen Baustein, deine Vorlage oder Antwort. Überall gleich."
+    "message": "Textbausteine per Kürzel: Tippe ein /Kürzel in ein Textfeld und erhalte deinen Baustein, deine Vorlage oder Antwort. Ohne Konto."
   },
   "menuSave": {
     "message": "Als Slashtype-Textbaustein speichern"
@@ -11,17 +11,8 @@
   "actionTitle": {
     "message": "Slashtype: Textbausteine durchsuchen"
   },
-  "connectTitle": {
-    "message": "Deine Textbausteine in jedem Textfeld"
-  },
-  "connectLead": {
-    "message": "Tippe ein Kürzel wie $1 in ein beliebiges Feld im Web, und es wird zum vollständigen Text. Eine Bibliothek, geteilt mit Slashtype auf deinen Macs."
-  },
   "connectButton": {
     "message": "Bibliothek verbinden"
-  },
-  "connectFree": {
-    "message": "Kostenlos für 20 Textbausteine, ohne Karte. Du registrierst dich oder meldest dich auf slashtype.co an."
   },
   "pairingTitle": {
     "message": "Im geöffneten Tab abschließen"
@@ -93,10 +84,10 @@
     "message": "Abbrechen"
   },
   "planCount": {
-    "message": "$1 von $2 Textbausteinen in deiner kostenlosen Bibliothek."
+    "message": "$1 von $2 kostenlosen Textbausteinen."
   },
   "planFull": {
-    "message": "Deine kostenlose Bibliothek ist voll: $1 von $1 Textbausteinen."
+    "message": "Alle $1 kostenlosen Textbausteine sind belegt."
   },
   "planUnlimited": {
     "message": "Unbegrenzt mit Personal"
@@ -135,7 +126,7 @@
     "message": "Noch nicht synchronisiert"
   },
   "emptyLibrary": {
-    "message": "Deine Bibliothek hat noch keine Textbausteine. Füge einen hinzu und tippe dann sein Kürzel in ein Textfeld."
+    "message": "Noch keine Textbausteine. Füge einen hinzu und tippe dann sein Kürzel in ein Textfeld."
   },
   "addFirst": {
     "message": "Ersten Textbaustein hinzufügen"
@@ -153,13 +144,13 @@
     "message": "$1 gespeichert. Tippe es in ein beliebiges Textfeld."
   },
   "addFullCount": {
-    "message": "Deine kostenlose Bibliothek ist voll ($1 Textbausteine)."
+    "message": "Alle $1 kostenlosen Textbausteine sind belegt."
   },
   "addFull": {
-    "message": "Deine kostenlose Bibliothek ist voll."
+    "message": "Deine kostenlosen Textbausteine sind alle belegt."
   },
   "exists": {
-    "message": "Deine Bibliothek hat schon einen Textbaustein für $1."
+    "message": "Du hast schon einen Textbaustein für $1."
   },
   "couldNotSave": {
     "message": "Slashtype konnte ihn nicht speichern. Versuche es noch einmal."
@@ -185,7 +176,85 @@
   "unreachable": {
     "message": "Slashtype ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
   },
-  "connectFirst": {
-    "message": "Verbinde zuerst deine Bibliothek."
+  "change": {
+    "message": "Ändern"
+  },
+  "changeTitle": {
+    "message": "Textbaustein ändern"
+  },
+  "delete": {
+    "message": "Textbaustein löschen"
+  },
+  "deleted": {
+    "message": "$1 gelöscht."
+  },
+  "keywordSpaces": {
+    "message": "Ein Kürzel enthält keine Leerzeichen."
+  },
+  "offerToggle": {
+    "message": "Passende Textbausteine beim Tippen eines Kürzels zeigen"
+  },
+  "ownNote": {
+    "message": "Deine Textbausteine liegen nur in diesem Browser. Verbinde eine kostenlose Slashtype-Bibliothek, um sie auch auf deinen anderen Geräten zu haben."
+  },
+  "starter1Keyword": {
+    "message": "/datum"
+  },
+  "starter1Name": {
+    "message": "Heutiges Datum"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/danke"
+  },
+  "starter2Name": {
+    "message": "Danke, Antwort folgt"
+  },
+  "starter2Text": {
+    "message": "Vielen Dank für Ihre Nachricht. Ich kümmere mich darum und melde mich innerhalb eines Werktags bei Ihnen."
+  },
+  "starter3Keyword": {
+    "message": "/gruss"
+  },
+  "starter3Name": {
+    "message": "Grußformel, der Cursor wartet auf deinen Namen"
+  },
+  "starter3Text": {
+    "message": "Mit freundlichen Grüßen\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Tippe $1 in das Feld"
+  },
+  "welcomeBox": {
+    "message": "Hier ausprobieren"
+  },
+  "welcomeDone": {
+    "message": "Das war's. So funktioniert es in den Textfeldern der Websites, die du nutzt."
+  },
+  "welcomeMore": {
+    "message": "Noch zwei zum Ausprobieren: $1 und $2."
+  },
+  "welcomeOwn": {
+    "message": "Erstelle deinen eigenen"
+  },
+  "welcomeOwnExample": {
+    "message": "Eine Adresse, eine häufige Antwort, ein Link ..."
+  },
+  "welcomeKnow": {
+    "message": "Gut zu wissen"
+  },
+  "welcomeReload": {
+    "message": "Seiten, die schon offen waren, müssen einmal neu geladen werden, damit deine Kürzel dort funktionieren."
+  },
+  "welcomeToolbar": {
+    "message": "Über die Slashtype-Schaltfläche in der Symbolleiste suchst, ergänzt und änderst du Textbausteine. Sie steckt eventuell hinter dem Puzzleteil."
+  },
+  "welcomePrivate": {
+    "message": "Deine Textbausteine bleiben in diesem Browser, bis du eine Bibliothek verbindest. Was du auf Websites tippst, wird nie gespeichert oder gesendet."
+  },
+  "welcomeConnect": {
+    "message": "Nutzt du Slashtype schon, oder möchtest du diese Textbausteine auf deinen anderen Geräten?"
   }
 }

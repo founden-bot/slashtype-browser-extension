@@ -3,7 +3,7 @@
     "message": "Slashtype : raccourcis texte & réponses types"
   },
   "extDescription": {
-    "message": "Tapez un /raccourci dans un champ de texte pour insérer vos extraits, modèles et réponses types. La même bibliothèque partout."
+    "message": "Tapez un /raccourci dans un champ de texte pour insérer vos extraits, modèles et réponses types. Aucun compte nécessaire."
   },
   "menuSave": {
     "message": "Enregistrer comme extrait Slashtype"
@@ -11,17 +11,8 @@
   "actionTitle": {
     "message": "Slashtype : rechercher vos extraits"
   },
-  "connectTitle": {
-    "message": "Vos extraits dans chaque champ de texte"
-  },
-  "connectLead": {
-    "message": "Tapez un raccourci comme $1 dans n'importe quel champ sur le web et il devient le texte complet. Une seule bibliothèque, partagée avec Slashtype sur vos Mac."
-  },
   "connectButton": {
-    "message": "Connecter votre bibliothèque"
-  },
-  "connectFree": {
-    "message": "Gratuit jusqu'à 20 extraits, sans carte. Vous vous inscrivez ou vous connectez sur slashtype.co."
+    "message": "Connecter une bibliothèque"
   },
   "pairingTitle": {
     "message": "Terminez dans l'onglet ouvert"
@@ -93,10 +84,10 @@
     "message": "Annuler"
   },
   "planCount": {
-    "message": "$1 extraits sur $2 dans votre bibliothèque gratuite."
+    "message": "$1 extraits gratuits sur $2."
   },
   "planFull": {
-    "message": "Votre bibliothèque gratuite est pleine : $1 extraits sur $1."
+    "message": "Vos $1 extraits gratuits sont tous utilisés."
   },
   "planUnlimited": {
     "message": "Illimité avec Personal"
@@ -135,7 +126,7 @@
     "message": "Pas encore synchronisé"
   },
   "emptyLibrary": {
-    "message": "Votre bibliothèque ne contient encore aucun extrait. Ajoutez-en un, puis tapez son raccourci dans un champ de texte."
+    "message": "Aucun extrait pour l'instant. Ajoutez-en un, puis tapez son raccourci dans un champ de texte."
   },
   "addFirst": {
     "message": "Ajouter votre premier extrait"
@@ -153,13 +144,13 @@
     "message": "$1 enregistré. Tapez-le dans n'importe quel champ de texte."
   },
   "addFullCount": {
-    "message": "Votre bibliothèque gratuite est pleine ($1 extraits)."
+    "message": "Vos $1 extraits gratuits sont tous utilisés."
   },
   "addFull": {
-    "message": "Votre bibliothèque gratuite est pleine."
+    "message": "Vos extraits gratuits sont tous utilisés."
   },
   "exists": {
-    "message": "Votre bibliothèque a déjà un extrait pour $1."
+    "message": "Vous avez déjà un extrait pour $1."
   },
   "couldNotSave": {
     "message": "Slashtype n'a pas pu l'enregistrer. Réessayez."
@@ -185,7 +176,85 @@
   "unreachable": {
     "message": "Impossible de joindre Slashtype. Vérifiez votre connexion et réessayez."
   },
-  "connectFirst": {
-    "message": "Connectez d'abord votre bibliothèque."
+  "change": {
+    "message": "Modifier"
+  },
+  "changeTitle": {
+    "message": "Modifier cet extrait"
+  },
+  "delete": {
+    "message": "Supprimer cet extrait"
+  },
+  "deleted": {
+    "message": "$1 supprimé."
+  },
+  "keywordSpaces": {
+    "message": "Un raccourci ne contient pas d'espace."
+  },
+  "offerToggle": {
+    "message": "Afficher les extraits possibles pendant que je tape un raccourci"
+  },
+  "ownNote": {
+    "message": "Vos extraits sont conservés dans ce navigateur uniquement. Connectez une bibliothèque Slashtype gratuite pour les avoir aussi sur vos autres appareils."
+  },
+  "starter1Keyword": {
+    "message": "/date"
+  },
+  "starter1Name": {
+    "message": "Date du jour"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/merci"
+  },
+  "starter2Name": {
+    "message": "Merci, réponse à suivre"
+  },
+  "starter2Text": {
+    "message": "Merci pour votre message. Je m'en occupe et je reviens vers vous sous un jour ouvré."
+  },
+  "starter3Keyword": {
+    "message": "/cordialement"
+  },
+  "starter3Name": {
+    "message": "Formule de politesse, le curseur attend votre nom"
+  },
+  "starter3Text": {
+    "message": "Cordialement,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Tapez $1 dans le champ"
+  },
+  "welcomeBox": {
+    "message": "Essayez ici"
+  },
+  "welcomeDone": {
+    "message": "C'est tout. Cela fonctionne ainsi dans les champs de texte des sites que vous utilisez."
+  },
+  "welcomeMore": {
+    "message": "Deux autres à essayer : $1 et $2."
+  },
+  "welcomeOwn": {
+    "message": "Créez le vôtre"
+  },
+  "welcomeOwnExample": {
+    "message": "Une adresse, une réponse fréquente, un lien..."
+  },
+  "welcomeKnow": {
+    "message": "Bon à savoir"
+  },
+  "welcomeReload": {
+    "message": "Les pages déjà ouvertes doivent être rechargées une fois pour que vos raccourcis y fonctionnent."
+  },
+  "welcomeToolbar": {
+    "message": "Le bouton Slashtype de la barre d'outils sert à rechercher, ajouter et modifier des extraits. Il est peut-être derrière la pièce de puzzle."
+  },
+  "welcomePrivate": {
+    "message": "Vos extraits restent dans ce navigateur tant que vous ne connectez pas de bibliothèque. Ce que vous tapez sur les sites n'est jamais stocké ni envoyé."
+  },
+  "welcomeConnect": {
+    "message": "Vous utilisez déjà Slashtype, ou voulez ces extraits sur vos autres appareils ?"
   }
 }

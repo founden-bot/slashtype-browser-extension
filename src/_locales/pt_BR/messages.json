@@ -3,7 +3,7 @@
     "message": "Slashtype: expansor de texto e atalhos"
   },
   "extDescription": {
-    "message": "Expansor de texto: digite um /atalho em um campo de texto e insira seus trechos, modelos e respostas prontas. Em todo aparelho."
+    "message": "Expansor de texto: digite um /atalho em um campo de texto e insira seus trechos, modelos e respostas prontas. Sem criar conta."
   },
   "menuSave": {
     "message": "Salvar como trecho do Slashtype"
@@ -11,17 +11,8 @@
   "actionTitle": {
     "message": "Slashtype: pesquisar seus trechos"
   },
-  "connectTitle": {
-    "message": "Seus trechos em qualquer campo de texto"
-  },
-  "connectLead": {
-    "message": "Digite um atalho como $1 em qualquer campo da web e ele vira o texto completo. Uma só biblioteca, compartilhada com o Slashtype nos seus Macs."
-  },
   "connectButton": {
-    "message": "Conectar sua biblioteca"
-  },
-  "connectFree": {
-    "message": "Grátis para 20 trechos, sem cartão. Você se cadastra ou entra em slashtype.co."
+    "message": "Conectar uma biblioteca"
   },
   "pairingTitle": {
     "message": "Conclua na aba que abriu"
@@ -93,10 +84,10 @@
     "message": "Cancelar"
   },
   "planCount": {
-    "message": "$1 de $2 trechos na sua biblioteca grátis."
+    "message": "$1 de $2 trechos grátis."
   },
   "planFull": {
-    "message": "Sua biblioteca grátis está cheia: $1 de $1 trechos."
+    "message": "Todos os $1 trechos grátis estão em uso."
   },
   "planUnlimited": {
     "message": "Ilimitado com o Personal"
@@ -135,7 +126,7 @@
     "message": "Ainda não sincronizado"
   },
   "emptyLibrary": {
-    "message": "Sua biblioteca ainda não tem trechos. Adicione um e digite o atalho dele em qualquer campo de texto."
+    "message": "Ainda não há trechos. Adicione um e digite o atalho dele em qualquer campo de texto."
   },
   "addFirst": {
     "message": "Adicionar seu primeiro trecho"
@@ -153,13 +144,13 @@
     "message": "$1 salvo. Digite-o em qualquer campo de texto."
   },
   "addFullCount": {
-    "message": "Sua biblioteca grátis está cheia ($1 trechos)."
+    "message": "Todos os $1 trechos grátis estão em uso."
   },
   "addFull": {
-    "message": "Sua biblioteca grátis está cheia."
+    "message": "Seus trechos grátis estão todos em uso."
   },
   "exists": {
-    "message": "Sua biblioteca já tem um trecho para $1."
+    "message": "Você já tem um trecho para $1."
   },
   "couldNotSave": {
     "message": "O Slashtype não conseguiu salvar. Tente de novo."
@@ -185,7 +176,85 @@
   "unreachable": {
     "message": "Não foi possível falar com o Slashtype. Verifique sua conexão e tente de novo."
   },
-  "connectFirst": {
-    "message": "Conecte sua biblioteca primeiro."
+  "change": {
+    "message": "Alterar"
+  },
+  "changeTitle": {
+    "message": "Alterar este trecho"
+  },
+  "delete": {
+    "message": "Excluir este trecho"
+  },
+  "deleted": {
+    "message": "$1 excluído."
+  },
+  "keywordSpaces": {
+    "message": "Um atalho não tem espaços."
+  },
+  "offerToggle": {
+    "message": "Mostrar os trechos possíveis enquanto digito um atalho"
+  },
+  "ownNote": {
+    "message": "Seus trechos ficam só neste navegador. Conecte uma biblioteca grátis do Slashtype para tê-los também nos seus outros aparelhos."
+  },
+  "starter1Keyword": {
+    "message": "/data"
+  },
+  "starter1Name": {
+    "message": "Data de hoje"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/obrigado"
+  },
+  "starter2Name": {
+    "message": "Obrigado, resposta a caminho"
+  },
+  "starter2Text": {
+    "message": "Obrigado pela sua mensagem. Vou verificar e respondo em até um dia útil."
+  },
+  "starter3Keyword": {
+    "message": "/abraco"
+  },
+  "starter3Name": {
+    "message": "Despedida, o cursor espera seu nome"
+  },
+  "starter3Text": {
+    "message": "Atenciosamente,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Digite $1 na caixa"
+  },
+  "welcomeBox": {
+    "message": "Experimente aqui"
+  },
+  "welcomeDone": {
+    "message": "É isso. Funciona assim nas caixas de texto dos sites que você usa."
+  },
+  "welcomeMore": {
+    "message": "Mais dois para experimentar: $1 e $2."
+  },
+  "welcomeOwn": {
+    "message": "Crie o seu"
+  },
+  "welcomeOwnExample": {
+    "message": "Um endereço, uma resposta frequente, um link..."
+  },
+  "welcomeKnow": {
+    "message": "Bom saber"
+  },
+  "welcomeReload": {
+    "message": "Páginas que já estavam abertas precisam ser recarregadas uma vez para seus atalhos funcionarem nelas."
+  },
+  "welcomeToolbar": {
+    "message": "O botão do Slashtype na barra de ferramentas busca, adiciona e altera trechos. Ele pode estar atrás da peça de quebra-cabeça."
+  },
+  "welcomePrivate": {
+    "message": "Seus trechos ficam neste navegador até você conectar uma biblioteca. O que você digita nos sites nunca é armazenado nem enviado."
+  },
+  "welcomeConnect": {
+    "message": "Já usa o Slashtype ou quer estes trechos nos seus outros aparelhos?"
   }
 }

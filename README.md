@@ -1,6 +1,8 @@
 # Slashtype for the Browser (Edge, Firefox & Chromium)
 
-[Slashtype](https://slashtype.co/browser-extension?utm_source=github) is a native Swift macOS text expander and companion browser extension that keeps one cloud-synced snippet library across every computer you use. Type `/keyword` in Gmail, Zendesk, Intercom, HubSpot, Salesforce, LinkedIn, Slack web, or any text box and get your full snippet instantly — with `{date}`, `{time}`, `{clipboard}`, `{cursor}`, and `{uuid}` placeholders.
+[Slashtype](https://slashtype.co/browser-extension?utm_source=github) turns a short `/keyword` into your full text in any text box on the web: web mail, help desks, CRMs, chat, forms. `{date}`, `{time}`, `{clipboard}`, `{cursor}` and `{uuid}` fill themselves in.
+
+From version 1.3.0 it works the moment you add it, without an account: up to 20 snippets stay in your browser and nothing is sent. Type two characters of a keyword and the matching snippets appear by the cursor. Connect a free Slashtype library when you want the same snippets in your other browsers and in every app on your Mac or Windows PC.
 
 ## Official Store Installs
 
@@ -18,14 +20,15 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 
 1. Clone this repository (`git clone https://github.com/founden-bot/slashtype-browser-extension.git`).
 2. Open `chrome://extensions` (or `brave://extensions`), enable **Developer mode**, click **Load unpacked**, and select the `src/` folder.
-3. Click the Slashtype toolbar icon to connect your free library (20 snippets, no card) or import your existing TextExpander CSV, Raycast JSON, Alfred `.alfredsnippets`, Espanso YAML, or aText CSV at [slashtype.co/app/import](https://slashtype.co/app/import?utm_source=github).
+3. The welcome page opens: type `/thanks` in its box, then make your own snippet. To bring snippets from another app, connect a free library from the toolbar button and import your TextExpander CSV, Raycast JSON, Alfred `.alfredsnippets`, Espanso YAML, or aText CSV at [slashtype.co/app/import](https://slashtype.co/app/import?utm_source=github).
 
 > **On macOS?** You don't need any browser extension in Chrome, Arc, Brave, or Safari — the native Swift Mac app expands `/keywords` system-wide across every browser and desktop app with zero browser memory overhead.
 
 ## Privacy & Permissions
 
-- Reads only the few characters immediately before your cursor to match saved `/keywords` locally against `browser.storage.local`.
-- Never reads `<input type="password">` or `email` fields, never stores or transmits keystrokes, and talks only to `slashtype.co` over HTTPS using a read+add-only key you can revoke anytime.
+- Reads the text just before your cursor only while you type a keyword, and compares it with the snippets in the browser's own extension storage.
+- Never reads password or email fields, never stores or sends what you type, and answers only real key presses, so a web page cannot trigger a snippet by itself.
+- Without a library it sends nothing. Connected to one, it talks only to `slashtype.co` over HTTPS with a key that can read and add snippets, which you can turn off anytime.
 - Full security model: [slashtype.co/security](https://slashtype.co/security?utm_source=github)
 
 ## Pricing

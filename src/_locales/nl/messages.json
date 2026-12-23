@@ -3,7 +3,7 @@
     "message": "Slashtype: tekstuitbreiding & tekstsjablonen"
   },
   "extDescription": {
-    "message": "Tekstuitbreiding: typ een /trefwoord in een tekstvak en krijg je tekstfragment, sjabloon of standaardantwoord. Op elk apparaat."
+    "message": "Tekstuitbreiding: typ een /trefwoord in een tekstvak en krijg je tekstfragment, sjabloon of standaardantwoord. Zonder account."
   },
   "menuSave": {
     "message": "Opslaan als Slashtype-tekstfragment"
@@ -11,17 +11,8 @@
   "actionTitle": {
     "message": "Slashtype: zoek in je tekstfragmenten"
   },
-  "connectTitle": {
-    "message": "Je tekstfragmenten in elk tekstvak"
-  },
-  "connectLead": {
-    "message": "Typ een trefwoord zoals $1 in een willekeurig veld op het web en het wordt de volledige tekst. Eén bibliotheek, gedeeld met Slashtype op je Macs."
-  },
   "connectButton": {
-    "message": "Verbind je bibliotheek"
-  },
-  "connectFree": {
-    "message": "Gratis voor 20 tekstfragmenten, zonder creditcard. Je meldt je aan of logt in op slashtype.co."
+    "message": "Bibliotheek verbinden"
   },
   "pairingTitle": {
     "message": "Rond het af in het geopende tabblad"
@@ -93,10 +84,10 @@
     "message": "Annuleren"
   },
   "planCount": {
-    "message": "$1 van $2 tekstfragmenten in je gratis bibliotheek."
+    "message": "$1 van $2 gratis tekstfragmenten."
   },
   "planFull": {
-    "message": "Je gratis bibliotheek is vol: $1 van $1 tekstfragmenten."
+    "message": "Alle $1 gratis tekstfragmenten zijn in gebruik."
   },
   "planUnlimited": {
     "message": "Onbeperkt met Personal"
@@ -135,7 +126,7 @@
     "message": "Nog niet gesynchroniseerd"
   },
   "emptyLibrary": {
-    "message": "Je bibliotheek heeft nog geen tekstfragmenten. Voeg er een toe en typ dan het trefwoord in een tekstvak."
+    "message": "Nog geen tekstfragmenten. Voeg er een toe en typ dan het trefwoord in een tekstvak."
   },
   "addFirst": {
     "message": "Voeg je eerste tekstfragment toe"
@@ -153,13 +144,13 @@
     "message": "$1 opgeslagen. Typ het in een willekeurig tekstvak."
   },
   "addFullCount": {
-    "message": "Je gratis bibliotheek is vol ($1 tekstfragmenten)."
+    "message": "Alle $1 gratis tekstfragmenten zijn in gebruik."
   },
   "addFull": {
-    "message": "Je gratis bibliotheek is vol."
+    "message": "Je gratis tekstfragmenten zijn allemaal in gebruik."
   },
   "exists": {
-    "message": "Je bibliotheek heeft al een tekstfragment voor $1."
+    "message": "Je hebt al een tekstfragment voor $1."
   },
   "couldNotSave": {
     "message": "Slashtype kon het niet opslaan. Probeer het opnieuw."
@@ -185,7 +176,85 @@
   "unreachable": {
     "message": "Slashtype is niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
   },
-  "connectFirst": {
-    "message": "Verbind eerst je bibliotheek."
+  "change": {
+    "message": "Wijzigen"
+  },
+  "changeTitle": {
+    "message": "Tekstfragment wijzigen"
+  },
+  "delete": {
+    "message": "Tekstfragment verwijderen"
+  },
+  "deleted": {
+    "message": "$1 verwijderd."
+  },
+  "keywordSpaces": {
+    "message": "Een trefwoord heeft geen spaties."
+  },
+  "offerToggle": {
+    "message": "Toon passende tekstfragmenten terwijl ik een trefwoord typ"
+  },
+  "ownNote": {
+    "message": "Je tekstfragmenten staan alleen in deze browser. Verbind een gratis Slashtype-bibliotheek om ze ook op je andere apparaten te hebben."
+  },
+  "starter1Keyword": {
+    "message": "/datum"
+  },
+  "starter1Name": {
+    "message": "Datum van vandaag"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/dank"
+  },
+  "starter2Name": {
+    "message": "Bedankt, antwoord volgt"
+  },
+  "starter2Text": {
+    "message": "Bedankt voor je bericht. Ik kijk ernaar en kom er binnen één werkdag bij je op terug."
+  },
+  "starter3Keyword": {
+    "message": "/groet"
+  },
+  "starter3Name": {
+    "message": "Afsluiting, de cursor wacht op je naam"
+  },
+  "starter3Text": {
+    "message": "Met vriendelijke groet,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Typ $1 in het vak"
+  },
+  "welcomeBox": {
+    "message": "Probeer het hier"
+  },
+  "welcomeDone": {
+    "message": "Dat is alles. Zo werkt het in de tekstvakken van de websites die je gebruikt."
+  },
+  "welcomeMore": {
+    "message": "Nog twee om te proberen: $1 en $2."
+  },
+  "welcomeOwn": {
+    "message": "Maak je eigen"
+  },
+  "welcomeOwnExample": {
+    "message": "Een adres, een antwoord dat je vaak stuurt, een link..."
+  },
+  "welcomeKnow": {
+    "message": "Goed om te weten"
+  },
+  "welcomeReload": {
+    "message": "Pagina's die al open waren, moet je één keer herladen voordat je trefwoorden daar werken."
+  },
+  "welcomeToolbar": {
+    "message": "Met de Slashtype-knop in de werkbalk zoek, maak en wijzig je tekstfragmenten. Hij zit misschien achter het puzzelstukje."
+  },
+  "welcomePrivate": {
+    "message": "Je tekstfragmenten blijven in deze browser tot je een bibliotheek verbindt. Wat je op websites typt, wordt nooit opgeslagen of verstuurd."
+  },
+  "welcomeConnect": {
+    "message": "Gebruik je Slashtype al, of wil je deze tekstfragmenten op je andere apparaten?"
   }
 }

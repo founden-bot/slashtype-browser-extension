@@ -3,7 +3,7 @@
     "message": "Slashtype: expansor de texto y plantillas"
   },
   "extDescription": {
-    "message": "Expansor de texto: escribe un /atajo en un campo de texto e inserta tus fragmentos, plantillas y respuestas. En todos tus equipos."
+    "message": "Expansor de texto: escribe un /atajo en un campo de texto e inserta tus fragmentos, plantillas y respuestas. Sin cuenta."
   },
   "menuSave": {
     "message": "Guardar como fragmento de Slashtype"
@@ -11,17 +11,8 @@
   "actionTitle": {
     "message": "Slashtype: busca tus fragmentos"
   },
-  "connectTitle": {
-    "message": "Tus fragmentos en cada campo de texto"
-  },
-  "connectLead": {
-    "message": "Escribe un atajo como $1 en cualquier campo de la web y se convierte en el texto completo. Una sola biblioteca, compartida con Slashtype en tus Mac."
-  },
   "connectButton": {
-    "message": "Conectar tu biblioteca"
-  },
-  "connectFree": {
-    "message": "Gratis hasta 20 fragmentos, sin tarjeta. Te registras o inicias sesión en slashtype.co."
+    "message": "Conectar una biblioteca"
   },
   "pairingTitle": {
     "message": "Termina en la pestaña que se abrió"
@@ -93,10 +84,10 @@
     "message": "Cancelar"
   },
   "planCount": {
-    "message": "$1 de $2 fragmentos en tu biblioteca gratuita."
+    "message": "$1 de $2 fragmentos gratuitos."
   },
   "planFull": {
-    "message": "Tu biblioteca gratuita está llena: $1 de $1 fragmentos."
+    "message": "Ya usas los $1 fragmentos gratuitos."
   },
   "planUnlimited": {
     "message": "Ilimitado con Personal"
@@ -135,7 +126,7 @@
     "message": "Aún sin sincronizar"
   },
   "emptyLibrary": {
-    "message": "Tu biblioteca aún no tiene fragmentos. Añade uno y escribe su atajo en cualquier campo de texto."
+    "message": "Aún no hay fragmentos. Añade uno y escribe su atajo en cualquier campo de texto."
   },
   "addFirst": {
     "message": "Añade tu primer fragmento"
@@ -153,13 +144,13 @@
     "message": "$1 guardado. Escríbelo en cualquier campo de texto."
   },
   "addFullCount": {
-    "message": "Tu biblioteca gratuita está llena ($1 fragmentos)."
+    "message": "Ya usas los $1 fragmentos gratuitos."
   },
   "addFull": {
-    "message": "Tu biblioteca gratuita está llena."
+    "message": "Ya usas todos tus fragmentos gratuitos."
   },
   "exists": {
-    "message": "Tu biblioteca ya tiene un fragmento para $1."
+    "message": "Ya tienes un fragmento para $1."
   },
   "couldNotSave": {
     "message": "Slashtype no pudo guardarlo. Inténtalo de nuevo."
@@ -185,7 +176,85 @@
   "unreachable": {
     "message": "No se pudo contactar con Slashtype. Revisa tu conexión e inténtalo de nuevo."
   },
-  "connectFirst": {
-    "message": "Conecta primero tu biblioteca."
+  "change": {
+    "message": "Cambiar"
+  },
+  "changeTitle": {
+    "message": "Cambiar este fragmento"
+  },
+  "delete": {
+    "message": "Eliminar este fragmento"
+  },
+  "deleted": {
+    "message": "$1 eliminado."
+  },
+  "keywordSpaces": {
+    "message": "Un atajo no lleva espacios."
+  },
+  "offerToggle": {
+    "message": "Mostrar los fragmentos posibles mientras escribo un atajo"
+  },
+  "ownNote": {
+    "message": "Tus fragmentos se guardan solo en este navegador. Conecta una biblioteca gratuita de Slashtype para tenerlos también en tus otros dispositivos."
+  },
+  "starter1Keyword": {
+    "message": "/fecha"
+  },
+  "starter1Name": {
+    "message": "Fecha de hoy"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/gracias"
+  },
+  "starter2Name": {
+    "message": "Gracias, respuesta en camino"
+  },
+  "starter2Text": {
+    "message": "Gracias por su mensaje. Lo revisaré y le responderé en un día laborable."
+  },
+  "starter3Keyword": {
+    "message": "/saludos"
+  },
+  "starter3Name": {
+    "message": "Despedida, el cursor espera tu nombre"
+  },
+  "starter3Text": {
+    "message": "Un saludo,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Escribe $1 en el cuadro"
+  },
+  "welcomeBox": {
+    "message": "Pruébalo aquí"
+  },
+  "welcomeDone": {
+    "message": "Eso es todo. Así funciona en los campos de texto de las webs que usas."
+  },
+  "welcomeMore": {
+    "message": "Dos más para probar: $1 y $2."
+  },
+  "welcomeOwn": {
+    "message": "Crea el tuyo"
+  },
+  "welcomeOwnExample": {
+    "message": "Una dirección, una respuesta habitual, un enlace..."
+  },
+  "welcomeKnow": {
+    "message": "Conviene saber"
+  },
+  "welcomeReload": {
+    "message": "Las páginas que ya estaban abiertas necesitan recargarse una vez para que tus atajos funcionen allí."
+  },
+  "welcomeToolbar": {
+    "message": "El botón de Slashtype en la barra de herramientas busca, añade y cambia fragmentos. Puede estar detrás de la pieza de puzle."
+  },
+  "welcomePrivate": {
+    "message": "Tus fragmentos se quedan en este navegador hasta que conectes una biblioteca. Lo que escribes en las webs nunca se guarda ni se envía."
+  },
+  "welcomeConnect": {
+    "message": "¿Ya usas Slashtype o quieres estos fragmentos en tus otros dispositivos?"
   }
 }

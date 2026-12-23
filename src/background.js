@@ -1,36 +1,147 @@
 /*
- * Slashtype for the browser, its background: connects the extension to the person's Slashtype library and keeps a copy
- * of the library in the extension's own storage, where the content script (content.js) reads the keywords.
+ * Slashtype for the browser, its background: keeps the person's snippets where the content script (content.js) reads
+ * them, and connects the extension to a Slashtype library when the person wants one.
  *
- * Connecting is the same pairing as Slashtype's Raycast extension and Alfred workflow (the website's /api/apps/pair):
- * the extension asks for a code, opens <site>/app/link/<code>, where the person signs up or signs in and connects this
- * browser, and takes its key from /api/apps/pair/poll. The key reads the library and can add to it, never change or
- * delete a snippet, and is turned off on the website's Keys page. `STORE` is the store this copy was built for
- * (build.mjs writes it), so the website counts each install for the place it came from.
+ * Without an account (from 1.3.0): the extension works from the moment it is added, with up to OWN_LIMIT snippets kept
+ * in this browser's own extension storage (`own`) and sent nowhere. A few ready-made ones (`starter`, in the browser's
+ * language) are there to try, and the extension's own welcome page opens once. The person changes and deletes their own
+ * snippets in the toolbar window.
  *
- * Adding (1.1.0): the toolbar window's form and the right-click "Save as a Slashtype snippet" on selected text both add
- * through POST /api/v1/snippets; the selection waits in storage as `draft` until the form saves it. The library's
- * `plan` (from GET /api/v1/snippets) lets the window show a free library how full it is and where the Personal library
- * lifts the limit.
+ * With a library: connecting is the same pairing as Slashtype's Raycast extension and Alfred workflow (the website's
+ * /api/apps/pair): the extension asks for a code, opens <site>/app/link/<code>, where the person signs up or signs in
+ * and connects this browser, and takes its key from /api/apps/pair/poll. The key reads the library and can add to it,
+ * never change or delete a snippet, and is turned off on the website's Keys page. The snippets the person made here are
+ * then added to the library (moveOwn): each one the library takes leaves `own`; one it does not take (its keyword is
+ * there already, or a free library is full) stays here and goes on working, so connecting never loses a snippet.
+ * Ready-made ones nobody changed are not sent. `STORE` is the store this copy was built for (build.mjs writes it), so
+ * the website counts each connected install for the place it came from.
+ *
+ * What the pages type is always `library`: the connected library's snippets (`remote`) and beside them the ones kept
+ * here whose keyword it does not have (publish()).
+ *
+ * Adding: the toolbar window's form and the right-click "Save as a Slashtype snippet" on selected text; the selection
+ * waits in storage as `draft` until the form saves it. The library's `plan` (from GET /api/v1/snippets) lets the window
+ * show a free library how full it is and where the Personal library lifts the limit.
  *
  * A rating (1.2.0): the content script counts, on this device only, each snippet it puts in (`used`, never sent). Once
- * it has been used RATE_AFTER times, and the site names this copy's store page (`store` from GET /api/v1/snippets,
- * apps/shared/data/browser-stores.ts, so only once that store has published it), the toolbar window asks once for a
- * rating there, offering nothing for it; either of its two links puts `rated` and it never asks again.
+ * it has been used RATE_AFTER times the toolbar window asks once for a rating on this copy's store page (RATE_AT),
+ * offering nothing for it; either of its two links puts `rated` and it never asks again.
  */
 const SITE = "https://slashtype.co";
 const STORE = "chrome-web-store";
 const SYNC_MINUTES = 30;
 const MENU = "slashtype-save";
 const RATE_AFTER = 20;
-/** The stores' own hosts: a store page from the site is shown only when it is on one of them. */
-const STORE_HOSTS = ["addons.mozilla.org", "microsoftedge.microsoft.com", "addons.opera.com", "chromewebstore.google.com"];
+/** How many snippets this browser keeps without an account: as many as a free library holds. */
+const OWN_LIMIT = 20;
+/** The same limits as the website's (apps/app/src/lib/slashtype/keywords.ts). */
+const KEYWORD_MAX = 64;
+const TEXT_MAX = 100000;
 const api = globalThis.browser ?? globalThis.chrome;
+/** Where each store takes a rating: its own page of this extension (Opera has none until it has published it). */
+const RATE_AT = {
+  "chrome-web-store": { name: "Chrome Web Store", url: `https://chromewebstore.google.com/detail/${api.runtime.id}/reviews` },
+  "edge-addons": { name: "Microsoft Edge Add-ons", url: `https://microsoftedge.microsoft.com/addons/detail/${api.runtime.id}` },
+  "firefox-addons": { name: "Firefox Add-ons", url: "https://addons.mozilla.org/addon/slashtype-text-expander/" },
+};
 const menus = api.contextMenus ?? api.menus;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 /** A message in the browser's language (_locales), with $1 filled; English where a language has none. */
 const t = (key, ...subs) => api.i18n?.getMessage(key, subs.map(String)) || key;
+
+// -----------------------------------------------------------------------------------------------------------------
+// The snippets kept in this browser
+// -----------------------------------------------------------------------------------------------------------------
+
+async function own() {
+  const { own: list } = await api.storage.local.get("own");
+  return Array.isArray(list) ? list : [];
+}
+
+/** Writes `library`, the one list the pages type from: the connected library, and the ones kept here beside it. */
+async function publish() {
+  const { key, remote } = await api.storage.local.get(["key", "remote"]);
+  if (key && !remote) return; // connected, and the library has not arrived yet: what is there goes on typing
+  const kept = await own();
+  const theirs = key && Array.isArray(remote?.snippets) ? remote.snippets : [];
+  const taken = new Set(theirs.map((s) => s.keyword));
+  const here = kept.filter((s) => !taken.has(s.keyword) && !(key && s.starter)).map((s) => ({ ...s, here: true }));
+  await api.storage.local.set({ library: { version: Number(remote?.version ?? 0), snippets: [...theirs, ...here] } });
+}
+
+/** The ready-made snippets of a new install, in the browser's language: something to type before any is made. */
+function starters() {
+  return [1, 2, 3].map((n) => ({ keyword: t(`starter${n}Keyword`), name: t(`starter${n}Name`), text: t(`starter${n}Text`), starter: true }));
+}
+
+let ownChain = Promise.resolve();
+/** One change of the kept snippets at a time, so two windows never write over each other. */
+function changeOwn(change) {
+  const next = ownChain.then(async () => {
+    const list = await own();
+    const answer = await change(list);
+    if (answer?.list) await api.storage.local.set({ own: answer.list });
+    await publish();
+    return answer?.result ?? null;
+  });
+  ownChain = next.catch(() => {});
+  return next;
+}
+
+/** Keeps a snippet in this browser: a new one, or in place of the one with keyword `was`. */
+async function saveOwn(fields, was) {
+  const snippet = { keyword: String(fields?.keyword ?? "").trim(), name: String(fields?.name ?? "").trim().slice(0, 200), text: String(fields?.text ?? "") };
+  if (/\s/u.test(snippet.keyword)) return { ok: false, reason: "invalid", error: t("keywordSpaces") };
+  if (snippet.keyword.length < 2 || snippet.keyword.length > KEYWORD_MAX) return { ok: false, reason: "invalid", error: t("needKeyword") };
+  if (!snippet.text || snippet.text.length > TEXT_MAX) return { ok: false, reason: "invalid", error: t("needText") };
+  const { key, remote } = await api.storage.local.get(["key", "remote"]);
+  const inLibrary = Boolean(key) && (remote?.snippets ?? []).some((s) => s.keyword === snippet.keyword);
+  return changeOwn((list) => {
+    const at = was ? list.findIndex((s) => s.keyword === was) : -1;
+    if (inLibrary || list.some((s, i) => i !== at && s.keyword === snippet.keyword)) {
+      return { result: { ok: false, reason: "exists", error: t("exists", snippet.keyword) } };
+    }
+    if (at < 0 && list.length >= OWN_LIMIT) return { result: { ok: false, reason: "limit", upgrade: `${SITE}/pricing` } };
+    const next = at < 0 ? [...list, snippet] : list.map((s, i) => (i === at ? snippet : s));
+    return { list: next, result: { ok: true, keyword: snippet.keyword } };
+  });
+}
+
+function deleteOwn(keyword) {
+  return changeOwn((list) => ({ list: list.filter((s) => s.keyword !== keyword), result: { ok: true } }));
+}
+
+/** Adds the snippets made in this browser to the connected library, as far as it has room; what it takes leaves `own`.
+ *  Answers how many it took. */
+async function moveOwn() {
+  const { key, remote, plan } = await api.storage.local.get(["key", "remote", "plan"]);
+  if (!key || !remote) return 0;
+  const taken = new Set(remote.snippets.map((s) => s.keyword));
+  const room = plan && !plan.personal && plan.freeSnippets ? plan.freeSnippets - remote.snippets.length : Infinity;
+  let moved = 0;
+  for (const s of (await own()).filter((x) => !x.starter && !taken.has(x.keyword))) {
+    if (moved >= room) break;
+    const response = await post(key, s).catch(() => null);
+    if (!response || (!response.ok && response.status !== 400 && response.status !== 409)) break;
+    if (!response.ok) continue;
+    moved++;
+    await changeOwn((list) => ({ list: list.filter((x) => x.keyword !== s.keyword) }));
+  }
+  return moved;
+}
+
+function post(key, { keyword, name, text }) {
+  return fetch(`${SITE}/api/v1/snippets`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ keyword, name, text }),
+  });
+}
+
+// -----------------------------------------------------------------------------------------------------------------
+// A connected library
+// -----------------------------------------------------------------------------------------------------------------
 
 function form(fields) {
   return new URLSearchParams(fields);
@@ -101,8 +212,14 @@ async function pollSoon() {
   }
 }
 
-/** Fetches the library and keeps it; a key that was turned off disconnects this browser. */
+/** Fetches the library, adds to it what was made here before it was connected, and keeps it. */
 async function sync() {
+  const answer = await fetchLibrary();
+  return answer.ok && (await moveOwn()) > 0 ? fetchLibrary() : answer;
+}
+
+/** A key that was turned off disconnects this browser. */
+async function fetchLibrary() {
   const { key } = await api.storage.local.get("key");
   if (!key) return { ok: false, reason: "not_connected" };
   let response;
@@ -113,8 +230,7 @@ async function sync() {
     return { ok: false, reason: "offline" };
   }
   if (response.status === 401) {
-    await api.storage.local.remove(["key", "library", "syncedAt"]);
-    await api.storage.local.set({ problem: "key_off" });
+    await keyOff();
     return { ok: false, reason: "key_off" };
   }
   if (!response.ok) {
@@ -127,7 +243,8 @@ async function sync() {
     name: String(s.name ?? ""),
     text: String(s.text ?? ""),
   })).filter((s) => s.keyword);
-  await api.storage.local.set({ library: { version: Number(answer?.version ?? 0), snippets }, plan: planOf(answer?.plan), listing: listingOf(answer?.store), syncedAt: Date.now(), problem: null });
+  await api.storage.local.set({ remote: { version: Number(answer?.version ?? 0), snippets }, plan: planOf(answer?.plan), syncedAt: Date.now(), problem: null });
+  await publish();
   return { ok: true, count: snippets.length };
 }
 
@@ -139,36 +256,31 @@ function planOf(plan) {
   return { personal: plan.personal === true, freeSnippets: free, upgrade };
 }
 
-/** This copy's store page as the site names it, kept only when it is on a store's own host. */
-function listingOf(store) {
-  try {
-    const url = new URL(String(store?.listing ?? ""));
-    if (url.protocol !== "https:" || !STORE_HOSTS.includes(url.hostname) || typeof store.name !== "string") return null;
-    return { name: store.name.slice(0, 60), url: url.toString() };
-  } catch {
-    return null;
-  }
+/** The key was turned off on the website: the library leaves this browser, and what was made here stays. */
+async function keyOff() {
+  await api.storage.local.remove(["key", "remote", "syncedAt", "plan"]);
+  await api.storage.local.set({ problem: "key_off" });
+  await publish();
 }
 
-/** Adds one snippet to the library (never changes one that is there), then fetches the library again. */
+/** Adds one snippet: to the library this browser is connected to (never changing one that is there), else here. */
 async function addSnippet(fields) {
   const { key } = await api.storage.local.get("key");
-  if (!key) return { ok: false, reason: "not_connected", error: t("connectFirst") };
+  if (!key) {
+    const kept = await saveOwn(fields);
+    if (kept?.ok) await api.storage.local.remove("draft");
+    return kept;
+  }
   const body = { keyword: String(fields?.keyword ?? "").trim(), name: String(fields?.name ?? "").trim(), text: String(fields?.text ?? "") };
   let response;
   try {
-    response = await fetch(`${SITE}/api/v1/snippets`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    response = await post(key, body);
   } catch {
     return { ok: false, reason: "offline", error: t("unreachable") };
   }
   const answer = await response.json().catch(() => null);
   if (response.status === 401) {
-    await api.storage.local.remove(["key", "library", "syncedAt", "plan"]);
-    await api.storage.local.set({ problem: "key_off" });
+    await keyOff();
     return { ok: false, reason: "key_off", error: t("keyOffShort") };
   }
   if (response.ok) {
@@ -218,23 +330,27 @@ function saveSelection(info) {
 }
 
 async function disconnect() {
-  await api.storage.local.remove(["key", "library", "syncedAt", "pairing", "connectedAt", "plan", "draft", "listing"]);
+  await api.storage.local.remove(["key", "remote", "syncedAt", "pairing", "connectedAt", "plan", "draft"]);
   await api.storage.local.set({ problem: null });
   await api.alarms.clear("pair");
+  await publish();
 }
 
 async function status() {
-  const s = await api.storage.local.get(["key", "pairing", "library", "syncedAt", "problem", "expand", "plan", "draft", "listing", "used", "rated"]);
+  const s = await api.storage.local.get(["key", "pairing", "library", "syncedAt", "problem", "expand", "offer", "plan", "draft", "used", "rated", "own"]);
   return {
     connected: Boolean(s.key),
     pairing: s.pairing ? { code: s.pairing.code, url: s.pairing.url, startedAt: s.pairing.startedAt } : null,
     count: s.library?.snippets?.length ?? 0,
+    kept: Array.isArray(s.own) ? s.own.length : 0,
+    keptLimit: OWN_LIMIT,
     syncedAt: s.syncedAt ?? null,
     problem: s.problem ?? null,
     expand: s.expand !== false,
+    offer: s.offer !== false,
     plan: s.plan ?? null,
     draft: s.draft && Date.now() - s.draft.at < 10 * 60 * 1000 ? s.draft.text : null,
-    rate: s.key && s.listing && !s.rated && (Number(s.used) || 0) >= RATE_AFTER ? s.listing : null,
+    rate: !s.rated && (Number(s.used) || 0) >= RATE_AFTER ? RATE_AT[STORE] ?? null : null,
     store: STORE,
     site: SITE,
   };
@@ -278,6 +394,8 @@ async function handle(message, sender) {
     }
     case "slashtype:disconnect": await disconnect(); return status();
     case "slashtype:add": return addSnippet(message.snippet);
+    case "slashtype:change": return saveOwn(message.snippet, String(message.was ?? ""));
+    case "slashtype:delete": return deleteOwn(String(message.keyword ?? ""));
     case "slashtype:forget-draft": await api.storage.local.remove("draft"); return status();
     default: return null;
   }
@@ -300,16 +418,16 @@ api.alarms.onAlarm.addListener((alarm) => {
 
 api.runtime.onInstalled.addListener(async (details) => {
   await api.alarms.create("sync", { periodInMinutes: SYNC_MINUTES });
-  if (details.reason !== "install") {
-    void sync();
+  const stored = await api.storage.local.get(["own", "key"]);
+  // A new install, and a copy of 1.2.0 or earlier that was never connected (it did nothing until then).
+  if (!Array.isArray(stored.own)) await api.storage.local.set({ own: stored.key ? [] : starters() });
+  if (details.reason === "install") {
+    await publish();
+    await api.tabs.create({ url: api.runtime.getURL("welcome.html") });
     return;
   }
-  await api.storage.local.set({ expand: true });
-  try {
-    await startPairing({ open: true });
-  } catch {
-    await api.tabs.create({ url: `${SITE}/browser-extension?installed=1&utm_source=${STORE}` });
-  }
+  if (stored.key) void sync();
+  else await publish();
 });
 
 api.runtime.onStartup.addListener(async () => {
