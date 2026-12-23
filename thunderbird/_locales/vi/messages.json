@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Gõ tắt & văn bản mẫu - Slashtype"
+  },
+  "extDescription": {
+    "message": "Mẫu thư và câu trả lời soạn sẵn: gõ từ viết tắt như /camon trong thư là có ngay toàn bộ nội dung. Không cần tài khoản."
+  },
+  "menuSave": {
+    "message": "Lưu làm văn bản mẫu Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: tìm văn bản mẫu"
+  },
+  "connectButton": {
+    "message": "Kết nối thư viện"
+  },
+  "pairingTitle": {
+    "message": "Hoàn tất trong trình duyệt web"
+  },
+  "pairingLead": {
+    "message": "Kiểm tra xem mã ở đó có giống mã dưới đây không, rồi nhấn “Connect”."
+  },
+  "pairingOpen": {
+    "message": "Mở lại"
+  },
+  "pairingCheck": {
+    "message": "Tôi đã kết nối"
+  },
+  "pairingRestart": {
+    "message": "Dùng mã mới"
+  },
+  "search": {
+    "message": "Tìm văn bản mẫu"
+  },
+  "addOpen": {
+    "message": "Thêm"
+  },
+  "addOpenTitle": {
+    "message": "Thêm văn bản mẫu"
+  },
+  "snippetsList": {
+    "message": "Văn bản mẫu"
+  },
+  "expandToggle": {
+    "message": "Thay từ viết tắt ngay khi tôi gõ"
+  },
+  "syncNow": {
+    "message": "Đồng bộ ngay"
+  },
+  "editSnippets": {
+    "message": "Sửa văn bản mẫu"
+  },
+  "disconnect": {
+    "message": "Ngắt kết nối"
+  },
+  "addTitle": {
+    "message": "Thêm văn bản mẫu"
+  },
+  "addKeyword": {
+    "message": "Từ viết tắt"
+  },
+  "addName": {
+    "message": "Tên"
+  },
+  "addOptional": {
+    "message": "(không bắt buộc)"
+  },
+  "addNameExample": {
+    "message": "Lời kết email"
+  },
+  "addText": {
+    "message": "Nội dung"
+  },
+  "addTextExample": {
+    "message": "Trân trọng,\nThùy Linh"
+  },
+  "addPlaceholders": {
+    "message": "Có thể dùng cả {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Lưu văn bản mẫu"
+  },
+  "cancel": {
+    "message": "Hủy"
+  },
+  "planCount": {
+    "message": "Đã dùng $1/$2 văn bản mẫu miễn phí."
+  },
+  "planFull": {
+    "message": "Bạn đã dùng hết $1 văn bản mẫu miễn phí."
+  },
+  "planUnlimited": {
+    "message": "Không giới hạn với Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Dùng thư viện Personal để không bị giới hạn"
+  },
+  "rateAsk": {
+    "message": "Slashtype có giúp bạn đỡ phải gõ không? Đánh giá của bạn giúp người khác tìm thấy tiện ích này."
+  },
+  "rateLink": {
+    "message": "Đánh giá trên $1"
+  },
+  "rateNo": {
+    "message": "Không, cảm ơn"
+  },
+  "syncedNow": {
+    "message": "Vừa đồng bộ xong"
+  },
+  "syncedMinutes": {
+    "message": "Đồng bộ $1 phút trước"
+  },
+  "syncedHours": {
+    "message": "Đồng bộ $1 giờ trước"
+  },
+  "syncedDays": {
+    "message": "Đồng bộ $1 ngày trước"
+  },
+  "syncing": {
+    "message": "Đang đồng bộ..."
+  },
+  "syncFailed": {
+    "message": "Hiện chưa đồng bộ được"
+  },
+  "notSynced": {
+    "message": "Chưa đồng bộ"
+  },
+  "emptyLibrary": {
+    "message": "Chưa có văn bản mẫu nào. Hãy thêm một mẫu, rồi gõ từ viết tắt của nó trong thư."
+  },
+  "addFirst": {
+    "message": "Thêm văn bản mẫu đầu tiên"
+  },
+  "noMatch": {
+    "message": "Không có văn bản mẫu nào khớp."
+  },
+  "needKeyword": {
+    "message": "Hãy nhập từ viết tắt, ví dụ /diachi."
+  },
+  "needText": {
+    "message": "Hãy nhập nội dung."
+  },
+  "saved": {
+    "message": "Đã lưu $1. Hãy gõ trong một email."
+  },
+  "addFullCount": {
+    "message": "Bạn đã dùng hết $1 văn bản mẫu miễn phí."
+  },
+  "addFull": {
+    "message": "Bạn đã dùng hết số văn bản mẫu miễn phí."
+  },
+  "exists": {
+    "message": "Bạn đã có văn bản mẫu cho $1."
+  },
+  "couldNotSave": {
+    "message": "Không lưu được. Hãy thử lại."
+  },
+  "copied": {
+    "message": "Đã sao chép $1. Nhấp vào một ô nhập rồi dán."
+  },
+  "clickFirst": {
+    "message": "Hãy nhấp vào phần nội dung của email bạn đang viết trước, rồi chọn lại văn bản mẫu."
+  },
+  "couldNotStart": {
+    "message": "Slashtype không khởi động được. Hãy đóng cửa sổ này rồi thử lại."
+  },
+  "keyOff": {
+    "message": "Thunderbird đã bị ngắt kết nối vì khóa của nó đã bị tắt trên slashtype.co. Hãy kết nối lại."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird đã bị ngắt kết nối vì khóa của nó đã bị tắt trên slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype đang hơi bận. Hãy thử lại sau một phút."
+  },
+  "unreachable": {
+    "message": "Không kết nối được với Slashtype. Hãy kiểm tra mạng rồi thử lại."
+  },
+  "change": {
+    "message": "Sửa"
+  },
+  "changeTitle": {
+    "message": "Sửa văn bản mẫu"
+  },
+  "delete": {
+    "message": "Xóa văn bản mẫu này"
+  },
+  "deleted": {
+    "message": "Đã xóa $1."
+  },
+  "keywordSpaces": {
+    "message": "Từ viết tắt không được có dấu cách."
+  },
+  "offerToggle": {
+    "message": "Gợi ý văn bản mẫu khi tôi gõ từ viết tắt"
+  },
+  "ownNote": {
+    "message": "Văn bản mẫu của bạn chỉ nằm trong Thunderbird trên máy tính này. Kết nối thư viện Slashtype miễn phí để dùng trên cả các thiết bị khác."
+  },
+  "starter1Keyword": {
+    "message": "/ngay"
+  },
+  "starter1Name": {
+    "message": "Ngày hôm nay"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/camon"
+  },
+  "starter2Name": {
+    "message": "Cảm ơn, sẽ phản hồi sau"
+  },
+  "starter2Text": {
+    "message": "Cảm ơn anh/chị đã liên hệ. Tôi sẽ xem và phản hồi anh/chị trong vòng một ngày làm việc."
+  },
+  "starter3Keyword": {
+    "message": "/kyten"
+  },
+  "starter3Name": {
+    "message": "Lời kết, con trỏ đợi sẵn ở chỗ ký tên"
+  },
+  "starter3Text": {
+    "message": "Trân trọng,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Gõ $1 vào ô bên dưới"
+  },
+  "welcomeBox": {
+    "message": "Thử ở đây"
+  },
+  "welcomeDone": {
+    "message": "Chỉ vậy thôi. Trong mỗi email bạn viết, Slashtype cũng hoạt động y như thế."
+  },
+  "welcomeMore": {
+    "message": "Thử thêm hai từ nữa: $1 và $2."
+  },
+  "welcomeOwn": {
+    "message": "Tạo văn bản mẫu của bạn"
+  },
+  "welcomeOwnExample": {
+    "message": "Địa chỉ, câu trả lời hay gửi, đường link..."
+  },
+  "welcomeKnow": {
+    "message": "Cần biết"
+  },
+  "welcomeReload": {
+    "message": "Slashtype hoạt động trong phần nội dung email. Ở dòng chủ đề, từ viết tắt vẫn giữ nguyên."
+  },
+  "welcomeToolbar": {
+    "message": "Nút Slashtype trong cửa sổ soạn email giúp bạn tìm, thêm và sửa văn bản mẫu."
+  },
+  "welcomePrivate": {
+    "message": "Văn bản mẫu chỉ nằm trong Thunderbird cho đến khi bạn kết nối thư viện. Slashtype không bao giờ lưu hay nhận những gì bạn viết trong email."
+  },
+  "welcomeConnect": {
+    "message": "Bạn đang dùng Slashtype, hoặc muốn có các văn bản mẫu này trên thiết bị khác?"
+  },
+  "locale": {
+    "message": "vi"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Textbausteine & Text Expander - Slashtype"
+  },
+  "extDescription": {
+    "message": "Textbausteine für E-Mails: Tippe ein /Kürzel in deine Nachricht und erhalte deine Vorlage, Antwort oder Grußformel. Ohne Konto."
+  },
+  "menuSave": {
+    "message": "Als Slashtype-Textbaustein speichern"
+  },
+  "actionTitle": {
+    "message": "Slashtype: Textbausteine durchsuchen"
+  },
+  "connectButton": {
+    "message": "Bibliothek verbinden"
+  },
+  "pairingTitle": {
+    "message": "Im Webbrowser abschließen"
+  },
+  "pairingLead": {
+    "message": "Prüfe, ob der Code dort mit diesem übereinstimmt, und klicke dann auf „Connect“."
+  },
+  "pairingOpen": {
+    "message": "Erneut öffnen"
+  },
+  "pairingCheck": {
+    "message": "Ich habe verbunden"
+  },
+  "pairingRestart": {
+    "message": "Mit neuem Code beginnen"
+  },
+  "search": {
+    "message": "Textbausteine durchsuchen"
+  },
+  "addOpen": {
+    "message": "Neu"
+  },
+  "addOpenTitle": {
+    "message": "Textbaustein hinzufügen"
+  },
+  "snippetsList": {
+    "message": "Textbausteine"
+  },
+  "expandToggle": {
+    "message": "Kürzel beim Tippen ersetzen"
+  },
+  "syncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "editSnippets": {
+    "message": "Bausteine bearbeiten"
+  },
+  "disconnect": {
+    "message": "Trennen"
+  },
+  "addTitle": {
+    "message": "Textbaustein hinzufügen"
+  },
+  "addKeyword": {
+    "message": "Kürzel"
+  },
+  "addName": {
+    "message": "Name"
+  },
+  "addOptional": {
+    "message": "(optional)"
+  },
+  "addNameExample": {
+    "message": "E-Mail-Grußformel"
+  },
+  "addText": {
+    "message": "Text"
+  },
+  "addTextExample": {
+    "message": "Viele Grüße\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Platzhalter funktionieren auch: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Baustein speichern"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "planCount": {
+    "message": "$1 von $2 kostenlosen Textbausteinen."
+  },
+  "planFull": {
+    "message": "Alle $1 kostenlosen Textbausteine sind belegt."
+  },
+  "planUnlimited": {
+    "message": "Unbegrenzt mit Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Unbegrenzte Textbausteine mit der Personal-Bibliothek"
+  },
+  "rateAsk": {
+    "message": "Spart dir Slashtype Tipparbeit? Eine Bewertung hilft anderen, es zu finden."
+  },
+  "rateLink": {
+    "message": "Auf $1 bewerten"
+  },
+  "rateNo": {
+    "message": "Nein danke"
+  },
+  "syncedNow": {
+    "message": "Gerade synchronisiert"
+  },
+  "syncedMinutes": {
+    "message": "Vor $1 Min. synchronisiert"
+  },
+  "syncedHours": {
+    "message": "Vor $1 Std. synchronisiert"
+  },
+  "syncedDays": {
+    "message": "Vor $1 Tg. synchronisiert"
+  },
+  "syncing": {
+    "message": "Wird synchronisiert …"
+  },
+  "syncFailed": {
+    "message": "Synchronisieren gerade nicht möglich"
+  },
+  "notSynced": {
+    "message": "Noch nicht synchronisiert"
+  },
+  "emptyLibrary": {
+    "message": "Noch keine Textbausteine. Füge einen hinzu und tippe dann sein Kürzel in eine E-Mail."
+  },
+  "addFirst": {
+    "message": "Ersten Textbaustein hinzufügen"
+  },
+  "noMatch": {
+    "message": "Kein Textbaustein passt dazu."
+  },
+  "needKeyword": {
+    "message": "Gib ihm ein Kürzel, zum Beispiel /sig."
+  },
+  "needText": {
+    "message": "Gib ihm den Text, der getippt werden soll."
+  },
+  "saved": {
+    "message": "$1 gespeichert. Tippe es in eine E-Mail."
+  },
+  "addFullCount": {
+    "message": "Alle $1 kostenlosen Textbausteine sind belegt."
+  },
+  "addFull": {
+    "message": "Deine kostenlosen Textbausteine sind alle belegt."
+  },
+  "exists": {
+    "message": "Du hast schon einen Textbaustein für $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype konnte ihn nicht speichern. Versuche es noch einmal."
+  },
+  "copied": {
+    "message": "$1 kopiert. Klicke in ein Textfeld und füge es ein."
+  },
+  "clickFirst": {
+    "message": "Klicke zuerst in den Text der E-Mail, die du schreibst, und wähle den Textbaustein dann erneut."
+  },
+  "couldNotStart": {
+    "message": "Slashtype konnte nicht starten. Schließe dieses Fenster und versuche es erneut."
+  },
+  "keyOff": {
+    "message": "Thunderbird wurde getrennt: Sein Schlüssel wurde auf slashtype.co deaktiviert. Verbinde es erneut."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird wurde getrennt: Sein Schlüssel wurde auf slashtype.co deaktiviert."
+  },
+  "busy": {
+    "message": "Slashtype ist gerade ausgelastet. Versuche es in einer Minute erneut."
+  },
+  "unreachable": {
+    "message": "Slashtype ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
+  },
+  "change": {
+    "message": "Ändern"
+  },
+  "changeTitle": {
+    "message": "Textbaustein ändern"
+  },
+  "delete": {
+    "message": "Textbaustein löschen"
+  },
+  "deleted": {
+    "message": "$1 gelöscht."
+  },
+  "keywordSpaces": {
+    "message": "Ein Kürzel enthält keine Leerzeichen."
+  },
+  "offerToggle": {
+    "message": "Passende Textbausteine beim Tippen eines Kürzels zeigen"
+  },
+  "ownNote": {
+    "message": "Deine Textbausteine liegen nur in Thunderbird auf diesem Computer. Verbinde eine kostenlose Slashtype-Bibliothek, um sie auch auf deinen anderen Geräten zu haben."
+  },
+  "starter1Keyword": {
+    "message": "/datum"
+  },
+  "starter1Name": {
+    "message": "Heutiges Datum"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/danke"
+  },
+  "starter2Name": {
+    "message": "Danke, Antwort folgt"
+  },
+  "starter2Text": {
+    "message": "Vielen Dank für Ihre Nachricht. Ich kümmere mich darum und melde mich innerhalb eines Werktags bei Ihnen."
+  },
+  "starter3Keyword": {
+    "message": "/gruss"
+  },
+  "starter3Name": {
+    "message": "Grußformel, der Cursor wartet auf deinen Namen"
+  },
+  "starter3Text": {
+    "message": "Mit freundlichen Grüßen\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Tippe $1 in das Feld"
+  },
+  "welcomeBox": {
+    "message": "Hier ausprobieren"
+  },
+  "welcomeDone": {
+    "message": "Das war's. So funktioniert es in jeder E-Mail, die du schreibst."
+  },
+  "welcomeMore": {
+    "message": "Noch zwei zum Ausprobieren: $1 und $2."
+  },
+  "welcomeOwn": {
+    "message": "Erstelle deinen eigenen"
+  },
+  "welcomeOwnExample": {
+    "message": "Eine Adresse, eine häufige Antwort, ein Link ..."
+  },
+  "welcomeKnow": {
+    "message": "Gut zu wissen"
+  },
+  "welcomeReload": {
+    "message": "Es funktioniert im Text der E-Mail. In der Betreffzeile bleiben Kürzel stehen."
+  },
+  "welcomeToolbar": {
+    "message": "Über die Slashtype-Schaltfläche im Fenster, in dem du eine E-Mail schreibst, suchst, ergänzt und änderst du Textbausteine."
+  },
+  "welcomePrivate": {
+    "message": "Deine Textbausteine bleiben in Thunderbird, bis du eine Bibliothek verbindest. Was du in deinen E-Mails schreibst, wird von Slashtype nie gespeichert und nie an Slashtype gesendet."
+  },
+  "welcomeConnect": {
+    "message": "Nutzt du Slashtype schon, oder möchtest du diese Textbausteine auf deinen anderen Geräten?"
+  },
+  "locale": {
+    "message": "de"
+  }
+}

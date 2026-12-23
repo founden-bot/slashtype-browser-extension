@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Raccourcis texte & réponses types - Slashtype"
+  },
+  "extDescription": {
+    "message": "Modèles et réponses types pour vos e-mails : tapez un /raccourci dans le message, il devient votre texte. Aucun compte nécessaire."
+  },
+  "menuSave": {
+    "message": "Enregistrer comme extrait Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype : rechercher vos extraits"
+  },
+  "connectButton": {
+    "message": "Connecter une bibliothèque"
+  },
+  "pairingTitle": {
+    "message": "Terminez dans votre navigateur web"
+  },
+  "pairingLead": {
+    "message": "Vérifiez que le code affiché là-bas correspond à celui-ci, puis cliquez sur « Connect »."
+  },
+  "pairingOpen": {
+    "message": "Le rouvrir"
+  },
+  "pairingCheck": {
+    "message": "C'est connecté"
+  },
+  "pairingRestart": {
+    "message": "Recommencer avec un nouveau code"
+  },
+  "search": {
+    "message": "Rechercher vos extraits"
+  },
+  "addOpen": {
+    "message": "Ajouter"
+  },
+  "addOpenTitle": {
+    "message": "Ajouter un extrait"
+  },
+  "snippetsList": {
+    "message": "Extraits"
+  },
+  "expandToggle": {
+    "message": "Développer les raccourcis pendant la frappe"
+  },
+  "syncNow": {
+    "message": "Synchroniser"
+  },
+  "editSnippets": {
+    "message": "Modifier les extraits"
+  },
+  "disconnect": {
+    "message": "Déconnecter"
+  },
+  "addTitle": {
+    "message": "Ajouter un extrait"
+  },
+  "addKeyword": {
+    "message": "Raccourci"
+  },
+  "addName": {
+    "message": "Nom"
+  },
+  "addOptional": {
+    "message": "(facultatif)"
+  },
+  "addNameExample": {
+    "message": "Formule de politesse"
+  },
+  "addText": {
+    "message": "Texte"
+  },
+  "addTextExample": {
+    "message": "Cordialement,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Les variables fonctionnent aussi : {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Enregistrer l'extrait"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "planCount": {
+    "message": "$1 extraits gratuits sur $2."
+  },
+  "planFull": {
+    "message": "Vos $1 extraits gratuits sont tous utilisés."
+  },
+  "planUnlimited": {
+    "message": "Illimité avec Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Extraits illimités avec la bibliothèque Personal"
+  },
+  "rateAsk": {
+    "message": "Slashtype vous fait gagner du temps ? Une note aide d'autres personnes à le trouver."
+  },
+  "rateLink": {
+    "message": "Le noter sur $1"
+  },
+  "rateNo": {
+    "message": "Non merci"
+  },
+  "syncedNow": {
+    "message": "Synchronisé à l'instant"
+  },
+  "syncedMinutes": {
+    "message": "Synchronisé il y a $1 min"
+  },
+  "syncedHours": {
+    "message": "Synchronisé il y a $1 h"
+  },
+  "syncedDays": {
+    "message": "Synchronisé il y a $1 j"
+  },
+  "syncing": {
+    "message": "Synchronisation…"
+  },
+  "syncFailed": {
+    "message": "Synchronisation impossible pour le moment"
+  },
+  "notSynced": {
+    "message": "Pas encore synchronisé"
+  },
+  "emptyLibrary": {
+    "message": "Aucun extrait pour l'instant. Ajoutez-en un, puis tapez son raccourci dans un e-mail."
+  },
+  "addFirst": {
+    "message": "Ajouter votre premier extrait"
+  },
+  "noMatch": {
+    "message": "Aucun extrait ne correspond."
+  },
+  "needKeyword": {
+    "message": "Donnez-lui un raccourci, par exemple /sig."
+  },
+  "needText": {
+    "message": "Donnez-lui le texte à taper."
+  },
+  "saved": {
+    "message": "$1 enregistré. Tapez-le dans un e-mail."
+  },
+  "addFullCount": {
+    "message": "Vos $1 extraits gratuits sont tous utilisés."
+  },
+  "addFull": {
+    "message": "Vos extraits gratuits sont tous utilisés."
+  },
+  "exists": {
+    "message": "Vous avez déjà un extrait pour $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype n'a pas pu l'enregistrer. Réessayez."
+  },
+  "copied": {
+    "message": "$1 copié. Cliquez dans un champ de texte et collez-le."
+  },
+  "clickFirst": {
+    "message": "Cliquez d'abord dans le texte de l'e-mail que vous écrivez, puis choisissez à nouveau l'extrait."
+  },
+  "couldNotStart": {
+    "message": "Slashtype n'a pas pu démarrer. Fermez cette fenêtre et réessayez."
+  },
+  "keyOff": {
+    "message": "Thunderbird a été déconnecté : sa clé a été désactivée sur slashtype.co. Connectez-le à nouveau."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird a été déconnecté : sa clé a été désactivée sur slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype est occupé pour un instant. Réessayez dans une minute."
+  },
+  "unreachable": {
+    "message": "Impossible de joindre Slashtype. Vérifiez votre connexion et réessayez."
+  },
+  "change": {
+    "message": "Modifier"
+  },
+  "changeTitle": {
+    "message": "Modifier cet extrait"
+  },
+  "delete": {
+    "message": "Supprimer cet extrait"
+  },
+  "deleted": {
+    "message": "$1 supprimé."
+  },
+  "keywordSpaces": {
+    "message": "Un raccourci ne contient pas d'espace."
+  },
+  "offerToggle": {
+    "message": "Afficher les extraits possibles pendant que je tape un raccourci"
+  },
+  "ownNote": {
+    "message": "Vos extraits sont conservés uniquement dans Thunderbird sur cet ordinateur. Connectez une bibliothèque Slashtype gratuite pour les avoir aussi sur vos autres appareils."
+  },
+  "starter1Keyword": {
+    "message": "/date"
+  },
+  "starter1Name": {
+    "message": "Date du jour"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/merci"
+  },
+  "starter2Name": {
+    "message": "Merci, réponse à suivre"
+  },
+  "starter2Text": {
+    "message": "Merci pour votre message. Je m'en occupe et je reviens vers vous sous un jour ouvré."
+  },
+  "starter3Keyword": {
+    "message": "/cordialement"
+  },
+  "starter3Name": {
+    "message": "Formule de politesse, le curseur attend votre nom"
+  },
+  "starter3Text": {
+    "message": "Cordialement,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Tapez $1 dans le champ"
+  },
+  "welcomeBox": {
+    "message": "Essayez ici"
+  },
+  "welcomeDone": {
+    "message": "C'est tout. Cela fonctionne ainsi dans chaque e-mail que vous écrivez."
+  },
+  "welcomeMore": {
+    "message": "Deux autres à essayer : $1 et $2."
+  },
+  "welcomeOwn": {
+    "message": "Créez le vôtre"
+  },
+  "welcomeOwnExample": {
+    "message": "Une adresse, une réponse fréquente, un lien..."
+  },
+  "welcomeKnow": {
+    "message": "Bon à savoir"
+  },
+  "welcomeReload": {
+    "message": "Cela fonctionne dans le texte de l'e-mail. Dans la ligne d'objet, les raccourcis restent tels quels."
+  },
+  "welcomeToolbar": {
+    "message": "Le bouton Slashtype de la fenêtre où vous écrivez un e-mail sert à rechercher, ajouter et modifier des extraits."
+  },
+  "welcomePrivate": {
+    "message": "Vos extraits restent dans Thunderbird tant que vous ne connectez pas de bibliothèque. Ce que vous écrivez dans vos e-mails n'est jamais stocké par Slashtype ni envoyé à Slashtype."
+  },
+  "welcomeConnect": {
+    "message": "Vous utilisez déjà Slashtype, ou voulez ces extraits sur vos autres appareils ?"
+  },
+  "locale": {
+    "message": "fr"
+  }
+}

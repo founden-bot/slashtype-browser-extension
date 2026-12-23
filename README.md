@@ -1,4 +1,4 @@
-# Slashtype for the Browser (Edge, Firefox & Chromium)
+# Slashtype for the Browser and Thunderbird
 
 [Slashtype](https://slashtype.co/browser-extension?utm_source=github) turns a short `/keyword` into your full text in any text box on the web: web mail, help desks, CRMs, chat, forms. `{date}`, `{time}`, `{clipboard}`, `{cursor}` and `{uuid}` fill themselves in.
 
@@ -15,6 +15,14 @@ It speaks 29 languages (`src/_locales`), right to left in Arabic and Hebrew, and
   - [Compare Setapp (3 Macs) and direct (5 Macs)](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions)
   - Homebrew: `brew install --cask founden-bot/slashtype/slashtype`
 - **Raycast & Alfred:** [Official Raycast Store Extension](https://www.raycast.com/slashtype/slashtype) · [Official Alfred 5 Workflow](https://github.com/founden-bot/alfred-slashtype)
+
+## Slashtype for Thunderbird
+
+The same snippets while you write an email in Thunderbird 140 or later, on Windows, Mac and Linux. Free for 20 snippets without an account.
+
+- **Install:** download [Slashtype-for-Thunderbird.xpi](https://slashtype.co/download/Slashtype-for-Thunderbird.xpi?utm_source=github), then in Thunderbird open **Add-ons and Themes**, choose the gear, **Install Add-on From File**. More on [slashtype.co/thunderbird](https://slashtype.co/thunderbird?utm_source=github).
+- **Source:** the folder `thunderbird/` holds every file of that add-on as it ships: plain JavaScript, no bundler, no library. It shares `rules.js`, `content.js` and the windows with the browser extension in `src/`.
+- It works only in the message you are writing. Mail you read is never touched, except to save a text you selected and right-clicked.
 
 ## Load Unpacked in Chrome, Brave, Arc, or Chromium (Windows / Linux)
 

@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Atalhos e expansor de texto - Slashtype"
+  },
+  "extDescription": {
+    "message": "Modelos e respostas prontas para e-mail: escreva um /atalho na mensagem e surge o seu texto, resposta ou assinatura. Sem conta."
+  },
+  "menuSave": {
+    "message": "Guardar como modelo do Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: pesquisar nos seus modelos"
+  },
+  "connectButton": {
+    "message": "Associar uma biblioteca"
+  },
+  "pairingTitle": {
+    "message": "Conclua no seu navegador"
+  },
+  "pairingLead": {
+    "message": "Confirme que o código nesse separador é igual a este e clique em \"Connect\"."
+  },
+  "pairingOpen": {
+    "message": "Abrir novamente"
+  },
+  "pairingCheck": {
+    "message": "Já associei"
+  },
+  "pairingRestart": {
+    "message": "Recomeçar com um novo código"
+  },
+  "search": {
+    "message": "Pesquisar modelos"
+  },
+  "addOpen": {
+    "message": "Adicionar"
+  },
+  "addOpenTitle": {
+    "message": "Adicionar um modelo"
+  },
+  "snippetsList": {
+    "message": "Modelos"
+  },
+  "expandToggle": {
+    "message": "Substituir atalhos enquanto escrevo"
+  },
+  "syncNow": {
+    "message": "Sincronizar agora"
+  },
+  "editSnippets": {
+    "message": "Editar modelos"
+  },
+  "disconnect": {
+    "message": "Desassociar"
+  },
+  "addTitle": {
+    "message": "Adicionar um modelo"
+  },
+  "addKeyword": {
+    "message": "Atalho"
+  },
+  "addName": {
+    "message": "Nome"
+  },
+  "addOptional": {
+    "message": "(opcional)"
+  },
+  "addNameExample": {
+    "message": "Despedida de e-mail"
+  },
+  "addText": {
+    "message": "Texto"
+  },
+  "addTextExample": {
+    "message": "Cumprimentos,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Também pode usar variáveis: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Guardar modelo"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "planCount": {
+    "message": "$1 de $2 modelos gratuitos."
+  },
+  "planFull": {
+    "message": "Já está a usar os $1 modelos gratuitos."
+  },
+  "planUnlimited": {
+    "message": "Sem limite com a Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Modelos sem limite com a biblioteca Personal"
+  },
+  "rateAsk": {
+    "message": "O Slashtype está a poupar-lhe tempo a escrever? Uma avaliação ajuda outras pessoas a encontrá-lo."
+  },
+  "rateLink": {
+    "message": "Avaliar em $1"
+  },
+  "rateNo": {
+    "message": "Não, obrigado"
+  },
+  "syncedNow": {
+    "message": "Sincronizado agora mesmo"
+  },
+  "syncedMinutes": {
+    "message": "Sincronizado há $1 min"
+  },
+  "syncedHours": {
+    "message": "Sincronizado há $1 h"
+  },
+  "syncedDays": {
+    "message": "Sincronizado há $1 d"
+  },
+  "syncing": {
+    "message": "A sincronizar…"
+  },
+  "syncFailed": {
+    "message": "Não foi possível sincronizar agora"
+  },
+  "notSynced": {
+    "message": "Ainda não sincronizado"
+  },
+  "emptyLibrary": {
+    "message": "Ainda não há modelos. Adicione um e escreva o respetivo atalho num e-mail."
+  },
+  "addFirst": {
+    "message": "Adicionar o primeiro modelo"
+  },
+  "noMatch": {
+    "message": "Nenhum modelo corresponde."
+  },
+  "needKeyword": {
+    "message": "Indique um atalho, por exemplo, /assinatura."
+  },
+  "needText": {
+    "message": "Indique o texto a inserir."
+  },
+  "saved": {
+    "message": "$1 guardado. Escreva-o num e-mail."
+  },
+  "addFullCount": {
+    "message": "Já está a usar os $1 modelos gratuitos."
+  },
+  "addFull": {
+    "message": "Já está a usar todos os modelos gratuitos."
+  },
+  "exists": {
+    "message": "Já tem um modelo com o atalho $1."
+  },
+  "couldNotSave": {
+    "message": "Não foi possível guardar o modelo. Tente novamente."
+  },
+  "copied": {
+    "message": "Texto de $1 copiado. Clique num campo de texto e cole-o."
+  },
+  "clickFirst": {
+    "message": "Clique primeiro no texto do e-mail que está a escrever e escolha novamente o modelo."
+  },
+  "couldNotStart": {
+    "message": "Não foi possível iniciar o Slashtype. Feche esta janela e tente novamente."
+  },
+  "keyOff": {
+    "message": "O Thunderbird foi desassociado: a respetiva chave foi desativada em slashtype.co. Volte a associá-lo."
+  },
+  "keyOffShort": {
+    "message": "O Thunderbird foi desassociado: a respetiva chave foi desativada em slashtype.co."
+  },
+  "busy": {
+    "message": "O Slashtype está momentaneamente ocupado. Tente novamente dentro de um minuto."
+  },
+  "unreachable": {
+    "message": "Não foi possível contactar o Slashtype. Verifique a ligação à Internet e tente novamente."
+  },
+  "change": {
+    "message": "Alterar"
+  },
+  "changeTitle": {
+    "message": "Alterar este modelo"
+  },
+  "delete": {
+    "message": "Eliminar este modelo"
+  },
+  "deleted": {
+    "message": "$1 eliminado."
+  },
+  "keywordSpaces": {
+    "message": "Um atalho não pode ter espaços."
+  },
+  "offerToggle": {
+    "message": "Mostrar os modelos correspondentes enquanto escrevo um atalho"
+  },
+  "ownNote": {
+    "message": "Os seus modelos estão guardados apenas no Thunderbird deste computador. Associe uma biblioteca gratuita do Slashtype para os ter também nos seus outros dispositivos."
+  },
+  "starter1Keyword": {
+    "message": "/data"
+  },
+  "starter1Name": {
+    "message": "Data de hoje"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/obrigado"
+  },
+  "starter2Name": {
+    "message": "Agradecimento, a resposta segue depois"
+  },
+  "starter2Text": {
+    "message": "Agradeço a sua mensagem. Vou verificar e respondo no prazo de um dia útil."
+  },
+  "starter3Keyword": {
+    "message": "/cumps"
+  },
+  "starter3Name": {
+    "message": "Despedida, o cursor espera pelo seu nome"
+  },
+  "starter3Text": {
+    "message": "Com os melhores cumprimentos,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Escreva $1 na caixa"
+  },
+  "welcomeBox": {
+    "message": "Experimente aqui"
+  },
+  "welcomeDone": {
+    "message": "É só isto. Funciona assim em cada e-mail que escreve."
+  },
+  "welcomeMore": {
+    "message": "Mais dois para experimentar: $1 e $2."
+  },
+  "welcomeOwn": {
+    "message": "Crie o seu"
+  },
+  "welcomeOwnExample": {
+    "message": "Uma morada, uma resposta que envia com frequência, um link..."
+  },
+  "welcomeKnow": {
+    "message": "É bom saber"
+  },
+  "welcomeReload": {
+    "message": "Funciona no texto do e-mail. Na linha de assunto, os atalhos ficam como estão."
+  },
+  "welcomeToolbar": {
+    "message": "O botão do Slashtype na janela onde escreve um e-mail serve para pesquisar, adicionar e alterar modelos."
+  },
+  "welcomePrivate": {
+    "message": "Os seus modelos ficam no Thunderbird até associar uma biblioteca. O que escreve nos seus e-mails nunca é guardado pelo Slashtype nem enviado para ele."
+  },
+  "welcomeConnect": {
+    "message": "Já utiliza o Slashtype ou quer ter estes modelos também nos seus outros dispositivos?"
+  },
+  "locale": {
+    "message": "pt_PT"
+  }
+}

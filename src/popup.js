@@ -38,6 +38,16 @@
     return u.toString();
   }
 
+  // In a mail program a link opens in the person's own browser (background.js, openPage), not in a tab of the program.
+  if (api.windows?.openDefaultBrowser) {
+    document.addEventListener("click", (event) => {
+      const a = event.target.closest?.("a[href^='https:']");
+      if (!a) return;
+      event.preventDefault();
+      void send("slashtype:open", { url: a.href }).then(() => window.close());
+    });
+  }
+
   function link(text, href) {
     const a = document.createElement("a");
     a.href = href;

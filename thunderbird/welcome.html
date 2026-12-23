@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slashtype</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon-48.png" width="28" height="28" alt="">
+      <span class="brand">Slashtype</span>
+    </header>
+
+    <section aria-labelledby="try-title">
+      <h1 id="try-title" data-i18n="welcomeTitle">Type <code id="try-keyword"></code> in the box</h1>
+      <label class="visually-hidden" for="try" data-i18n="welcomeBox">Try it here</label>
+      <textarea id="try" dir="auto" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <p id="try-done" class="done" role="status" hidden data-i18n="welcomeDone">That's it. It works like this in every text box on the web.</p>
+      <p id="try-more" class="small"></p>
+    </section>
+
+    <section aria-labelledby="own-title">
+      <h2 id="own-title" data-i18n="welcomeOwn">Make your own</h2>
+      <form id="own-form" novalidate>
+        <label for="own-keyword" data-i18n="addKeyword">Keyword</label>
+        <input id="own-keyword" dir="auto" autocomplete="off" spellcheck="false" maxlength="64" value="/">
+        <label for="own-text" data-i18n="addText">Text</label>
+        <textarea id="own-text" dir="auto" rows="4" data-i18n-placeholder="welcomeOwnExample"></textarea>
+        <p id="own-problem" class="problem" role="alert" hidden></p>
+        <button type="submit" data-i18n="addSave">Save snippet</button>
+        <p id="own-saved" class="done" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="know-title">
+      <h2 id="know-title" data-i18n="welcomeKnow">Good to know</h2>
+      <ul>
+        <li data-i18n="welcomeReload">Pages that were open before you added Slashtype need one reload.</li>
+        <li data-i18n="welcomeToolbar">The Slashtype button in the toolbar (behind the puzzle piece) searches, adds and changes your snippets.</li>
+        <li data-i18n="welcomePrivate">Your snippets stay in this browser, and what you type is never stored or sent.</li>
+      </ul>
+    </section>
+
+    <section class="connect">
+      <p data-i18n="welcomeConnect">Already use Slashtype, or want these snippets on your other devices?</p>
+      <button id="connect" type="button" class="quiet" data-i18n="connectButton">Connect a library</button>
+      <p id="connect-problem" class="problem" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="content.js"></script>
+  <script src="i18n.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

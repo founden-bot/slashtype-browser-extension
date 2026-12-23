@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Standardsvar & Text Expander - Slashtype"
+  },
+  "extDescription": {
+    "message": "Maler og standardsvar for e-post: Skriv en /forkortelse i e-posten og få hele teksten, svaret eller hilsenen. Uten konto."
+  },
+  "menuSave": {
+    "message": "Lagre som tekstsnutt i Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: søk i tekstsnuttene dine"
+  },
+  "connectButton": {
+    "message": "Koble til et bibliotek"
+  },
+  "pairingTitle": {
+    "message": "Fullfør i nettleseren"
+  },
+  "pairingLead": {
+    "message": "Sjekk at koden der er den samme som her, og klikk på «Connect»."
+  },
+  "pairingOpen": {
+    "message": "Åpne igjen"
+  },
+  "pairingCheck": {
+    "message": "Jeg har koblet til"
+  },
+  "pairingRestart": {
+    "message": "Start med en ny kode"
+  },
+  "search": {
+    "message": "Søk i tekstsnuttene dine"
+  },
+  "addOpen": {
+    "message": "Ny"
+  },
+  "addOpenTitle": {
+    "message": "Legg til en tekstsnutt"
+  },
+  "snippetsList": {
+    "message": "Tekstsnutter"
+  },
+  "expandToggle": {
+    "message": "Bytt ut forkortelser mens jeg skriver"
+  },
+  "syncNow": {
+    "message": "Synkroniser nå"
+  },
+  "editSnippets": {
+    "message": "Rediger tekstsnutter"
+  },
+  "disconnect": {
+    "message": "Koble fra"
+  },
+  "addTitle": {
+    "message": "Legg til en tekstsnutt"
+  },
+  "addKeyword": {
+    "message": "Forkortelse"
+  },
+  "addName": {
+    "message": "Navn"
+  },
+  "addOptional": {
+    "message": "(valgfritt)"
+  },
+  "addNameExample": {
+    "message": "Avslutning i e-post"
+  },
+  "addText": {
+    "message": "Tekst"
+  },
+  "addTextExample": {
+    "message": "Vennlig hilsen\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Plassholdere virker også: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Lagre tekstsnutten"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "planCount": {
+    "message": "$1 av $2 gratis tekstsnutter."
+  },
+  "planFull": {
+    "message": "Du har brukt alle de $1 gratis tekstsnuttene."
+  },
+  "planUnlimited": {
+    "message": "Ubegrenset med Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Få ubegrenset med tekstsnutter med Personal-biblioteket"
+  },
+  "rateAsk": {
+    "message": "Skriver du mindre takket være Slashtype? En vurdering hjelper andre med å finne det."
+  },
+  "rateLink": {
+    "message": "Gi en vurdering på $1"
+  },
+  "rateNo": {
+    "message": "Nei takk"
+  },
+  "syncedNow": {
+    "message": "Synkronisert nå nettopp"
+  },
+  "syncedMinutes": {
+    "message": "Synkronisert for $1 min siden"
+  },
+  "syncedHours": {
+    "message": "Synkronisert for $1 t siden"
+  },
+  "syncedDays": {
+    "message": "Synkronisert for $1 d siden"
+  },
+  "syncing": {
+    "message": "Synkroniserer..."
+  },
+  "syncFailed": {
+    "message": "Kunne ikke synkronisere akkurat nå"
+  },
+  "notSynced": {
+    "message": "Ikke synkronisert ennå"
+  },
+  "emptyLibrary": {
+    "message": "Ingen tekstsnutter ennå. Legg til en, og skriv så forkortelsen i en e-post."
+  },
+  "addFirst": {
+    "message": "Legg til din første tekstsnutt"
+  },
+  "noMatch": {
+    "message": "Ingen tekstsnutt passer."
+  },
+  "needKeyword": {
+    "message": "Angi en forkortelse, for eksempel /adresse."
+  },
+  "needText": {
+    "message": "Angi teksten som skal skrives."
+  },
+  "saved": {
+    "message": "$1 er lagret. Skriv den i en e-post."
+  },
+  "addFullCount": {
+    "message": "Du har brukt alle de $1 gratis tekstsnuttene."
+  },
+  "addFull": {
+    "message": "Du har brukt alle de gratis tekstsnuttene dine."
+  },
+  "exists": {
+    "message": "Du har allerede en tekstsnutt for $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype kunne ikke lagre tekstsnutten. Prøv igjen."
+  },
+  "copied": {
+    "message": "$1 er kopiert. Klikk i et tekstfelt og lim inn."
+  },
+  "clickFirst": {
+    "message": "Klikk først i teksten i e-posten du skriver, og velg tekstsnutten på nytt."
+  },
+  "couldNotStart": {
+    "message": "Slashtype kunne ikke starte. Lukk dette vinduet og prøv igjen."
+  },
+  "keyOff": {
+    "message": "Thunderbird er koblet fra: Nøkkelen er slått av på slashtype.co. Koble til på nytt."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird er koblet fra: Nøkkelen er slått av på slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype er opptatt akkurat nå. Prøv igjen om et minutt."
+  },
+  "unreachable": {
+    "message": "Får ikke kontakt med Slashtype. Sjekk internettforbindelsen og prøv igjen."
+  },
+  "change": {
+    "message": "Endre"
+  },
+  "changeTitle": {
+    "message": "Endre tekstsnutten"
+  },
+  "delete": {
+    "message": "Slett tekstsnutten"
+  },
+  "deleted": {
+    "message": "$1 er slettet."
+  },
+  "keywordSpaces": {
+    "message": "En forkortelse kan ikke inneholde mellomrom."
+  },
+  "offerToggle": {
+    "message": "Vis tekstsnutter som passer, mens jeg skriver en forkortelse"
+  },
+  "ownNote": {
+    "message": "Tekstsnuttene dine ligger bare i Thunderbird på denne datamaskinen. Koble til et gratis Slashtype-bibliotek, så har du dem på de andre enhetene dine også."
+  },
+  "starter1Keyword": {
+    "message": "/dato"
+  },
+  "starter1Name": {
+    "message": "Dagens dato"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/takk"
+  },
+  "starter2Name": {
+    "message": "Takk, svar kommer"
+  },
+  "starter2Text": {
+    "message": "Takk for meldingen. Jeg ser på det og kommer tilbake til deg innen én arbeidsdag."
+  },
+  "starter3Keyword": {
+    "message": "/mvh"
+  },
+  "starter3Name": {
+    "message": "Avslutning, markøren venter på navnet ditt"
+  },
+  "starter3Text": {
+    "message": "Med vennlig hilsen\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Skriv $1 i feltet"
+  },
+  "welcomeBox": {
+    "message": "Prøv her"
+  },
+  "welcomeDone": {
+    "message": "Så enkelt er det. Slik virker det i alle e-poster du skriver."
+  },
+  "welcomeMore": {
+    "message": "To til du kan prøve: $1 og $2."
+  },
+  "welcomeOwn": {
+    "message": "Lag din egen"
+  },
+  "welcomeOwnExample": {
+    "message": "En adresse, et svar du ofte sender, en lenke..."
+  },
+  "welcomeKnow": {
+    "message": "Greit å vite"
+  },
+  "welcomeReload": {
+    "message": "Det virker i selve teksten i e-posten. I emnelinjen blir forkortelser stående."
+  },
+  "welcomeToolbar": {
+    "message": "Med Slashtype-knappen i vinduet der du skriver en e-post, kan du søke i, legge til og endre tekstsnutter."
+  },
+  "welcomePrivate": {
+    "message": "Tekstsnuttene dine blir i Thunderbird til du kobler til et bibliotek. Det du skriver i e-postene dine, blir aldri lagret av eller sendt til Slashtype."
+  },
+  "welcomeConnect": {
+    "message": "Bruker du allerede Slashtype, eller vil du ha tekstsnuttene på de andre enhetene dine?"
+  },
+  "locale": {
+    "message": "no"
+  }
+}

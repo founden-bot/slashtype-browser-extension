@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "상용구 & 텍스트 대치 - Slashtype"
+  },
+  "extDescription": {
+    "message": "메일용 상용구: 본문에 /단축어만 치면 저장해 둔 문구, 답장, 서명이 바로 들어가요. 계정이 필요 없어요."
+  },
+  "menuSave": {
+    "message": "Slashtype 상용구로 저장"
+  },
+  "actionTitle": {
+    "message": "Slashtype: 상용구 검색"
+  },
+  "connectButton": {
+    "message": "라이브러리 연결"
+  },
+  "pairingTitle": {
+    "message": "웹브라우저에서 마무리하세요"
+  },
+  "pairingLead": {
+    "message": "탭에 나온 코드가 아래 코드와 같은지 확인한 다음 'Connect'를 누르세요."
+  },
+  "pairingOpen": {
+    "message": "다시 열기"
+  },
+  "pairingCheck": {
+    "message": "연결했어요"
+  },
+  "pairingRestart": {
+    "message": "새 코드로 시작"
+  },
+  "search": {
+    "message": "상용구 검색"
+  },
+  "addOpen": {
+    "message": "추가"
+  },
+  "addOpenTitle": {
+    "message": "상용구 추가"
+  },
+  "snippetsList": {
+    "message": "상용구"
+  },
+  "expandToggle": {
+    "message": "입력하는 단축어를 상용구로 바꾸기"
+  },
+  "syncNow": {
+    "message": "지금 동기화"
+  },
+  "editSnippets": {
+    "message": "상용구 편집"
+  },
+  "disconnect": {
+    "message": "연결 해제"
+  },
+  "addTitle": {
+    "message": "상용구 추가"
+  },
+  "addKeyword": {
+    "message": "단축어"
+  },
+  "addName": {
+    "message": "이름"
+  },
+  "addOptional": {
+    "message": "(선택)"
+  },
+  "addNameExample": {
+    "message": "이메일 맺음말"
+  },
+  "addText": {
+    "message": "내용"
+  },
+  "addTextExample": {
+    "message": "감사합니다.\n김지수 드림"
+  },
+  "addPlaceholders": {
+    "message": "{cursor}, {date}, {clipboard}도 쓸 수 있어요."
+  },
+  "addSave": {
+    "message": "상용구 저장"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "planCount": {
+    "message": "무료 상용구 $2개 중 $1개 사용 중."
+  },
+  "planFull": {
+    "message": "무료 상용구 $1개를 모두 쓰고 있어요."
+  },
+  "planUnlimited": {
+    "message": "Personal은 무제한"
+  },
+  "planGetUnlimited": {
+    "message": "Personal 라이브러리로 상용구 무제한 쓰기"
+  },
+  "rateAsk": {
+    "message": "Slashtype 덕분에 타이핑이 줄었나요? 평가를 남겨 주시면 다른 분들이 찾는 데 도움이 돼요."
+  },
+  "rateLink": {
+    "message": "$1에서 평가하기"
+  },
+  "rateNo": {
+    "message": "괜찮아요"
+  },
+  "syncedNow": {
+    "message": "방금 동기화함"
+  },
+  "syncedMinutes": {
+    "message": "$1분 전 동기화함"
+  },
+  "syncedHours": {
+    "message": "$1시간 전 동기화함"
+  },
+  "syncedDays": {
+    "message": "$1일 전 동기화함"
+  },
+  "syncing": {
+    "message": "동기화 중..."
+  },
+  "syncFailed": {
+    "message": "지금은 동기화할 수 없어요"
+  },
+  "notSynced": {
+    "message": "아직 동기화하지 않음"
+  },
+  "emptyLibrary": {
+    "message": "아직 상용구가 없어요. 하나 추가한 다음 메일 본문에 단축어를 입력해 보세요."
+  },
+  "addFirst": {
+    "message": "첫 상용구 추가"
+  },
+  "noMatch": {
+    "message": "일치하는 상용구가 없어요."
+  },
+  "needKeyword": {
+    "message": "단축어를 입력하세요. 예: /addr"
+  },
+  "needText": {
+    "message": "내용을 입력하세요."
+  },
+  "saved": {
+    "message": "$1 저장했어요. 메일 본문에 입력해 보세요."
+  },
+  "addFullCount": {
+    "message": "무료 상용구 $1개를 모두 쓰고 있어요."
+  },
+  "addFull": {
+    "message": "무료 상용구를 모두 쓰고 있어요."
+  },
+  "exists": {
+    "message": "$1 상용구가 이미 있어요."
+  },
+  "couldNotSave": {
+    "message": "저장하지 못했어요. 다시 시도해 주세요."
+  },
+  "copied": {
+    "message": "$1 상용구를 복사했어요. 입력란을 클릭하고 붙여넣으세요."
+  },
+  "clickFirst": {
+    "message": "먼저 작성 중인 메일의 본문을 클릭한 다음 상용구를 다시 선택하세요."
+  },
+  "couldNotStart": {
+    "message": "Slashtype을 시작하지 못했어요. 이 창을 닫고 다시 시도해 주세요."
+  },
+  "keyOff": {
+    "message": "slashtype.co에서 키를 꺼서 Thunderbird의 연결이 끊겼어요. 다시 연결하세요."
+  },
+  "keyOffShort": {
+    "message": "slashtype.co에서 키를 꺼서 Thunderbird의 연결이 끊겼어요."
+  },
+  "busy": {
+    "message": "지금 Slashtype에 요청이 많아요. 1분 뒤에 다시 시도해 주세요."
+  },
+  "unreachable": {
+    "message": "Slashtype에 연결할 수 없어요. 인터넷 연결을 확인하고 다시 시도해 주세요."
+  },
+  "change": {
+    "message": "수정"
+  },
+  "changeTitle": {
+    "message": "상용구 수정"
+  },
+  "delete": {
+    "message": "이 상용구 삭제"
+  },
+  "deleted": {
+    "message": "$1 상용구를 삭제했어요."
+  },
+  "keywordSpaces": {
+    "message": "단축어에는 띄어쓰기를 넣을 수 없어요."
+  },
+  "offerToggle": {
+    "message": "단축어를 치는 동안 맞는 상용구 보여 주기"
+  },
+  "ownNote": {
+    "message": "상용구는 이 컴퓨터의 Thunderbird에만 저장돼 있어요. 무료 Slashtype 라이브러리를 연결하면 다른 기기에서도 쓸 수 있어요."
+  },
+  "starter1Keyword": {
+    "message": "/date"
+  },
+  "starter1Name": {
+    "message": "오늘 날짜"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/thanks"
+  },
+  "starter2Name": {
+    "message": "문의 감사, 답변 예정"
+  },
+  "starter2Text": {
+    "message": "연락해 주셔서 감사합니다. 내용을 확인한 뒤 영업일 기준 하루 안에 답변드리겠습니다."
+  },
+  "starter3Keyword": {
+    "message": "/sign"
+  },
+  "starter3Name": {
+    "message": "맺음말, 커서는 이름 자리에"
+  },
+  "starter3Text": {
+    "message": "감사합니다.\n{cursor} 드림"
+  },
+  "welcomeTitle": {
+    "message": "아래 칸에 $1 입력해 보세요"
+  },
+  "welcomeBox": {
+    "message": "여기서 해 보세요"
+  },
+  "welcomeDone": {
+    "message": "이게 전부예요. 메일을 쓸 때마다 똑같이 돼요."
+  },
+  "welcomeMore": {
+    "message": "두 개 더 쳐 보세요: $1, $2"
+  },
+  "welcomeOwn": {
+    "message": "나만의 상용구 만들기"
+  },
+  "welcomeOwnExample": {
+    "message": "주소, 자주 보내는 답변, 링크..."
+  },
+  "welcomeKnow": {
+    "message": "알아 두세요"
+  },
+  "welcomeReload": {
+    "message": "메일 본문에서 작동해요. 제목 줄에서는 단축어가 그대로 남아요."
+  },
+  "welcomeToolbar": {
+    "message": "메일 작성 창의 Slashtype 버튼에서 상용구를 검색, 추가, 수정할 수 있어요."
+  },
+  "welcomePrivate": {
+    "message": "라이브러리를 연결하기 전까지 상용구는 Thunderbird에만 있어요. 메일에 쓰는 내용은 Slashtype이 절대 저장하거나 전송받지 않아요."
+  },
+  "welcomeConnect": {
+    "message": "이미 Slashtype을 쓰고 있거나, 이 상용구를 다른 기기에서도 쓰고 싶으세요?"
+  },
+  "locale": {
+    "message": "ko"
+  }
+}

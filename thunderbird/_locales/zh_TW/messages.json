@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "罐頭訊息與文字擴展 - Slashtype"
+  },
+  "extDescription": {
+    "message": "寫信用的常用文字和範本工具：在郵件內文打 /縮寫，就能帶出事先存好的範本、回覆或署名。免註冊帳號。"
+  },
+  "menuSave": {
+    "message": "儲存為 Slashtype 常用文字"
+  },
+  "actionTitle": {
+    "message": "Slashtype：搜尋常用文字"
+  },
+  "connectButton": {
+    "message": "連接文字庫"
+  },
+  "pairingTitle": {
+    "message": "請到網頁瀏覽器完成連接"
+  },
+  "pairingLead": {
+    "message": "確認分頁上的代碼和下方一樣，再按「Connect」。"
+  },
+  "pairingOpen": {
+    "message": "再開一次"
+  },
+  "pairingCheck": {
+    "message": "我連接好了"
+  },
+  "pairingRestart": {
+    "message": "換一組新代碼"
+  },
+  "search": {
+    "message": "搜尋常用文字"
+  },
+  "addOpen": {
+    "message": "新增"
+  },
+  "addOpenTitle": {
+    "message": "新增常用文字"
+  },
+  "snippetsList": {
+    "message": "常用文字"
+  },
+  "expandToggle": {
+    "message": "打出縮寫時自動換成常用文字"
+  },
+  "syncNow": {
+    "message": "立即同步"
+  },
+  "editSnippets": {
+    "message": "編輯常用文字"
+  },
+  "disconnect": {
+    "message": "中斷連接"
+  },
+  "addTitle": {
+    "message": "新增常用文字"
+  },
+  "addKeyword": {
+    "message": "縮寫"
+  },
+  "addName": {
+    "message": "名稱"
+  },
+  "addOptional": {
+    "message": "（選填）"
+  },
+  "addNameExample": {
+    "message": "Email 結尾"
+  },
+  "addText": {
+    "message": "內容"
+  },
+  "addTextExample": {
+    "message": "敬祝 順心\n林語彤"
+  },
+  "addPlaceholders": {
+    "message": "也可以加入 {cursor}、{date}、{clipboard}。"
+  },
+  "addSave": {
+    "message": "儲存常用文字"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "planCount": {
+    "message": "免費的常用文字已用 $1/$2 則。"
+  },
+  "planFull": {
+    "message": "$1 則免費的常用文字都用完了。"
+  },
+  "planUnlimited": {
+    "message": "Personal 無上限"
+  },
+  "planGetUnlimited": {
+    "message": "改用 Personal 文字庫，則數無上限"
+  },
+  "rateAsk": {
+    "message": "Slashtype 有幫你少打一些字嗎？留個評分，讓更多人找到它。"
+  },
+  "rateLink": {
+    "message": "到 $1 評分"
+  },
+  "rateNo": {
+    "message": "不用了，謝謝"
+  },
+  "syncedNow": {
+    "message": "剛剛同步"
+  },
+  "syncedMinutes": {
+    "message": "$1 分鐘前同步"
+  },
+  "syncedHours": {
+    "message": "$1 小時前同步"
+  },
+  "syncedDays": {
+    "message": "$1 天前同步"
+  },
+  "syncing": {
+    "message": "同步中..."
+  },
+  "syncFailed": {
+    "message": "目前無法同步"
+  },
+  "notSynced": {
+    "message": "尚未同步"
+  },
+  "emptyLibrary": {
+    "message": "還沒有常用文字。先新增一則，再到郵件內文打它的縮寫。"
+  },
+  "addFirst": {
+    "message": "新增第一則常用文字"
+  },
+  "noMatch": {
+    "message": "找不到符合的常用文字。"
+  },
+  "needKeyword": {
+    "message": "請輸入縮寫，例如 /addr。"
+  },
+  "needText": {
+    "message": "請輸入內容。"
+  },
+  "saved": {
+    "message": "已儲存 $1。到郵件內文打打看。"
+  },
+  "addFullCount": {
+    "message": "$1 則免費的常用文字都用完了。"
+  },
+  "addFull": {
+    "message": "免費的常用文字都用完了。"
+  },
+  "exists": {
+    "message": "$1 已經有對應的常用文字了。"
+  },
+  "couldNotSave": {
+    "message": "無法儲存，請再試一次。"
+  },
+  "copied": {
+    "message": "已複製 $1 的內容。點一下輸入框，再貼上。"
+  },
+  "clickFirst": {
+    "message": "請先點一下正在撰寫的郵件內文，再選一次常用文字。"
+  },
+  "couldNotStart": {
+    "message": "Slashtype 無法啟動。請關閉這個視窗，再試一次。"
+  },
+  "keyOff": {
+    "message": "Thunderbird 已中斷連接：它的金鑰已在 slashtype.co 停用。請重新連接。"
+  },
+  "keyOffShort": {
+    "message": "Thunderbird 已中斷連接：它的金鑰已在 slashtype.co 停用。"
+  },
+  "busy": {
+    "message": "Slashtype 現在有點忙，請一分鐘後再試。"
+  },
+  "unreachable": {
+    "message": "無法連上 Slashtype。請檢查網路連線，再試一次。"
+  },
+  "change": {
+    "message": "修改"
+  },
+  "changeTitle": {
+    "message": "修改常用文字"
+  },
+  "delete": {
+    "message": "刪除這則常用文字"
+  },
+  "deleted": {
+    "message": "已刪除 $1。"
+  },
+  "keywordSpaces": {
+    "message": "縮寫裡不能有空格。"
+  },
+  "offerToggle": {
+    "message": "打縮寫時顯示符合的常用文字"
+  },
+  "ownNote": {
+    "message": "你的常用文字只存在這台電腦的 Thunderbird 裡。連接免費的 Slashtype 文字庫，其他裝置也能用。"
+  },
+  "starter1Keyword": {
+    "message": "/date"
+  },
+  "starter1Name": {
+    "message": "今天日期"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/thanks"
+  },
+  "starter2Name": {
+    "message": "感謝來信，稍後回覆"
+  },
+  "starter2Text": {
+    "message": "您好，已收到您的來信，謝謝您的聯繫。我會盡快處理，並於一個工作天內回覆您。"
+  },
+  "starter3Keyword": {
+    "message": "/sign"
+  },
+  "starter3Name": {
+    "message": "信末問候，游標停在署名處"
+  },
+  "starter3Text": {
+    "message": "敬祝 商祺\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "在下面打 $1 試試看"
+  },
+  "welcomeBox": {
+    "message": "在這裡試試看"
+  },
+  "welcomeDone": {
+    "message": "就是這麼簡單。寫每一封信都是這樣用。"
+  },
+  "welcomeMore": {
+    "message": "還有兩個可以試：$1 和 $2。"
+  },
+  "welcomeOwn": {
+    "message": "新增自己的常用文字"
+  },
+  "welcomeOwnExample": {
+    "message": "地址、常回覆的內容、連結……"
+  },
+  "welcomeKnow": {
+    "message": "小提醒"
+  },
+  "welcomeReload": {
+    "message": "在郵件內文裡有效。在主旨列，縮寫會維持原樣。"
+  },
+  "welcomeToolbar": {
+    "message": "點寫信視窗裡的 Slashtype 按鈕，就能搜尋、新增和修改常用文字。"
+  },
+  "welcomePrivate": {
+    "message": "在你連接文字庫之前，常用文字只會留在 Thunderbird 裡。你在郵件裡寫的內容，Slashtype 絕不會儲存，也不會收到。"
+  },
+  "welcomeConnect": {
+    "message": "已經在用 Slashtype，或想在其他裝置上使用這些常用文字嗎？"
+  },
+  "locale": {
+    "message": "zh_TW"
+  }
+}

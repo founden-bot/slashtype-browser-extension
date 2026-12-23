@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Expansor de texto y plantillas - Slashtype"
+  },
+  "extDescription": {
+    "message": "Plantillas y respuestas para tu correo: escribe un /atajo en el mensaje y se convierte en tu texto, respuesta o firma. Sin cuenta."
+  },
+  "menuSave": {
+    "message": "Guardar como fragmento de Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: busca tus fragmentos"
+  },
+  "connectButton": {
+    "message": "Conectar una biblioteca"
+  },
+  "pairingTitle": {
+    "message": "Termina en tu navegador web"
+  },
+  "pairingLead": {
+    "message": "Comprueba que el código de allí coincide con este y pulsa «Connect»."
+  },
+  "pairingOpen": {
+    "message": "Abrirla de nuevo"
+  },
+  "pairingCheck": {
+    "message": "Ya lo conecté"
+  },
+  "pairingRestart": {
+    "message": "Empezar con un código nuevo"
+  },
+  "search": {
+    "message": "Busca tus fragmentos"
+  },
+  "addOpen": {
+    "message": "Añadir"
+  },
+  "addOpenTitle": {
+    "message": "Añadir un fragmento"
+  },
+  "snippetsList": {
+    "message": "Fragmentos"
+  },
+  "expandToggle": {
+    "message": "Expandir atajos mientras escribo"
+  },
+  "syncNow": {
+    "message": "Sincronizar"
+  },
+  "editSnippets": {
+    "message": "Editar fragmentos"
+  },
+  "disconnect": {
+    "message": "Desconectar"
+  },
+  "addTitle": {
+    "message": "Añadir un fragmento"
+  },
+  "addKeyword": {
+    "message": "Atajo"
+  },
+  "addName": {
+    "message": "Nombre"
+  },
+  "addOptional": {
+    "message": "(opcional)"
+  },
+  "addNameExample": {
+    "message": "Despedida de correo"
+  },
+  "addText": {
+    "message": "Texto"
+  },
+  "addTextExample": {
+    "message": "Saludos,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "También funcionan las variables: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Guardar fragmento"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "planCount": {
+    "message": "$1 de $2 fragmentos gratuitos."
+  },
+  "planFull": {
+    "message": "Ya usas los $1 fragmentos gratuitos."
+  },
+  "planUnlimited": {
+    "message": "Ilimitado con Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Fragmentos ilimitados con la biblioteca Personal"
+  },
+  "rateAsk": {
+    "message": "¿Slashtype te ahorra escribir? Una valoración ayuda a otras personas a encontrarlo."
+  },
+  "rateLink": {
+    "message": "Valorarlo en $1"
+  },
+  "rateNo": {
+    "message": "No, gracias"
+  },
+  "syncedNow": {
+    "message": "Sincronizado ahora mismo"
+  },
+  "syncedMinutes": {
+    "message": "Sincronizado hace $1 min"
+  },
+  "syncedHours": {
+    "message": "Sincronizado hace $1 h"
+  },
+  "syncedDays": {
+    "message": "Sincronizado hace $1 d"
+  },
+  "syncing": {
+    "message": "Sincronizando…"
+  },
+  "syncFailed": {
+    "message": "No se pudo sincronizar ahora"
+  },
+  "notSynced": {
+    "message": "Aún sin sincronizar"
+  },
+  "emptyLibrary": {
+    "message": "Aún no hay fragmentos. Añade uno y escribe su atajo en un correo."
+  },
+  "addFirst": {
+    "message": "Añade tu primer fragmento"
+  },
+  "noMatch": {
+    "message": "Ningún fragmento coincide."
+  },
+  "needKeyword": {
+    "message": "Dale un atajo, por ejemplo /sig."
+  },
+  "needText": {
+    "message": "Dale el texto que se escribirá."
+  },
+  "saved": {
+    "message": "$1 guardado. Escríbelo en un correo."
+  },
+  "addFullCount": {
+    "message": "Ya usas los $1 fragmentos gratuitos."
+  },
+  "addFull": {
+    "message": "Ya usas todos tus fragmentos gratuitos."
+  },
+  "exists": {
+    "message": "Ya tienes un fragmento para $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype no pudo guardarlo. Inténtalo de nuevo."
+  },
+  "copied": {
+    "message": "$1 copiado. Haz clic en un campo de texto y pégalo."
+  },
+  "clickFirst": {
+    "message": "Haz clic primero en el texto del correo que estás escribiendo y vuelve a elegir el fragmento."
+  },
+  "couldNotStart": {
+    "message": "Slashtype no pudo iniciarse. Cierra esta ventana e inténtalo de nuevo."
+  },
+  "keyOff": {
+    "message": "Thunderbird se desconectó: su clave se desactivó en slashtype.co. Vuelve a conectarlo."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird se desconectó: su clave se desactivó en slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype está ocupado un momento. Inténtalo de nuevo en un minuto."
+  },
+  "unreachable": {
+    "message": "No se pudo contactar con Slashtype. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "change": {
+    "message": "Cambiar"
+  },
+  "changeTitle": {
+    "message": "Cambiar este fragmento"
+  },
+  "delete": {
+    "message": "Eliminar este fragmento"
+  },
+  "deleted": {
+    "message": "$1 eliminado."
+  },
+  "keywordSpaces": {
+    "message": "Un atajo no lleva espacios."
+  },
+  "offerToggle": {
+    "message": "Mostrar los fragmentos posibles mientras escribo un atajo"
+  },
+  "ownNote": {
+    "message": "Tus fragmentos se guardan solo en Thunderbird en este ordenador. Conecta una biblioteca gratuita de Slashtype para tenerlos también en tus otros dispositivos."
+  },
+  "starter1Keyword": {
+    "message": "/fecha"
+  },
+  "starter1Name": {
+    "message": "Fecha de hoy"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/gracias"
+  },
+  "starter2Name": {
+    "message": "Gracias, respuesta en camino"
+  },
+  "starter2Text": {
+    "message": "Gracias por su mensaje. Lo revisaré y le responderé en un día laborable."
+  },
+  "starter3Keyword": {
+    "message": "/saludos"
+  },
+  "starter3Name": {
+    "message": "Despedida, el cursor espera tu nombre"
+  },
+  "starter3Text": {
+    "message": "Un saludo,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Escribe $1 en el cuadro"
+  },
+  "welcomeBox": {
+    "message": "Pruébalo aquí"
+  },
+  "welcomeDone": {
+    "message": "Eso es todo. Así funciona en cada correo que escribes."
+  },
+  "welcomeMore": {
+    "message": "Dos más para probar: $1 y $2."
+  },
+  "welcomeOwn": {
+    "message": "Crea el tuyo"
+  },
+  "welcomeOwnExample": {
+    "message": "Una dirección, una respuesta habitual, un enlace..."
+  },
+  "welcomeKnow": {
+    "message": "Conviene saber"
+  },
+  "welcomeReload": {
+    "message": "Funciona en el texto del correo. En la línea de asunto, los atajos se quedan como están."
+  },
+  "welcomeToolbar": {
+    "message": "El botón de Slashtype en la ventana donde escribes un correo busca, añade y cambia fragmentos."
+  },
+  "welcomePrivate": {
+    "message": "Tus fragmentos se quedan en Thunderbird hasta que conectes una biblioteca. Slashtype nunca guarda ni recibe lo que escribes en tus correos."
+  },
+  "welcomeConnect": {
+    "message": "¿Ya usas Slashtype o quieres estos fragmentos en tus otros dispositivos?"
+  },
+  "locale": {
+    "message": "es"
+  }
+}

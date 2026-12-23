@@ -26,6 +26,10 @@
  * A rating (1.2.0): the content script counts, on this device only, each snippet it puts in (`used`, never sent). Once
  * it has been used RATE_AFTER times the toolbar window asks once for a rating on this copy's store page (RATE_AT),
  * offering nothing for it; either of its two links puts `rated` and it never asks again.
+ *
+ * Thunderbird (1.5.0) runs the same code in its mail editor: there are no web pages to type in, so content.js goes into
+ * the windows a mail is written in (`api.scripting.compose`, which only Thunderbird has), and a page of the website opens
+ * in the person's own browser (openPage).
  */
 const SITE = "https://slashtype.co";
 const STORE = "chrome-web-store";
@@ -43,10 +47,15 @@ const RATE_AT = {
   "chrome-web-store": { name: "Chrome Web Store", url: `https://chromewebstore.google.com/detail/${api.runtime.id}/reviews` },
   "edge-addons": { name: "Microsoft Edge Add-ons", url: `https://microsoftedge.microsoft.com/addons/detail/${api.runtime.id}` },
   "firefox-addons": { name: "Firefox Add-ons", url: "https://addons.mozilla.org/addon/slashtype-text-expander/" },
+  "thunderbird-addons": { name: "Thunderbird Add-ons", url: "https://addons.thunderbird.net/thunderbird/addon/slashtype/" },
 };
 const menus = api.contextMenus ?? api.menus;
+/** Whether this is a mail program: its windows for writing a mail are what the snippets are typed in. */
+const inMail = Boolean(api.scripting?.compose);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+/** A page of the website: a tab here, or from a mail program the person's own browser, where they may be signed in. */
+const openPage = (url) => (inMail ? api.windows.openDefaultBrowser(url) : api.tabs.create({ url }));
 /** A message in the browser's language (_locales), with $1 filled; English where a language has none. */
 const t = (key, ...subs) => api.i18n?.getMessage(key, subs.map(String)) || key;
 
@@ -156,7 +165,7 @@ async function startPairing({ open = true } = {}) {
   const pairing = { code: answer.code, secret: answer.secret, url: answer.url, startedAt: Date.now() };
   await api.storage.local.set({ pairing, problem: null });
   await api.alarms.create("pair", { periodInMinutes: 0.5 });
-  if (open) await api.tabs.create({ url: pairing.url });
+  if (open) await openPage(pairing.url);
   void pollSoon();
   return pairing;
 }
@@ -199,11 +208,13 @@ async function pollOnce() {
 }
 
 let pollingSoon = false;
+/** Asks every 3 seconds at first. In a browser the connect page itself asks on (content.js); a mail program's add-on does
+ *  not see that page, so it asks for as long as signing up takes most people. */
 async function pollSoon() {
   if (pollingSoon) return;
   pollingSoon = true;
   try {
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < (inMail ? 60 : 8); i++) {
       await sleep(3000);
       if ((await poll()) !== "waiting") break;
     }
@@ -311,7 +322,8 @@ async function makeMenu() {
 /**
  * Keeps the selected text as the form's draft and opens the toolbar window on it. The window is opened first, in the
  * click itself (Firefox opens it only from a user's action, before anything is waited for); the window takes the draft
- * when it arrives. A browser that cannot open its toolbar window from here gets the same page in a window of its own.
+ * when it arrives. A browser that cannot open its toolbar window from here gets the same page in a window of its own, and
+ * so does Thunderbird, where the text can be selected in a window that has no toolbar button.
  */
 function saveSelection(info) {
   const text = String(info?.selectionText ?? "").slice(0, 20000);
@@ -319,7 +331,7 @@ function saveSelection(info) {
   const saved = api.storage.local.set({ draft: { text, at: Date.now() } });
   let opened;
   try {
-    opened = api.action.openPopup();
+    opened = inMail ? Promise.reject(new Error("a window of its own")) : api.action.openPopup();
   } catch (error) {
     opened = Promise.reject(error);
   }
@@ -328,6 +340,28 @@ function saveSelection(info) {
     await api.windows.create({ url: api.runtime.getURL("popup.html?add=1"), type: "popup", width: 400, height: 620 });
   });
 }
+
+/** Puts content.js into every window a mail is written in from now on. Asked for each time the background starts: a
+ *  script that is registered already stays as it is. */
+async function typeInMails() {
+  if (!inMail) return;
+  const known = await api.scripting.compose.getRegisteredScripts();
+  if (!known.some((s) => s.id === "slashtype")) {
+    await api.scripting.compose.registerScripts([{ id: "slashtype", js: ["rules.js", "content.js"], runAt: "document_idle" }]);
+  }
+}
+
+/** The mails that were already being written when the add-on was added. */
+async function typeInOpenMails() {
+  for (const tab of await api.tabs.query({ type: "messageCompose" })) {
+    await api.scripting.executeScript({ target: { tabId: tab.id }, files: ["rules.js", "content.js"] }).catch(() => {});
+  }
+}
+
+/** The list of offers stands in the mail while it is open (content.js): it goes before Thunderbird takes the text. */
+api.compose?.onBeforeSend.addListener(async (tab) => {
+  await api.tabs.sendMessage(tab.id, { type: "slashtype:sending" }).catch(() => {});
+});
 
 async function disconnect() {
   await api.storage.local.remove(["key", "remote", "syncedAt", "pairing", "connectedAt", "plan", "draft"]);
@@ -374,13 +408,15 @@ function fromConnectPage(sender) {
 async function handle(message, sender) {
   const type = message?.type;
   if (type === "slashtype:poll") return fromConnectPage(sender) ? { state: await poll() } : null;
+  // A snippet with {clipboard} is going into a mail (content.js, only in Thunderbird, which has the permission for it).
+  if (type === "slashtype:clipboard" && inMail && sender?.tab?.type === "messageCompose") return { text: await navigator.clipboard.readText().catch(() => "") };
   if (!fromThisExtension(sender)) return null;
   switch (type) {
     case "slashtype:status": return status();
     case "slashtype:connect": {
       const { pairing } = await api.storage.local.get("pairing");
       if (pairing && Date.now() - pairing.startedAt < 18 * 60 * 1000 && !message.fresh) {
-        await api.tabs.create({ url: pairing.url });
+        await openPage(pairing.url);
         void pollSoon();
         return status();
       }
@@ -396,6 +432,10 @@ async function handle(message, sender) {
     case "slashtype:add": return addSnippet(message.snippet);
     case "slashtype:change": return saveOwn(message.snippet, String(message.was ?? ""));
     case "slashtype:delete": return deleteOwn(String(message.keyword ?? ""));
+    case "slashtype:open": {
+      if (String(message.url).startsWith("https://")) await openPage(String(message.url));
+      return status();
+    }
     case "slashtype:forget-draft": await api.storage.local.remove("draft"); return status();
     default: return null;
   }
@@ -410,6 +450,7 @@ menus?.onClicked.addListener((info) => {
   if (info.menuItemId === MENU) saveSelection(info);
 });
 void makeMenu();
+void typeInMails();
 
 api.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === "sync") void sync();
@@ -423,6 +464,7 @@ api.runtime.onInstalled.addListener(async (details) => {
   if (!Array.isArray(stored.own)) await api.storage.local.set({ own: stored.key ? [] : starters() });
   if (details.reason === "install") {
     await publish();
+    if (inMail) await typeInOpenMails();
     await api.tabs.create({ url: api.runtime.getURL("welcome.html") });
     return;
   }

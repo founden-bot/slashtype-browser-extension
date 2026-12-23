@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Συντομεύσεις & πρότυπα κειμένου - Slashtype"
+  },
+  "extDescription": {
+    "message": "Πρότυπα και έτοιμες απαντήσεις για email: γράψτε μια /συντόμευση στο μήνυμα και γίνεται το κείμενό σας. Χωρίς λογαριασμό."
+  },
+  "menuSave": {
+    "message": "Αποθήκευση ως πρότυπο στο Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: αναζήτηση στα πρότυπά σας"
+  },
+  "connectButton": {
+    "message": "Σύνδεση βιβλιοθήκης"
+  },
+  "pairingTitle": {
+    "message": "Ολοκληρώστε στο πρόγραμμα περιήγησης"
+  },
+  "pairingLead": {
+    "message": "Ελέγξτε ότι ο κωδικός εκεί είναι ίδιος με αυτόν εδώ και πατήστε «Connect»."
+  },
+  "pairingOpen": {
+    "message": "Άνοιγμα ξανά"
+  },
+  "pairingCheck": {
+    "message": "Τη συνέδεσα"
+  },
+  "pairingRestart": {
+    "message": "Έναρξη με νέο κωδικό"
+  },
+  "search": {
+    "message": "Αναζήτηση στα πρότυπά σας"
+  },
+  "addOpen": {
+    "message": "Νέο"
+  },
+  "addOpenTitle": {
+    "message": "Προσθήκη προτύπου"
+  },
+  "snippetsList": {
+    "message": "Πρότυπα"
+  },
+  "expandToggle": {
+    "message": "Αντικατάσταση συντομεύσεων καθώς πληκτρολογώ"
+  },
+  "syncNow": {
+    "message": "Συγχρονισμός τώρα"
+  },
+  "editSnippets": {
+    "message": "Επεξεργασία προτύπων"
+  },
+  "disconnect": {
+    "message": "Αποσύνδεση"
+  },
+  "addTitle": {
+    "message": "Προσθήκη προτύπου"
+  },
+  "addKeyword": {
+    "message": "Συντόμευση"
+  },
+  "addName": {
+    "message": "Όνομα"
+  },
+  "addOptional": {
+    "message": "(προαιρετικά)"
+  },
+  "addNameExample": {
+    "message": "Κλείσιμο email"
+  },
+  "addText": {
+    "message": "Κείμενο"
+  },
+  "addTextExample": {
+    "message": "Με εκτίμηση,\nΑλέξης"
+  },
+  "addPlaceholders": {
+    "message": "Μπορείτε να βάλετε και μεταβλητές: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Αποθήκευση προτύπου"
+  },
+  "cancel": {
+    "message": "Ακύρωση"
+  },
+  "planCount": {
+    "message": "$1 από $2 δωρεάν πρότυπα."
+  },
+  "planFull": {
+    "message": "Χρησιμοποιείτε και τα $1 δωρεάν πρότυπα."
+  },
+  "planUnlimited": {
+    "message": "Απεριόριστα με το Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Απεριόριστα πρότυπα με τη βιβλιοθήκη Personal"
+  },
+  "rateAsk": {
+    "message": "Σας γλιτώνει πληκτρολόγηση το Slashtype; Μια αξιολόγηση βοηθά και άλλους να το βρουν."
+  },
+  "rateLink": {
+    "message": "Αξιολόγηση στο $1"
+  },
+  "rateNo": {
+    "message": "Όχι, ευχαριστώ"
+  },
+  "syncedNow": {
+    "message": "Συγχρονίστηκε μόλις τώρα"
+  },
+  "syncedMinutes": {
+    "message": "Συγχρονίστηκε πριν από $1 λ."
+  },
+  "syncedHours": {
+    "message": "Συγχρονίστηκε πριν από $1 ώ."
+  },
+  "syncedDays": {
+    "message": "Συγχρονίστηκε πριν από $1 ημ."
+  },
+  "syncing": {
+    "message": "Συγχρονισμός..."
+  },
+  "syncFailed": {
+    "message": "Ο συγχρονισμός δεν ήταν δυνατός αυτή τη στιγμή"
+  },
+  "notSynced": {
+    "message": "Δεν έχει συγχρονιστεί ακόμα"
+  },
+  "emptyLibrary": {
+    "message": "Δεν υπάρχουν ακόμα πρότυπα. Προσθέστε ένα και μετά γράψτε τη συντόμευσή του σε ένα email."
+  },
+  "addFirst": {
+    "message": "Προσθέστε το πρώτο σας πρότυπο"
+  },
+  "noMatch": {
+    "message": "Δεν ταιριάζει κανένα πρότυπο."
+  },
+  "needKeyword": {
+    "message": "Δώστε μια συντόμευση, όπως /τηλ."
+  },
+  "needText": {
+    "message": "Δώστε το κείμενο που θα πληκτρολογείται."
+  },
+  "saved": {
+    "message": "Αποθηκεύτηκε: $1. Γράψτε το σε ένα email."
+  },
+  "addFullCount": {
+    "message": "Χρησιμοποιείτε και τα $1 δωρεάν πρότυπα."
+  },
+  "addFull": {
+    "message": "Χρησιμοποιείτε ήδη όλα τα δωρεάν πρότυπά σας."
+  },
+  "exists": {
+    "message": "Έχετε ήδη πρότυπο για τη συντόμευση $1."
+  },
+  "couldNotSave": {
+    "message": "Το Slashtype δεν μπόρεσε να αποθηκεύσει το πρότυπο. Δοκιμάστε ξανά."
+  },
+  "copied": {
+    "message": "Το πρότυπο $1 αντιγράφηκε. Κάντε κλικ σε ένα πεδίο κειμένου και επικολλήστε το."
+  },
+  "clickFirst": {
+    "message": "Κάντε πρώτα κλικ στο κείμενο του email που γράφετε και μετά επιλέξτε ξανά το πρότυπο."
+  },
+  "couldNotStart": {
+    "message": "Το Slashtype δεν μπόρεσε να ξεκινήσει. Κλείστε αυτό το παράθυρο και δοκιμάστε ξανά."
+  },
+  "keyOff": {
+    "message": "Το Thunderbird αποσυνδέθηκε: το κλειδί του απενεργοποιήθηκε στο slashtype.co. Συνδέστε το ξανά."
+  },
+  "keyOffShort": {
+    "message": "Το Thunderbird αποσυνδέθηκε: το κλειδί του απενεργοποιήθηκε στο slashtype.co."
+  },
+  "busy": {
+    "message": "Το Slashtype είναι απασχολημένο αυτή τη στιγμή. Δοκιμάστε ξανά σε ένα λεπτό."
+  },
+  "unreachable": {
+    "message": "Δεν ήταν δυνατή η σύνδεση με το Slashtype. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+  },
+  "change": {
+    "message": "Αλλαγή"
+  },
+  "changeTitle": {
+    "message": "Αλλαγή προτύπου"
+  },
+  "delete": {
+    "message": "Διαγραφή προτύπου"
+  },
+  "deleted": {
+    "message": "Το πρότυπο $1 διαγράφηκε."
+  },
+  "keywordSpaces": {
+    "message": "Η συντόμευση δεν μπορεί να έχει κενά."
+  },
+  "offerToggle": {
+    "message": "Εμφάνιση προτύπων που ταιριάζουν καθώς πληκτρολογώ μια συντόμευση"
+  },
+  "ownNote": {
+    "message": "Τα πρότυπά σας βρίσκονται μόνο στο Thunderbird αυτού του υπολογιστή. Συνδέστε μια δωρεάν βιβλιοθήκη Slashtype για να τα έχετε και στις άλλες συσκευές σας."
+  },
+  "starter1Keyword": {
+    "message": "/ημερ"
+  },
+  "starter1Name": {
+    "message": "Σημερινή ημερομηνία"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/ευχ"
+  },
+  "starter2Name": {
+    "message": "Ευχαριστώ, ακολουθεί απάντηση"
+  },
+  "starter2Text": {
+    "message": "Σας ευχαριστώ για το μήνυμά σας. Θα το δω και θα επικοινωνήσω μαζί σας μέσα σε μία εργάσιμη ημέρα."
+  },
+  "starter3Keyword": {
+    "message": "/χαιρ"
+  },
+  "starter3Name": {
+    "message": "Χαιρετισμός, ο κέρσορας περιμένει το όνομά σας"
+  },
+  "starter3Text": {
+    "message": "Με φιλικούς χαιρετισμούς,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Πληκτρολογήστε $1 στο πλαίσιο"
+  },
+  "welcomeBox": {
+    "message": "Δοκιμάστε εδώ"
+  },
+  "welcomeDone": {
+    "message": "Αυτό είναι όλο. Έτσι λειτουργεί σε κάθε email που γράφετε."
+  },
+  "welcomeMore": {
+    "message": "Δοκιμάστε άλλα δύο: $1 και $2."
+  },
+  "welcomeOwn": {
+    "message": "Φτιάξτε το δικό σας"
+  },
+  "welcomeOwnExample": {
+    "message": "Μια διεύθυνση, μια απάντηση που στέλνετε συχνά, ένας σύνδεσμος..."
+  },
+  "welcomeKnow": {
+    "message": "Καλό είναι να ξέρετε"
+  },
+  "welcomeReload": {
+    "message": "Λειτουργεί στο κείμενο του email. Στη γραμμή θέματος οι συντομεύσεις μένουν όπως είναι."
+  },
+  "welcomeToolbar": {
+    "message": "Με το κουμπί του Slashtype στο παράθυρο όπου γράφετε ένα email αναζητάτε, προσθέτετε και αλλάζετε πρότυπα."
+  },
+  "welcomePrivate": {
+    "message": "Τα πρότυπά σας μένουν στο Thunderbird μέχρι να συνδέσετε μια βιβλιοθήκη. Όσα γράφετε στα email σας δεν αποθηκεύονται από το Slashtype ούτε αποστέλλονται σε αυτό ποτέ."
+  },
+  "welcomeConnect": {
+    "message": "Χρησιμοποιείτε ήδη το Slashtype ή θέλετε αυτά τα πρότυπα και στις άλλες συσκευές σας;"
+  },
+  "locale": {
+    "message": "el"
+  }
+}

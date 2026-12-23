@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "定型文入力・テキスト展開 - Slashtype"
+  },
+  "extDescription": {
+    "message": "メールの定型文入力ツール。本文で「/orei」のような短いキーワードを打つと、登録した定型文、返信文、署名に変わります。アカウント登録は不要。"
+  },
+  "menuSave": {
+    "message": "Slashtypeの定型文として保存"
+  },
+  "actionTitle": {
+    "message": "Slashtype: 定型文を検索"
+  },
+  "connectButton": {
+    "message": "ライブラリを接続"
+  },
+  "pairingTitle": {
+    "message": "Webブラウザで接続を完了してください"
+  },
+  "pairingLead": {
+    "message": "タブに表示されたコードが下のコードと同じことを確認して、「Connect」を押してください。"
+  },
+  "pairingOpen": {
+    "message": "もう一度開く"
+  },
+  "pairingCheck": {
+    "message": "接続しました"
+  },
+  "pairingRestart": {
+    "message": "新しいコードでやり直す"
+  },
+  "search": {
+    "message": "定型文を検索"
+  },
+  "addOpen": {
+    "message": "追加"
+  },
+  "addOpenTitle": {
+    "message": "定型文を追加"
+  },
+  "snippetsList": {
+    "message": "定型文"
+  },
+  "expandToggle": {
+    "message": "入力中にキーワードを定型文に置き換える"
+  },
+  "syncNow": {
+    "message": "今すぐ同期"
+  },
+  "editSnippets": {
+    "message": "定型文を編集"
+  },
+  "disconnect": {
+    "message": "接続を解除"
+  },
+  "addTitle": {
+    "message": "定型文を追加"
+  },
+  "addKeyword": {
+    "message": "キーワード"
+  },
+  "addName": {
+    "message": "名前"
+  },
+  "addOptional": {
+    "message": "（任意）"
+  },
+  "addNameExample": {
+    "message": "メールの結び"
+  },
+  "addText": {
+    "message": "本文"
+  },
+  "addTextExample": {
+    "message": "よろしくお願いいたします。\n山田"
+  },
+  "addPlaceholders": {
+    "message": "{cursor}、{date}、{clipboard} も使えます。"
+  },
+  "addSave": {
+    "message": "定型文を保存"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "planCount": {
+    "message": "無料の定型文: $2件中$1件を使用中。"
+  },
+  "planFull": {
+    "message": "無料の定型文$1件をすべて使用中です。"
+  },
+  "planUnlimited": {
+    "message": "Personalなら無制限"
+  },
+  "planGetUnlimited": {
+    "message": "Personalライブラリで定型文を無制限に"
+  },
+  "rateAsk": {
+    "message": "Slashtypeで入力の手間は減りましたか？評価をいただけると、ほかの方にも見つけてもらいやすくなります。"
+  },
+  "rateLink": {
+    "message": "$1で評価する"
+  },
+  "rateNo": {
+    "message": "評価しない"
+  },
+  "syncedNow": {
+    "message": "たった今同期"
+  },
+  "syncedMinutes": {
+    "message": "$1分前に同期"
+  },
+  "syncedHours": {
+    "message": "$1時間前に同期"
+  },
+  "syncedDays": {
+    "message": "$1日前に同期"
+  },
+  "syncing": {
+    "message": "同期中..."
+  },
+  "syncFailed": {
+    "message": "今は同期できません"
+  },
+  "notSynced": {
+    "message": "まだ同期していません"
+  },
+  "emptyLibrary": {
+    "message": "定型文はまだありません。1件追加して、メールの本文でそのキーワードを打ってみてください。"
+  },
+  "addFirst": {
+    "message": "最初の定型文を追加"
+  },
+  "noMatch": {
+    "message": "一致する定型文はありません。"
+  },
+  "needKeyword": {
+    "message": "キーワードを入力してください（例: /mail）。"
+  },
+  "needText": {
+    "message": "本文を入力してください。"
+  },
+  "saved": {
+    "message": "$1を保存しました。メールの本文で打ってみてください。"
+  },
+  "addFullCount": {
+    "message": "無料の定型文$1件をすべて使用中です。"
+  },
+  "addFull": {
+    "message": "無料の定型文をすべて使用中です。"
+  },
+  "exists": {
+    "message": "$1の定型文はすでにあります。"
+  },
+  "couldNotSave": {
+    "message": "保存できませんでした。もう一度お試しください。"
+  },
+  "copied": {
+    "message": "$1をコピーしました。入力欄をクリックして貼り付けてください。"
+  },
+  "clickFirst": {
+    "message": "先に作成中のメールの本文をクリックしてから、もう一度定型文を選んでください。"
+  },
+  "couldNotStart": {
+    "message": "Slashtypeを起動できませんでした。このウィンドウを閉じて、もう一度お試しください。"
+  },
+  "keyOff": {
+    "message": "slashtype.coでキーがオフにされたため、Thunderbirdの接続は解除されました。もう一度接続してください。"
+  },
+  "keyOffShort": {
+    "message": "slashtype.coでキーがオフにされたため、Thunderbirdの接続は解除されました。"
+  },
+  "busy": {
+    "message": "Slashtypeは現在混み合っています。1分ほどしてからもう一度お試しください。"
+  },
+  "unreachable": {
+    "message": "Slashtypeに接続できませんでした。インターネット接続を確認して、もう一度お試しください。"
+  },
+  "change": {
+    "message": "編集"
+  },
+  "changeTitle": {
+    "message": "定型文を編集"
+  },
+  "delete": {
+    "message": "この定型文を削除"
+  },
+  "deleted": {
+    "message": "$1を削除しました。"
+  },
+  "keywordSpaces": {
+    "message": "キーワードに空白は使えません。"
+  },
+  "offerToggle": {
+    "message": "キーワードの入力中に候補の定型文を表示する"
+  },
+  "ownNote": {
+    "message": "定型文はこのパソコンのThunderbirdだけに保存されています。無料のSlashtypeライブラリを接続すると、ほかの端末でも使えます。"
+  },
+  "starter1Keyword": {
+    "message": "/kyou"
+  },
+  "starter1Name": {
+    "message": "今日の日付"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/orei"
+  },
+  "starter2Name": {
+    "message": "お礼（返信は後日）"
+  },
+  "starter2Text": {
+    "message": "ご連絡いただきありがとうございます。内容を確認のうえ、1営業日以内にご返信いたします。"
+  },
+  "starter3Keyword": {
+    "message": "/yoro"
+  },
+  "starter3Name": {
+    "message": "メールの結び（カーソルは名前の位置に）"
+  },
+  "starter3Text": {
+    "message": "何卒よろしくお願いいたします。\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "下の欄に半角で $1 と打ってみてください"
+  },
+  "welcomeBox": {
+    "message": "ここで試す"
+  },
+  "welcomeDone": {
+    "message": "できました。メールを書くときは、いつでも同じように使えます。"
+  },
+  "welcomeMore": {
+    "message": "$1 と $2 も試してみてください。"
+  },
+  "welcomeOwn": {
+    "message": "自分の定型文を作る"
+  },
+  "welcomeOwnExample": {
+    "message": "住所、よく送る返信、リンクなど"
+  },
+  "welcomeKnow": {
+    "message": "知っておきたいこと"
+  },
+  "welcomeReload": {
+    "message": "使えるのはメールの本文です。件名の欄では、キーワードはそのまま残ります。"
+  },
+  "welcomeToolbar": {
+    "message": "メール作成ウィンドウのSlashtypeボタンから、定型文の検索、追加、編集ができます。"
+  },
+  "welcomePrivate": {
+    "message": "ライブラリを接続するまで、定型文はThunderbirdの中だけに保存されます。メールに書いた内容をSlashtypeが保存したり、受け取ったりすることはありません。"
+  },
+  "welcomeConnect": {
+    "message": "すでにSlashtypeをお使いの方や、この定型文をほかの端末でも使いたい方はこちら。"
+  },
+  "locale": {
+    "message": "ja"
+  }
+}

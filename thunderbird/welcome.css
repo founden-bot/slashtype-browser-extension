@@ -1,0 +1,41 @@
+:root {
+  --primary: #BE301A;
+  --ink: #1C1917;
+  --paper: #F7F5F0;
+  --card: #FFFFFF;
+  --muted: #6B645C;
+  --line: #E2DDD3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --primary: #D9472F; --ink: #F2EFE9; --paper: #1C1917; --card: #24201D; --muted: #A59D93; --line: #3A3531; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+.brand, h1, h2, code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.brand { font-weight: 700; font-size: 18px; }
+h1 { font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 18px; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+code { color: var(--primary); }
+section { margin-bottom: 44px; }
+textarea, input { display: block; width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+textarea { resize: vertical; }
+textarea:focus, input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+#own-keyword { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; max-width: 260px; }
+form label { display: block; font-size: 14px; color: var(--muted); margin: 14px 0 6px; }
+button { font: inherit; font-weight: 500; cursor: pointer; min-height: 44px; padding: 10px 20px; margin-top: 16px; border-radius: 6px; border: 1px solid var(--primary); background: var(--primary); color: #fff; }
+button.quiet { background: transparent; color: var(--ink); border-color: var(--line); margin-top: 0; }
+button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.small { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+.done { margin: 12px 0 0; font-weight: 500; }
+.problem { color: var(--primary); font-size: 14px; margin: 12px 0 0; }
+ul { margin: 0; padding-inline-start: 20px; }
+li { margin-bottom: 8px; }
+.connect { border-top: 1px solid var(--line); padding-top: 24px; margin-bottom: 0; }
+.connect p { margin: 0 0 14px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The typewriter face has none of these scripts, and what stands in for it is spaced badly: their words take the text's own. */
+:is(:lang(ar), :lang(he), :lang(th), :lang(ja), :lang(ko), :lang(zh)) :is(h1, h2),
+:is(:lang(ar), :lang(he)) :is(code, #own-keyword) { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; }

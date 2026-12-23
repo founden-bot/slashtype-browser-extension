@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Tekstuitbreiding & tekstsjablonen - Slashtype"
+  },
+  "extDescription": {
+    "message": "Sjablonen en standaardantwoorden voor e-mail: typ een /trefwoord in je bericht en krijg je tekst of afsluiting. Zonder account."
+  },
+  "menuSave": {
+    "message": "Opslaan als Slashtype-tekstfragment"
+  },
+  "actionTitle": {
+    "message": "Slashtype: zoek in je tekstfragmenten"
+  },
+  "connectButton": {
+    "message": "Bibliotheek verbinden"
+  },
+  "pairingTitle": {
+    "message": "Rond het af in je webbrowser"
+  },
+  "pairingLead": {
+    "message": "Controleer of de code daar overeenkomt met deze en klik dan op 'Connect'."
+  },
+  "pairingOpen": {
+    "message": "Opnieuw openen"
+  },
+  "pairingCheck": {
+    "message": "Ik heb het verbonden"
+  },
+  "pairingRestart": {
+    "message": "Begin met een nieuwe code"
+  },
+  "search": {
+    "message": "Zoek in je tekstfragmenten"
+  },
+  "addOpen": {
+    "message": "Nieuw"
+  },
+  "addOpenTitle": {
+    "message": "Tekstfragment toevoegen"
+  },
+  "snippetsList": {
+    "message": "Tekstfragmenten"
+  },
+  "expandToggle": {
+    "message": "Trefwoorden uitbreiden tijdens het typen"
+  },
+  "syncNow": {
+    "message": "Nu synchroniseren"
+  },
+  "editSnippets": {
+    "message": "Fragmenten bewerken"
+  },
+  "disconnect": {
+    "message": "Ontkoppelen"
+  },
+  "addTitle": {
+    "message": "Tekstfragment toevoegen"
+  },
+  "addKeyword": {
+    "message": "Trefwoord"
+  },
+  "addName": {
+    "message": "Naam"
+  },
+  "addOptional": {
+    "message": "(optioneel)"
+  },
+  "addNameExample": {
+    "message": "Afsluiting e-mail"
+  },
+  "addText": {
+    "message": "Tekst"
+  },
+  "addTextExample": {
+    "message": "Met vriendelijke groet,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Variabelen werken ook: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Fragment opslaan"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "planCount": {
+    "message": "$1 van $2 gratis tekstfragmenten."
+  },
+  "planFull": {
+    "message": "Alle $1 gratis tekstfragmenten zijn in gebruik."
+  },
+  "planUnlimited": {
+    "message": "Onbeperkt met Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Onbeperkt tekstfragmenten met de Personal-bibliotheek"
+  },
+  "rateAsk": {
+    "message": "Bespaart Slashtype je typewerk? Een beoordeling helpt anderen het te vinden."
+  },
+  "rateLink": {
+    "message": "Beoordeel het op $1"
+  },
+  "rateNo": {
+    "message": "Nee, bedankt"
+  },
+  "syncedNow": {
+    "message": "Zojuist gesynchroniseerd"
+  },
+  "syncedMinutes": {
+    "message": "$1 min geleden gesynchroniseerd"
+  },
+  "syncedHours": {
+    "message": "$1 uur geleden gesynchroniseerd"
+  },
+  "syncedDays": {
+    "message": "$1 d geleden gesynchroniseerd"
+  },
+  "syncing": {
+    "message": "Bezig met synchroniseren…"
+  },
+  "syncFailed": {
+    "message": "Synchroniseren lukt nu niet"
+  },
+  "notSynced": {
+    "message": "Nog niet gesynchroniseerd"
+  },
+  "emptyLibrary": {
+    "message": "Nog geen tekstfragmenten. Voeg er een toe en typ dan het trefwoord in een e-mail."
+  },
+  "addFirst": {
+    "message": "Voeg je eerste tekstfragment toe"
+  },
+  "noMatch": {
+    "message": "Geen tekstfragment komt overeen."
+  },
+  "needKeyword": {
+    "message": "Geef het een trefwoord, zoals /sig."
+  },
+  "needText": {
+    "message": "Geef het de tekst die getypt moet worden."
+  },
+  "saved": {
+    "message": "$1 opgeslagen. Typ het in een e-mail."
+  },
+  "addFullCount": {
+    "message": "Alle $1 gratis tekstfragmenten zijn in gebruik."
+  },
+  "addFull": {
+    "message": "Je gratis tekstfragmenten zijn allemaal in gebruik."
+  },
+  "exists": {
+    "message": "Je hebt al een tekstfragment voor $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype kon het niet opslaan. Probeer het opnieuw."
+  },
+  "copied": {
+    "message": "$1 gekopieerd. Klik in een tekstvak en plak het."
+  },
+  "clickFirst": {
+    "message": "Klik eerst in de tekst van de e-mail die je schrijft en kies het tekstfragment dan opnieuw."
+  },
+  "couldNotStart": {
+    "message": "Slashtype kon niet starten. Sluit dit venster en probeer het opnieuw."
+  },
+  "keyOff": {
+    "message": "Thunderbird is ontkoppeld: de sleutel is uitgezet op slashtype.co. Verbind het opnieuw."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird is ontkoppeld: de sleutel is uitgezet op slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype is even bezet. Probeer het over een minuut opnieuw."
+  },
+  "unreachable": {
+    "message": "Slashtype is niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
+  },
+  "change": {
+    "message": "Wijzigen"
+  },
+  "changeTitle": {
+    "message": "Tekstfragment wijzigen"
+  },
+  "delete": {
+    "message": "Tekstfragment verwijderen"
+  },
+  "deleted": {
+    "message": "$1 verwijderd."
+  },
+  "keywordSpaces": {
+    "message": "Een trefwoord heeft geen spaties."
+  },
+  "offerToggle": {
+    "message": "Toon passende tekstfragmenten terwijl ik een trefwoord typ"
+  },
+  "ownNote": {
+    "message": "Je tekstfragmenten staan alleen in Thunderbird op deze computer. Verbind een gratis Slashtype-bibliotheek om ze ook op je andere apparaten te hebben."
+  },
+  "starter1Keyword": {
+    "message": "/datum"
+  },
+  "starter1Name": {
+    "message": "Datum van vandaag"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/dank"
+  },
+  "starter2Name": {
+    "message": "Bedankt, antwoord volgt"
+  },
+  "starter2Text": {
+    "message": "Bedankt voor je bericht. Ik kijk ernaar en kom er binnen één werkdag bij je op terug."
+  },
+  "starter3Keyword": {
+    "message": "/groet"
+  },
+  "starter3Name": {
+    "message": "Afsluiting, de cursor wacht op je naam"
+  },
+  "starter3Text": {
+    "message": "Met vriendelijke groet,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Typ $1 in het vak"
+  },
+  "welcomeBox": {
+    "message": "Probeer het hier"
+  },
+  "welcomeDone": {
+    "message": "Dat is alles. Zo werkt het in elke e-mail die je schrijft."
+  },
+  "welcomeMore": {
+    "message": "Nog twee om te proberen: $1 en $2."
+  },
+  "welcomeOwn": {
+    "message": "Maak je eigen"
+  },
+  "welcomeOwnExample": {
+    "message": "Een adres, een antwoord dat je vaak stuurt, een link..."
+  },
+  "welcomeKnow": {
+    "message": "Goed om te weten"
+  },
+  "welcomeReload": {
+    "message": "Het werkt in de tekst van een e-mail. In de onderwerpregel blijven trefwoorden staan."
+  },
+  "welcomeToolbar": {
+    "message": "Met de Slashtype-knop in het venster waarin je een e-mail schrijft zoek, maak en wijzig je tekstfragmenten."
+  },
+  "welcomePrivate": {
+    "message": "Je tekstfragmenten blijven in Thunderbird tot je een bibliotheek verbindt. Wat je in je e-mails schrijft, wordt nooit door Slashtype opgeslagen of naar Slashtype gestuurd."
+  },
+  "welcomeConnect": {
+    "message": "Gebruik je Slashtype al, of wil je deze tekstfragmenten op je andere apparaten?"
+  },
+  "locale": {
+    "message": "nl"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Expansor de texto e atalhos - Slashtype"
+  },
+  "extDescription": {
+    "message": "Modelos e respostas prontas para e-mail: digite um /atalho na mensagem e ele vira seu texto, resposta ou assinatura. Sem conta."
+  },
+  "menuSave": {
+    "message": "Salvar como trecho do Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: pesquisar seus trechos"
+  },
+  "connectButton": {
+    "message": "Conectar uma biblioteca"
+  },
+  "pairingTitle": {
+    "message": "Conclua no seu navegador"
+  },
+  "pairingLead": {
+    "message": "Confira se o código de lá é igual a este e clique em \"Connect\"."
+  },
+  "pairingOpen": {
+    "message": "Abrir de novo"
+  },
+  "pairingCheck": {
+    "message": "Já conectei"
+  },
+  "pairingRestart": {
+    "message": "Começar com um novo código"
+  },
+  "search": {
+    "message": "Pesquisar seus trechos"
+  },
+  "addOpen": {
+    "message": "Adicionar"
+  },
+  "addOpenTitle": {
+    "message": "Adicionar um trecho"
+  },
+  "snippetsList": {
+    "message": "Trechos"
+  },
+  "expandToggle": {
+    "message": "Expandir atalhos enquanto digito"
+  },
+  "syncNow": {
+    "message": "Sincronizar"
+  },
+  "editSnippets": {
+    "message": "Editar trechos"
+  },
+  "disconnect": {
+    "message": "Desconectar"
+  },
+  "addTitle": {
+    "message": "Adicionar um trecho"
+  },
+  "addKeyword": {
+    "message": "Atalho"
+  },
+  "addName": {
+    "message": "Nome"
+  },
+  "addOptional": {
+    "message": "(opcional)"
+  },
+  "addNameExample": {
+    "message": "Assinatura de e-mail"
+  },
+  "addText": {
+    "message": "Texto"
+  },
+  "addTextExample": {
+    "message": "Abraços,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Variáveis também funcionam: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Salvar trecho"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "planCount": {
+    "message": "$1 de $2 trechos grátis."
+  },
+  "planFull": {
+    "message": "Todos os $1 trechos grátis estão em uso."
+  },
+  "planUnlimited": {
+    "message": "Ilimitado com o Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Trechos ilimitados com a biblioteca Personal"
+  },
+  "rateAsk": {
+    "message": "O Slashtype está poupando sua digitação? Uma avaliação ajuda outras pessoas a encontrá-lo."
+  },
+  "rateLink": {
+    "message": "Avaliar em $1"
+  },
+  "rateNo": {
+    "message": "Não, obrigado"
+  },
+  "syncedNow": {
+    "message": "Sincronizado agora"
+  },
+  "syncedMinutes": {
+    "message": "Sincronizado há $1 min"
+  },
+  "syncedHours": {
+    "message": "Sincronizado há $1 h"
+  },
+  "syncedDays": {
+    "message": "Sincronizado há $1 d"
+  },
+  "syncing": {
+    "message": "Sincronizando…"
+  },
+  "syncFailed": {
+    "message": "Não foi possível sincronizar agora"
+  },
+  "notSynced": {
+    "message": "Ainda não sincronizado"
+  },
+  "emptyLibrary": {
+    "message": "Ainda não há trechos. Adicione um e digite o atalho dele em um e-mail."
+  },
+  "addFirst": {
+    "message": "Adicionar seu primeiro trecho"
+  },
+  "noMatch": {
+    "message": "Nenhum trecho corresponde."
+  },
+  "needKeyword": {
+    "message": "Dê um atalho a ele, como /sig."
+  },
+  "needText": {
+    "message": "Dê a ele o texto a ser digitado."
+  },
+  "saved": {
+    "message": "$1 salvo. Digite-o em um e-mail."
+  },
+  "addFullCount": {
+    "message": "Todos os $1 trechos grátis estão em uso."
+  },
+  "addFull": {
+    "message": "Seus trechos grátis estão todos em uso."
+  },
+  "exists": {
+    "message": "Você já tem um trecho para $1."
+  },
+  "couldNotSave": {
+    "message": "O Slashtype não conseguiu salvar. Tente de novo."
+  },
+  "copied": {
+    "message": "$1 copiado. Clique em um campo de texto e cole."
+  },
+  "clickFirst": {
+    "message": "Clique primeiro no texto do e-mail que você está escrevendo e escolha o trecho de novo."
+  },
+  "couldNotStart": {
+    "message": "O Slashtype não conseguiu iniciar. Feche esta janela e tente de novo."
+  },
+  "keyOff": {
+    "message": "O Thunderbird foi desconectado: a chave dele foi desativada em slashtype.co. Conecte-o de novo."
+  },
+  "keyOffShort": {
+    "message": "O Thunderbird foi desconectado: a chave dele foi desativada em slashtype.co."
+  },
+  "busy": {
+    "message": "O Slashtype está ocupado no momento. Tente de novo em um minuto."
+  },
+  "unreachable": {
+    "message": "Não foi possível falar com o Slashtype. Verifique sua conexão e tente de novo."
+  },
+  "change": {
+    "message": "Alterar"
+  },
+  "changeTitle": {
+    "message": "Alterar este trecho"
+  },
+  "delete": {
+    "message": "Excluir este trecho"
+  },
+  "deleted": {
+    "message": "$1 excluído."
+  },
+  "keywordSpaces": {
+    "message": "Um atalho não tem espaços."
+  },
+  "offerToggle": {
+    "message": "Mostrar os trechos possíveis enquanto digito um atalho"
+  },
+  "ownNote": {
+    "message": "Seus trechos ficam só no Thunderbird deste computador. Conecte uma biblioteca grátis do Slashtype para tê-los também nos seus outros aparelhos."
+  },
+  "starter1Keyword": {
+    "message": "/data"
+  },
+  "starter1Name": {
+    "message": "Data de hoje"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/obrigado"
+  },
+  "starter2Name": {
+    "message": "Obrigado, resposta a caminho"
+  },
+  "starter2Text": {
+    "message": "Obrigado pela sua mensagem. Vou verificar e respondo em até um dia útil."
+  },
+  "starter3Keyword": {
+    "message": "/abraco"
+  },
+  "starter3Name": {
+    "message": "Despedida, o cursor espera seu nome"
+  },
+  "starter3Text": {
+    "message": "Atenciosamente,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Digite $1 na caixa"
+  },
+  "welcomeBox": {
+    "message": "Experimente aqui"
+  },
+  "welcomeDone": {
+    "message": "É isso. Funciona assim em cada e-mail que você escreve."
+  },
+  "welcomeMore": {
+    "message": "Mais dois para experimentar: $1 e $2."
+  },
+  "welcomeOwn": {
+    "message": "Crie o seu"
+  },
+  "welcomeOwnExample": {
+    "message": "Um endereço, uma resposta frequente, um link..."
+  },
+  "welcomeKnow": {
+    "message": "Bom saber"
+  },
+  "welcomeReload": {
+    "message": "Funciona no texto do e-mail. Na linha de assunto, os atalhos ficam como estão."
+  },
+  "welcomeToolbar": {
+    "message": "O botão do Slashtype na janela em que você escreve um e-mail busca, adiciona e altera trechos."
+  },
+  "welcomePrivate": {
+    "message": "Seus trechos ficam no Thunderbird até você conectar uma biblioteca. O que você escreve nos seus e-mails nunca é armazenado pelo Slashtype nem enviado a ele."
+  },
+  "welcomeConnect": {
+    "message": "Já usa o Slashtype ou quer estes trechos nos seus outros aparelhos?"
+  },
+  "locale": {
+    "message": "pt_BR"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Tekstipohjat & Text Expander - Slashtype"
+  },
+  "extDescription": {
+    "message": "Viestipohjat sähköpostiin: kirjoita viestiin /lyhenne, ja sen tilalle tulee koko teksti, vastaus tai lopputervehdys. Ei tiliä."
+  },
+  "menuSave": {
+    "message": "Tallenna Slashtype-tekstipohjaksi"
+  },
+  "actionTitle": {
+    "message": "Slashtype: hae tekstipohjista"
+  },
+  "connectButton": {
+    "message": "Yhdistä kirjasto"
+  },
+  "pairingTitle": {
+    "message": "Viimeistele verkkoselaimessa"
+  },
+  "pairingLead": {
+    "message": "Tarkista, että koodi on siellä sama kuin tässä, ja valitse sitten ”Connect”."
+  },
+  "pairingOpen": {
+    "message": "Avaa uudelleen"
+  },
+  "pairingCheck": {
+    "message": "Yhdistin sen jo"
+  },
+  "pairingRestart": {
+    "message": "Aloita uudella koodilla"
+  },
+  "search": {
+    "message": "Hae tekstipohjista"
+  },
+  "addOpen": {
+    "message": "Uusi"
+  },
+  "addOpenTitle": {
+    "message": "Lisää tekstipohja"
+  },
+  "snippetsList": {
+    "message": "Tekstipohjat"
+  },
+  "expandToggle": {
+    "message": "Vaihda lyhenteet teksteiksi, kun kirjoitan"
+  },
+  "syncNow": {
+    "message": "Synkronoi nyt"
+  },
+  "editSnippets": {
+    "message": "Muokkaa tekstipohjia"
+  },
+  "disconnect": {
+    "message": "Katkaise yhteys"
+  },
+  "addTitle": {
+    "message": "Lisää tekstipohja"
+  },
+  "addKeyword": {
+    "message": "Lyhenne"
+  },
+  "addName": {
+    "message": "Nimi"
+  },
+  "addOptional": {
+    "message": "(valinnainen)"
+  },
+  "addNameExample": {
+    "message": "Sähköpostin lopputervehdys"
+  },
+  "addText": {
+    "message": "Teksti"
+  },
+  "addTextExample": {
+    "message": "Terveisin\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Voit käyttää myös muuttujia: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Tallenna tekstipohja"
+  },
+  "cancel": {
+    "message": "Peruuta"
+  },
+  "planCount": {
+    "message": "$1/$2 ilmaista tekstipohjaa käytössä."
+  },
+  "planFull": {
+    "message": "Kaikki $1 ilmaista tekstipohjaa ovat käytössä."
+  },
+  "planUnlimited": {
+    "message": "Rajattomasti Personal-kirjastolla"
+  },
+  "planGetUnlimited": {
+    "message": "Hanki rajattomasti tekstipohjia Personal-kirjastolla"
+  },
+  "rateAsk": {
+    "message": "Säästääkö Slashtype sinulta kirjoitusvaivaa? Arvostelu auttaa muita löytämään sen."
+  },
+  "rateLink": {
+    "message": "Arvostele palvelussa $1"
+  },
+  "rateNo": {
+    "message": "Ei kiitos"
+  },
+  "syncedNow": {
+    "message": "Synkronoitu juuri äsken"
+  },
+  "syncedMinutes": {
+    "message": "Synkronoitu $1 min sitten"
+  },
+  "syncedHours": {
+    "message": "Synkronoitu $1 t sitten"
+  },
+  "syncedDays": {
+    "message": "Synkronoitu $1 pv sitten"
+  },
+  "syncing": {
+    "message": "Synkronoidaan..."
+  },
+  "syncFailed": {
+    "message": "Synkronointi ei onnistunut juuri nyt"
+  },
+  "notSynced": {
+    "message": "Ei vielä synkronoitu"
+  },
+  "emptyLibrary": {
+    "message": "Ei vielä tekstipohjia. Lisää ensimmäinen ja kirjoita sitten sen lyhenne sähköpostiin."
+  },
+  "addFirst": {
+    "message": "Lisää ensimmäinen tekstipohja"
+  },
+  "noMatch": {
+    "message": "Mikään tekstipohja ei vastaa hakua."
+  },
+  "needKeyword": {
+    "message": "Anna lyhenne, esimerkiksi /osoite."
+  },
+  "needText": {
+    "message": "Anna teksti, joka tulee lyhenteen tilalle."
+  },
+  "saved": {
+    "message": "$1 on tallennettu. Kirjoita se sähköpostiin."
+  },
+  "addFullCount": {
+    "message": "Kaikki $1 ilmaista tekstipohjaa ovat käytössä."
+  },
+  "addFull": {
+    "message": "Kaikki ilmaiset tekstipohjasi ovat käytössä."
+  },
+  "exists": {
+    "message": "Sinulla on jo tekstipohja lyhenteelle $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype ei voinut tallentaa tekstipohjaa. Yritä uudelleen."
+  },
+  "copied": {
+    "message": "$1 on kopioitu. Napsauta tekstikenttää ja liitä teksti siihen."
+  },
+  "clickFirst": {
+    "message": "Napsauta ensin kirjoittamasi sähköpostin tekstiä ja valitse tekstipohja sitten uudelleen."
+  },
+  "couldNotStart": {
+    "message": "Slashtype ei käynnistynyt. Sulje tämä ikkuna ja yritä uudelleen."
+  },
+  "keyOff": {
+    "message": "Thunderbirdin yhteys on katkaistu: sen avain poistettiin käytöstä osoitteessa slashtype.co. Yhdistä se uudelleen."
+  },
+  "keyOffShort": {
+    "message": "Thunderbirdin yhteys on katkaistu: sen avain poistettiin käytöstä osoitteessa slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype on juuri nyt ruuhkainen. Yritä uudelleen minuutin päästä."
+  },
+  "unreachable": {
+    "message": "Slashtypeen ei saatu yhteyttä. Tarkista verkkoyhteytesi ja yritä uudelleen."
+  },
+  "change": {
+    "message": "Muokkaa"
+  },
+  "changeTitle": {
+    "message": "Muokkaa tekstipohjaa"
+  },
+  "delete": {
+    "message": "Poista tekstipohja"
+  },
+  "deleted": {
+    "message": "$1 on poistettu."
+  },
+  "keywordSpaces": {
+    "message": "Lyhenteessä ei voi olla välilyöntejä."
+  },
+  "offerToggle": {
+    "message": "Näytä sopivat tekstipohjat, kun kirjoitan lyhennettä"
+  },
+  "ownNote": {
+    "message": "Tekstipohjasi ovat vain tämän tietokoneen Thunderbirdissä. Yhdistä ilmainen Slashtype-kirjasto, niin saat ne myös muille laitteillesi."
+  },
+  "starter1Keyword": {
+    "message": "/pvm"
+  },
+  "starter1Name": {
+    "message": "Tämän päivän päivämäärä"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/kiitos"
+  },
+  "starter2Name": {
+    "message": "Kiitos, vastaus tulossa"
+  },
+  "starter2Text": {
+    "message": "Kiitos viestistäsi. Selvitän asiaa ja vastaan sinulle yhden arkipäivän kuluessa."
+  },
+  "starter3Keyword": {
+    "message": "/terv"
+  },
+  "starter3Name": {
+    "message": "Lopputervehdys, kohdistin odottaa nimeäsi"
+  },
+  "starter3Text": {
+    "message": "Ystävällisin terveisin\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Kirjoita kenttään $1"
+  },
+  "welcomeBox": {
+    "message": "Kokeile tässä"
+  },
+  "welcomeDone": {
+    "message": "Siinä kaikki. Näin se toimii jokaisessa kirjoittamassasi sähköpostissa."
+  },
+  "welcomeMore": {
+    "message": "Kokeile vielä näitä kahta: $1 ja $2."
+  },
+  "welcomeOwn": {
+    "message": "Tee oma tekstipohja"
+  },
+  "welcomeOwnExample": {
+    "message": "Osoite, usein lähettämäsi vastaus, linkki..."
+  },
+  "welcomeKnow": {
+    "message": "Hyvä tietää"
+  },
+  "welcomeReload": {
+    "message": "Se toimii sähköpostin tekstissä. Aiherivillä lyhenteet jäävät ennalleen."
+  },
+  "welcomeToolbar": {
+    "message": "Sähköpostin kirjoitusikkunan Slashtype-painikkeella haet, lisäät ja muokkaat tekstipohjia."
+  },
+  "welcomePrivate": {
+    "message": "Tekstipohjasi pysyvät Thunderbirdissä, kunnes yhdistät kirjaston. Slashtype ei koskaan tallenna sähköposteihisi kirjoittamaasi tekstiä, eikä sitä lähetetä Slashtypelle."
+  },
+  "welcomeConnect": {
+    "message": "Käytätkö jo Slashtypea, tai haluatko nämä tekstipohjat muillekin laitteillesi?"
+  },
+  "locale": {
+    "message": "fi"
+  }
+}

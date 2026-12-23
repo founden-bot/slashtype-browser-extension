@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Textové zkratky a šablony - Slashtype"
+  },
+  "extDescription": {
+    "message": "Šablony a hotové odpovědi do e-mailu: napište do zprávy /zkratku a vloží se celý text, odpověď nebo podpis. Bez účtu."
+  },
+  "menuSave": {
+    "message": "Uložit jako šablonu Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: hledat v šablonách"
+  },
+  "connectButton": {
+    "message": "Připojit knihovnu"
+  },
+  "pairingTitle": {
+    "message": "Dokončete to ve webovém prohlížeči"
+  },
+  "pairingLead": {
+    "message": "Zkontrolujte, že je tam stejný kód jako tady, a klikněte na „Connect“."
+  },
+  "pairingOpen": {
+    "message": "Otevřít znovu"
+  },
+  "pairingCheck": {
+    "message": "Už je připojeno"
+  },
+  "pairingRestart": {
+    "message": "Začít s novým kódem"
+  },
+  "search": {
+    "message": "Hledat v šablonách"
+  },
+  "addOpen": {
+    "message": "Přidat"
+  },
+  "addOpenTitle": {
+    "message": "Přidat šablonu"
+  },
+  "snippetsList": {
+    "message": "Šablony"
+  },
+  "expandToggle": {
+    "message": "Nahrazovat zkratky při psaní"
+  },
+  "syncNow": {
+    "message": "Synchronizovat"
+  },
+  "editSnippets": {
+    "message": "Upravit šablony"
+  },
+  "disconnect": {
+    "message": "Odpojit"
+  },
+  "addTitle": {
+    "message": "Přidat šablonu"
+  },
+  "addKeyword": {
+    "message": "Zkratka"
+  },
+  "addName": {
+    "message": "Název"
+  },
+  "addOptional": {
+    "message": "(nepovinné)"
+  },
+  "addNameExample": {
+    "message": "Zakončení e-mailu"
+  },
+  "addText": {
+    "message": "Text"
+  },
+  "addTextExample": {
+    "message": "S pozdravem\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Fungují i proměnné: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Uložit šablonu"
+  },
+  "cancel": {
+    "message": "Zrušit"
+  },
+  "planCount": {
+    "message": "Bezplatné šablony: $1 z $2."
+  },
+  "planFull": {
+    "message": "Všechny bezplatné šablony ($1) jsou využité."
+  },
+  "planUnlimited": {
+    "message": "Bez omezení s Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Neomezený počet šablon s knihovnou Personal"
+  },
+  "rateAsk": {
+    "message": "Šetří vám Slashtype psaní? Hodnocení pomůže ostatním ho najít."
+  },
+  "rateLink": {
+    "message": "Ohodnotit v $1"
+  },
+  "rateNo": {
+    "message": "Ne, děkuji"
+  },
+  "syncedNow": {
+    "message": "Právě synchronizováno"
+  },
+  "syncedMinutes": {
+    "message": "Synchronizováno před $1 min"
+  },
+  "syncedHours": {
+    "message": "Synchronizováno před $1 h"
+  },
+  "syncedDays": {
+    "message": "Synchronizováno před $1 d"
+  },
+  "syncing": {
+    "message": "Synchronizuje se…"
+  },
+  "syncFailed": {
+    "message": "Teď se nepodařilo synchronizovat"
+  },
+  "notSynced": {
+    "message": "Zatím nesynchronizováno"
+  },
+  "emptyLibrary": {
+    "message": "Zatím nemáte žádné šablony. Přidejte první a pak napište její zkratku do e-mailu."
+  },
+  "addFirst": {
+    "message": "Přidat první šablonu"
+  },
+  "noMatch": {
+    "message": "Žádná šablona neodpovídá."
+  },
+  "needKeyword": {
+    "message": "Zadejte zkratku, například /podpis."
+  },
+  "needText": {
+    "message": "Zadejte text, který se má vložit."
+  },
+  "saved": {
+    "message": "Zkratka $1 je uložená. Napište ji do e-mailu."
+  },
+  "addFullCount": {
+    "message": "Všechny bezplatné šablony ($1) jsou využité."
+  },
+  "addFull": {
+    "message": "Všechny bezplatné šablony jsou využité."
+  },
+  "exists": {
+    "message": "Šablonu se zkratkou $1 už máte."
+  },
+  "couldNotSave": {
+    "message": "Šablonu se nepodařilo uložit. Zkuste to znovu."
+  },
+  "copied": {
+    "message": "Text pro $1 je zkopírovaný. Klikněte do textového pole a vložte ho."
+  },
+  "clickFirst": {
+    "message": "Nejdřív klikněte do textu e-mailu, který píšete, a pak šablonu vyberte znovu."
+  },
+  "couldNotStart": {
+    "message": "Slashtype se nepodařilo spustit. Zavřete toto okno a zkuste to znovu."
+  },
+  "keyOff": {
+    "message": "Thunderbird byl odpojen: jeho klíč byl vypnut na slashtype.co. Připojte ho znovu."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird byl odpojen: jeho klíč byl vypnut na slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype je teď vytížený. Zkuste to znovu za minutu."
+  },
+  "unreachable": {
+    "message": "Ke Slashtype se nelze připojit. Zkontrolujte připojení k internetu a zkuste to znovu."
+  },
+  "change": {
+    "message": "Upravit"
+  },
+  "changeTitle": {
+    "message": "Upravit tuto šablonu"
+  },
+  "delete": {
+    "message": "Smazat tuto šablonu"
+  },
+  "deleted": {
+    "message": "Zkratka $1 je smazaná."
+  },
+  "keywordSpaces": {
+    "message": "Zkratka nesmí obsahovat mezery."
+  },
+  "offerToggle": {
+    "message": "Při psaní zkratky nabízet odpovídající šablony"
+  },
+  "ownNote": {
+    "message": "Vaše šablony jsou uložené jen v Thunderbirdu na tomto počítači. Připojte bezplatnou knihovnu Slashtype a budete je mít i na dalších zařízeních."
+  },
+  "starter1Keyword": {
+    "message": "/datum"
+  },
+  "starter1Name": {
+    "message": "Dnešní datum"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/dekuji"
+  },
+  "starter2Name": {
+    "message": "Poděkování, odpověď přijde později"
+  },
+  "starter2Text": {
+    "message": "Děkuji za zprávu. Podívám se na to a do jednoho pracovního dne se vám ozvu."
+  },
+  "starter3Keyword": {
+    "message": "/pozdrav"
+  },
+  "starter3Name": {
+    "message": "Zakončení, kurzor čeká na vaše jméno"
+  },
+  "starter3Text": {
+    "message": "S pozdravem\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Napište do pole $1"
+  },
+  "welcomeBox": {
+    "message": "Vyzkoušejte to tady"
+  },
+  "welcomeDone": {
+    "message": "To je vše. Takhle to funguje v každém e-mailu, který píšete."
+  },
+  "welcomeMore": {
+    "message": "Vyzkoušejte ještě dvě: $1 a $2."
+  },
+  "welcomeOwn": {
+    "message": "Vytvořte si vlastní"
+  },
+  "welcomeOwnExample": {
+    "message": "Adresa, častá odpověď, odkaz..."
+  },
+  "welcomeKnow": {
+    "message": "Je dobré vědět"
+  },
+  "welcomeReload": {
+    "message": "Funguje to v textu e-mailu. V předmětu zůstanou zkratky tak, jak jsou."
+  },
+  "welcomeToolbar": {
+    "message": "Tlačítkem Slashtype v okně, kde píšete e-mail, šablony vyhledáte, přidáte i upravíte."
+  },
+  "welcomePrivate": {
+    "message": "Šablony zůstávají v Thunderbirdu, dokud nepřipojíte knihovnu. To, co píšete v e-mailech, Slashtype nikdy neukládá a nic z toho se mu neposílá."
+  },
+  "welcomeConnect": {
+    "message": "Už Slashtype používáte, nebo chcete mít tyto šablony i na dalších zařízeních?"
+  },
+  "locale": {
+    "message": "cs"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Автозамена текста и шаблоны - Slashtype"
+  },
+  "extDescription": {
+    "message": "Шаблоны и готовые ответы для писем: наберите /сокращение в письме и получите готовый текст, ответ или подпись. Без регистрации."
+  },
+  "menuSave": {
+    "message": "Сохранить как шаблон Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: поиск по шаблонам"
+  },
+  "connectButton": {
+    "message": "Подключить библиотеку"
+  },
+  "pairingTitle": {
+    "message": "Завершите в веб-браузере"
+  },
+  "pairingLead": {
+    "message": "Проверьте, что код там совпадает с этим, и нажмите «Connect»."
+  },
+  "pairingOpen": {
+    "message": "Открыть ещё раз"
+  },
+  "pairingCheck": {
+    "message": "Уже подключено"
+  },
+  "pairingRestart": {
+    "message": "Начать с новым кодом"
+  },
+  "search": {
+    "message": "Поиск по шаблонам"
+  },
+  "addOpen": {
+    "message": "Добавить"
+  },
+  "addOpenTitle": {
+    "message": "Добавить шаблон"
+  },
+  "snippetsList": {
+    "message": "Шаблоны"
+  },
+  "expandToggle": {
+    "message": "Заменять сокращения при наборе"
+  },
+  "syncNow": {
+    "message": "Синхронизировать"
+  },
+  "editSnippets": {
+    "message": "Изменить шаблоны"
+  },
+  "disconnect": {
+    "message": "Отключить"
+  },
+  "addTitle": {
+    "message": "Добавить шаблон"
+  },
+  "addKeyword": {
+    "message": "Сокращение"
+  },
+  "addName": {
+    "message": "Название"
+  },
+  "addOptional": {
+    "message": "(необязательно)"
+  },
+  "addNameExample": {
+    "message": "Подпись в письме"
+  },
+  "addText": {
+    "message": "Текст"
+  },
+  "addTextExample": {
+    "message": "С уважением,\nАнна"
+  },
+  "addPlaceholders": {
+    "message": "Можно вставлять переменные: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Сохранить шаблон"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "planCount": {
+    "message": "Использовано $1 из $2 бесплатных шаблонов."
+  },
+  "planFull": {
+    "message": "Использованы все $1 бесплатных шаблонов."
+  },
+  "planUnlimited": {
+    "message": "Без ограничений с Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Шаблоны без ограничений с библиотекой Personal"
+  },
+  "rateAsk": {
+    "message": "Slashtype избавляет вас от лишнего набора? Оценка поможет другим его найти."
+  },
+  "rateLink": {
+    "message": "Оценить в $1"
+  },
+  "rateNo": {
+    "message": "Нет, спасибо"
+  },
+  "syncedNow": {
+    "message": "Только что синхронизировано"
+  },
+  "syncedMinutes": {
+    "message": "Синхронизировано $1 мин назад"
+  },
+  "syncedHours": {
+    "message": "Синхронизировано $1 ч назад"
+  },
+  "syncedDays": {
+    "message": "Синхронизировано $1 дн. назад"
+  },
+  "syncing": {
+    "message": "Синхронизация..."
+  },
+  "syncFailed": {
+    "message": "Сейчас не удалось синхронизировать"
+  },
+  "notSynced": {
+    "message": "Ещё не синхронизировано"
+  },
+  "emptyLibrary": {
+    "message": "Шаблонов пока нет. Добавьте первый и наберите его сокращение в письме."
+  },
+  "addFirst": {
+    "message": "Добавить первый шаблон"
+  },
+  "noMatch": {
+    "message": "Подходящих шаблонов нет."
+  },
+  "needKeyword": {
+    "message": "Укажите сокращение, например /подпись."
+  },
+  "needText": {
+    "message": "Введите текст шаблона."
+  },
+  "saved": {
+    "message": "Сохранено: $1. Наберите в письме."
+  },
+  "addFullCount": {
+    "message": "Использованы все $1 бесплатных шаблонов."
+  },
+  "addFull": {
+    "message": "Все бесплатные шаблоны использованы."
+  },
+  "exists": {
+    "message": "Шаблон с сокращением $1 у вас уже есть."
+  },
+  "couldNotSave": {
+    "message": "Не удалось сохранить шаблон в Slashtype. Попробуйте ещё раз."
+  },
+  "copied": {
+    "message": "Шаблон $1 скопирован. Щёлкните в текстовом поле и вставьте его."
+  },
+  "clickFirst": {
+    "message": "Сначала щёлкните в тексте письма, которое пишете, затем снова выберите шаблон."
+  },
+  "couldNotStart": {
+    "message": "Не удалось запустить Slashtype. Закройте это окно и попробуйте ещё раз."
+  },
+  "keyOff": {
+    "message": "Thunderbird отключён: его ключ деактивирован на slashtype.co. Подключите его снова."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird отключён: его ключ деактивирован на slashtype.co."
+  },
+  "busy": {
+    "message": "Сервис Slashtype сейчас перегружен. Попробуйте через минуту."
+  },
+  "unreachable": {
+    "message": "Нет связи со Slashtype. Проверьте подключение к интернету и попробуйте ещё раз."
+  },
+  "change": {
+    "message": "Изменить"
+  },
+  "changeTitle": {
+    "message": "Изменить шаблон"
+  },
+  "delete": {
+    "message": "Удалить шаблон"
+  },
+  "deleted": {
+    "message": "Шаблон $1 удалён."
+  },
+  "keywordSpaces": {
+    "message": "В сокращении не может быть пробелов."
+  },
+  "offerToggle": {
+    "message": "Показывать подходящие шаблоны при вводе сокращения"
+  },
+  "ownNote": {
+    "message": "Ваши шаблоны хранятся только в Thunderbird на этом компьютере. Подключите бесплатную библиотеку Slashtype, чтобы они были и на других ваших устройствах."
+  },
+  "starter1Keyword": {
+    "message": "/дата"
+  },
+  "starter1Name": {
+    "message": "Сегодняшняя дата"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/спасибо"
+  },
+  "starter2Name": {
+    "message": "Спасибо, ответ позже"
+  },
+  "starter2Text": {
+    "message": "Спасибо за ваше сообщение. Я всё проверю и отвечу вам в течение одного рабочего дня."
+  },
+  "starter3Keyword": {
+    "message": "/подпись"
+  },
+  "starter3Name": {
+    "message": "Подпись, курсор ждёт ваше имя"
+  },
+  "starter3Text": {
+    "message": "С уважением,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Наберите $1 в этом поле"
+  },
+  "welcomeBox": {
+    "message": "Попробуйте здесь"
+  },
+  "welcomeDone": {
+    "message": "Готово. Так это работает в каждом письме, которое вы пишете."
+  },
+  "welcomeMore": {
+    "message": "Попробуйте ещё два: $1 и $2."
+  },
+  "welcomeOwn": {
+    "message": "Создайте свой шаблон"
+  },
+  "welcomeOwnExample": {
+    "message": "Адрес, ответ, который вы часто отправляете, ссылка..."
+  },
+  "welcomeKnow": {
+    "message": "Полезно знать"
+  },
+  "welcomeReload": {
+    "message": "Это работает в тексте письма. В строке темы сокращения остаются как есть."
+  },
+  "welcomeToolbar": {
+    "message": "Кнопка Slashtype в окне, где вы пишете письмо, открывает поиск по шаблонам, там же их можно добавлять и изменять."
+  },
+  "welcomePrivate": {
+    "message": "Ваши шаблоны остаются в Thunderbird, пока вы не подключите библиотеку. То, что вы пишете в письмах, Slashtype никогда не сохраняет и не получает."
+  },
+  "welcomeConnect": {
+    "message": "Уже пользуетесь Slashtype или хотите, чтобы эти шаблоны были и на других ваших устройствах?"
+  },
+  "locale": {
+    "message": "ru"
+  }
+}

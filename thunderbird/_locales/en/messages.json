@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Text Expander & Snippets - Slashtype"
+  },
+  "extDescription": {
+    "message": "Text expander for email: type a /keyword in a message and it becomes your template, reply or sign-off. No account needed."
+  },
+  "menuSave": {
+    "message": "Save as a Slashtype snippet"
+  },
+  "actionTitle": {
+    "message": "Slashtype: search your snippets"
+  },
+  "connectButton": {
+    "message": "Connect a library"
+  },
+  "pairingTitle": {
+    "message": "Finish in your web browser"
+  },
+  "pairingLead": {
+    "message": "Check the code there matches this one, then press Connect."
+  },
+  "pairingOpen": {
+    "message": "Open it again"
+  },
+  "pairingCheck": {
+    "message": "I connected it"
+  },
+  "pairingRestart": {
+    "message": "Start with a new code"
+  },
+  "search": {
+    "message": "Search your snippets"
+  },
+  "addOpen": {
+    "message": "Add"
+  },
+  "addOpenTitle": {
+    "message": "Add a snippet"
+  },
+  "snippetsList": {
+    "message": "Snippets"
+  },
+  "expandToggle": {
+    "message": "Expand keywords as I type"
+  },
+  "syncNow": {
+    "message": "Sync now"
+  },
+  "editSnippets": {
+    "message": "Edit snippets"
+  },
+  "disconnect": {
+    "message": "Disconnect"
+  },
+  "addTitle": {
+    "message": "Add a snippet"
+  },
+  "addKeyword": {
+    "message": "Keyword"
+  },
+  "addName": {
+    "message": "Name"
+  },
+  "addOptional": {
+    "message": "(optional)"
+  },
+  "addNameExample": {
+    "message": "Email sign-off"
+  },
+  "addText": {
+    "message": "Text"
+  },
+  "addTextExample": {
+    "message": "Best,\nAlex"
+  },
+  "addPlaceholders": {
+    "message": "Placeholders work too: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Save snippet"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "planCount": {
+    "message": "$1 of $2 free snippets."
+  },
+  "planFull": {
+    "message": "All $1 free snippets are in use."
+  },
+  "planUnlimited": {
+    "message": "Unlimited with Personal"
+  },
+  "planGetUnlimited": {
+    "message": "Get unlimited snippets with the Personal library"
+  },
+  "rateAsk": {
+    "message": "Is Slashtype saving you typing? A rating helps other people find it."
+  },
+  "rateLink": {
+    "message": "Rate it on $1"
+  },
+  "rateNo": {
+    "message": "No thanks"
+  },
+  "syncedNow": {
+    "message": "Synced just now"
+  },
+  "syncedMinutes": {
+    "message": "Synced $1 min ago"
+  },
+  "syncedHours": {
+    "message": "Synced $1 h ago"
+  },
+  "syncedDays": {
+    "message": "Synced $1 d ago"
+  },
+  "syncing": {
+    "message": "Syncing..."
+  },
+  "syncFailed": {
+    "message": "Could not sync just now"
+  },
+  "notSynced": {
+    "message": "Not synced yet"
+  },
+  "emptyLibrary": {
+    "message": "No snippets yet. Add one, then type its keyword in an email."
+  },
+  "addFirst": {
+    "message": "Add your first snippet"
+  },
+  "noMatch": {
+    "message": "No snippet matches that."
+  },
+  "needKeyword": {
+    "message": "Give it a keyword, such as /sig."
+  },
+  "needText": {
+    "message": "Give it the text to type."
+  },
+  "saved": {
+    "message": "Saved $1. Type it in an email."
+  },
+  "addFullCount": {
+    "message": "All $1 free snippets are in use."
+  },
+  "addFull": {
+    "message": "Your free snippets are all in use."
+  },
+  "exists": {
+    "message": "You already have a snippet for $1."
+  },
+  "couldNotSave": {
+    "message": "Slashtype could not save it. Try again."
+  },
+  "copied": {
+    "message": "Copied $1. Click in a text box and paste it."
+  },
+  "clickFirst": {
+    "message": "Click in the text of the email you are writing first, then choose the snippet again."
+  },
+  "couldNotStart": {
+    "message": "Slashtype could not start. Close this window and try again."
+  },
+  "keyOff": {
+    "message": "Thunderbird was disconnected: its key was turned off on slashtype.co. Connect it again."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird was disconnected: its key was turned off on slashtype.co."
+  },
+  "busy": {
+    "message": "Slashtype is busy for a moment. Try again in a minute."
+  },
+  "unreachable": {
+    "message": "Could not reach Slashtype. Check your connection and try again."
+  },
+  "change": {
+    "message": "Change"
+  },
+  "changeTitle": {
+    "message": "Change this snippet"
+  },
+  "delete": {
+    "message": "Delete this snippet"
+  },
+  "deleted": {
+    "message": "Deleted $1."
+  },
+  "keywordSpaces": {
+    "message": "A keyword has no spaces."
+  },
+  "offerToggle": {
+    "message": "Show matching snippets while I type a keyword"
+  },
+  "ownNote": {
+    "message": "Your snippets are kept in Thunderbird on this computer only. Connect a free Slashtype library to have them on your other devices too."
+  },
+  "starter1Keyword": {
+    "message": "/date"
+  },
+  "starter1Name": {
+    "message": "Today's date"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/thanks"
+  },
+  "starter2Name": {
+    "message": "Thank you, reply to follow"
+  },
+  "starter2Text": {
+    "message": "Thank you for your message. I'll look into it and get back to you within one working day."
+  },
+  "starter3Keyword": {
+    "message": "/regards"
+  },
+  "starter3Name": {
+    "message": "Sign-off, the cursor waits for your name"
+  },
+  "starter3Text": {
+    "message": "Best regards,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Type $1 in the box"
+  },
+  "welcomeBox": {
+    "message": "Try it here"
+  },
+  "welcomeDone": {
+    "message": "That's it. It works like this in every email you write."
+  },
+  "welcomeMore": {
+    "message": "Two more to try: $1 and $2."
+  },
+  "welcomeOwn": {
+    "message": "Make your own"
+  },
+  "welcomeOwnExample": {
+    "message": "An address, a reply you send often, a link..."
+  },
+  "welcomeKnow": {
+    "message": "Good to know"
+  },
+  "welcomeReload": {
+    "message": "It works in the text of an email. In the subject line, keywords stay as they are."
+  },
+  "welcomeToolbar": {
+    "message": "The Slashtype button in the window where you write an email searches, adds and changes snippets."
+  },
+  "welcomePrivate": {
+    "message": "Your snippets stay in Thunderbird until you connect a library. What you write in your emails is never stored by Slashtype or sent to it."
+  },
+  "welcomeConnect": {
+    "message": "Already use Slashtype, or want these snippets on your other devices?"
+  },
+  "locale": {
+    "message": "en"
+  }
+}

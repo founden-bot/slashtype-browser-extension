@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "Hazır Metin ve Metin Genişletici - Slashtype"
+  },
+  "extDescription": {
+    "message": "E-posta için hazır metin ve şablonlar: iletiye bir /kısaltma yazın, metniniz, yanıtınız veya imzanız gelsin. Hesap gerekmez."
+  },
+  "menuSave": {
+    "message": "Slashtype hazır metni olarak kaydet"
+  },
+  "actionTitle": {
+    "message": "Slashtype: hazır metinlerde ara"
+  },
+  "connectButton": {
+    "message": "Kitaplık bağla"
+  },
+  "pairingTitle": {
+    "message": "Web tarayıcınızda tamamlayın"
+  },
+  "pairingLead": {
+    "message": "Oradaki kodun bununla aynı olduğunu kontrol edin, ardından “Connect” düğmesine basın."
+  },
+  "pairingOpen": {
+    "message": "Yeniden aç"
+  },
+  "pairingCheck": {
+    "message": "Bağladım"
+  },
+  "pairingRestart": {
+    "message": "Yeni kodla başla"
+  },
+  "search": {
+    "message": "Hazır metinlerde ara"
+  },
+  "addOpen": {
+    "message": "Ekle"
+  },
+  "addOpenTitle": {
+    "message": "Hazır metin ekle"
+  },
+  "snippetsList": {
+    "message": "Hazır metinler"
+  },
+  "expandToggle": {
+    "message": "Yazarken kısaltmaları tam metne çevir"
+  },
+  "syncNow": {
+    "message": "Şimdi senkronize et"
+  },
+  "editSnippets": {
+    "message": "Hazır metinleri düzenle"
+  },
+  "disconnect": {
+    "message": "Bağlantıyı kes"
+  },
+  "addTitle": {
+    "message": "Hazır metin ekle"
+  },
+  "addKeyword": {
+    "message": "Kısaltma"
+  },
+  "addName": {
+    "message": "Ad"
+  },
+  "addOptional": {
+    "message": "(isteğe bağlı)"
+  },
+  "addNameExample": {
+    "message": "E-posta imzası"
+  },
+  "addText": {
+    "message": "Metin"
+  },
+  "addTextExample": {
+    "message": "Saygılarımla,\nDeniz"
+  },
+  "addPlaceholders": {
+    "message": "Yer tutucular da çalışır: {cursor}, {date}, {clipboard}."
+  },
+  "addSave": {
+    "message": "Hazır metni kaydet"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "planCount": {
+    "message": "Ücretsiz hazır metin: $1 / $2."
+  },
+  "planFull": {
+    "message": "$1 ücretsiz hazır metnin tümü kullanımda."
+  },
+  "planUnlimited": {
+    "message": "Personal ile sınırsız"
+  },
+  "planGetUnlimited": {
+    "message": "Personal kitaplığıyla sınırsız hazır metin"
+  },
+  "rateAsk": {
+    "message": "Slashtype daha az yazmanızı sağlıyor mu? Puanınız, başkalarının onu bulmasına yardımcı olur."
+  },
+  "rateLink": {
+    "message": "$1 üzerinde puan verin"
+  },
+  "rateNo": {
+    "message": "Hayır, teşekkürler"
+  },
+  "syncedNow": {
+    "message": "Az önce senkronize edildi"
+  },
+  "syncedMinutes": {
+    "message": "$1 dk. önce senkronize edildi"
+  },
+  "syncedHours": {
+    "message": "$1 sa. önce senkronize edildi"
+  },
+  "syncedDays": {
+    "message": "$1 gün önce senkronize edildi"
+  },
+  "syncing": {
+    "message": "Senkronize ediliyor..."
+  },
+  "syncFailed": {
+    "message": "Şu anda senkronize edilemedi"
+  },
+  "notSynced": {
+    "message": "Henüz senkronize edilmedi"
+  },
+  "emptyLibrary": {
+    "message": "Henüz hazır metin yok. Bir tane ekleyin, sonra kısaltmasını bir e-postaya yazın."
+  },
+  "addFirst": {
+    "message": "İlk hazır metninizi ekleyin"
+  },
+  "noMatch": {
+    "message": "Eşleşen hazır metin yok."
+  },
+  "needKeyword": {
+    "message": "Bir kısaltma girin, örneğin /imza."
+  },
+  "needText": {
+    "message": "Hazır metnin içeriğini girin."
+  },
+  "saved": {
+    "message": "$1 kaydedildi. Bir e-postaya yazın."
+  },
+  "addFullCount": {
+    "message": "$1 ücretsiz hazır metnin tümü kullanımda."
+  },
+  "addFull": {
+    "message": "Ücretsiz hazır metinlerinizin tümü kullanımda."
+  },
+  "exists": {
+    "message": "$1 için zaten bir hazır metniniz var."
+  },
+  "couldNotSave": {
+    "message": "Slashtype hazır metni kaydedemedi. Yeniden deneyin."
+  },
+  "copied": {
+    "message": "$1 metni kopyalandı. Bir metin kutusuna tıklayıp yapıştırın."
+  },
+  "clickFirst": {
+    "message": "Önce yazdığınız e-postanın metnine tıklayın, ardından hazır metni yeniden seçin."
+  },
+  "couldNotStart": {
+    "message": "Slashtype başlatılamadı. Bu pencereyi kapatıp yeniden deneyin."
+  },
+  "keyOff": {
+    "message": "Thunderbird bağlantısı kesildi: anahtarı slashtype.co üzerinde kapatıldı. Yeniden bağlayın."
+  },
+  "keyOffShort": {
+    "message": "Thunderbird bağlantısı kesildi: anahtarı slashtype.co üzerinde kapatıldı."
+  },
+  "busy": {
+    "message": "Slashtype şu anda yoğun. Bir dakika sonra yeniden deneyin."
+  },
+  "unreachable": {
+    "message": "Slashtype’a ulaşılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin."
+  },
+  "change": {
+    "message": "Düzenle"
+  },
+  "changeTitle": {
+    "message": "Hazır metni düzenle"
+  },
+  "delete": {
+    "message": "Hazır metni sil"
+  },
+  "deleted": {
+    "message": "$1 silindi."
+  },
+  "keywordSpaces": {
+    "message": "Kısaltmada boşluk olamaz."
+  },
+  "offerToggle": {
+    "message": "Kısaltma yazarken eşleşen hazır metinleri göster"
+  },
+  "ownNote": {
+    "message": "Hazır metinleriniz yalnızca bu bilgisayardaki Thunderbird'de saklanır. Diğer cihazlarınızda da kullanmak için ücretsiz bir Slashtype kitaplığı bağlayın."
+  },
+  "starter1Keyword": {
+    "message": "/tarih"
+  },
+  "starter1Name": {
+    "message": "Bugünün tarihi"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/teşekkür"
+  },
+  "starter2Name": {
+    "message": "Teşekkür, yanıt daha sonra"
+  },
+  "starter2Text": {
+    "message": "Mesajınız için teşekkür ederim. Konuyla ilgilenip bir iş günü içinde size dönüş yapacağım."
+  },
+  "starter3Keyword": {
+    "message": "/imza"
+  },
+  "starter3Name": {
+    "message": "İmza, imleç adınızı bekler"
+  },
+  "starter3Text": {
+    "message": "Saygılarımla,\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "Kutuya $1 yazın"
+  },
+  "welcomeBox": {
+    "message": "Burada deneyin"
+  },
+  "welcomeDone": {
+    "message": "İşte bu kadar. Yazdığınız her e-postada böyle çalışır."
+  },
+  "welcomeMore": {
+    "message": "İki tane daha deneyin: $1 ve $2."
+  },
+  "welcomeOwn": {
+    "message": "Kendi hazır metninizi oluşturun"
+  },
+  "welcomeOwnExample": {
+    "message": "Bir adres, sık gönderdiğiniz bir yanıt, bir bağlantı..."
+  },
+  "welcomeKnow": {
+    "message": "Bilmekte fayda var"
+  },
+  "welcomeReload": {
+    "message": "E-postanın metninde çalışır. Konu satırında kısaltmalar olduğu gibi kalır."
+  },
+  "welcomeToolbar": {
+    "message": "E-posta yazdığınız penceredeki Slashtype düğmesiyle hazır metinlerinizi arar, ekler ve düzenlersiniz."
+  },
+  "welcomePrivate": {
+    "message": "Siz bir kitaplık bağlayana kadar hazır metinleriniz Thunderbird'de kalır. E-postalarınızda yazdıklarınız Slashtype tarafından hiçbir zaman saklanmaz ve Slashtype'a gönderilmez."
+  },
+  "welcomeConnect": {
+    "message": "Slashtype’ı zaten kullanıyor musunuz ya da bu hazır metinleri diğer cihazlarınızda da ister misiniz?"
+  },
+  "locale": {
+    "message": "tr"
+  }
+}

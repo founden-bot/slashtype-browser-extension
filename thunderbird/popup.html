@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Slashtype</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" width="20" height="20" alt="">
+    <span class="brand">Slashtype</span>
+  </header>
+
+  <section id="pairing" hidden>
+    <h1 data-i18n="pairingTitle">Finish in the tab that opened</h1>
+    <p data-i18n="pairingLead">Check the code there matches this one, then press Connect.</p>
+    <p class="code" id="pairing-code"></p>
+    <div class="row">
+      <button id="pairing-open" type="button" data-i18n="pairingOpen">Open it again</button>
+      <button id="pairing-check" type="button" class="quiet" data-i18n="pairingCheck">I connected it</button>
+    </div>
+    <div class="links">
+      <button id="pairing-restart" type="button" class="link" data-i18n="pairingRestart">Start with a new code</button>
+      <button id="pairing-cancel" type="button" class="link" data-i18n="cancel">Cancel</button>
+    </div>
+  </section>
+
+  <section id="library" hidden>
+    <p id="problem" class="problem" role="alert" hidden></p>
+    <div class="searchrow">
+      <label class="search">
+        <span class="visually-hidden" data-i18n="search">Search your snippets</span>
+        <input id="search" dir="auto" type="search" placeholder="Search your snippets" data-i18n-placeholder="search" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="add-open" type="button" class="quiet" title="Add a snippet" data-i18n="addOpen" data-i18n-title="addOpenTitle">Add</button>
+    </div>
+    <ul id="results" role="listbox" aria-label="Snippets" data-i18n-aria-label="snippetsList"></ul>
+    <div id="empty" hidden></div>
+    <p id="copied" class="note" role="status" hidden></p>
+    <p id="plan" class="plan" hidden></p>
+    <p id="rate" class="plan" hidden></p>
+    <label class="toggle">
+      <input id="expand" type="checkbox">
+      <span data-i18n="expandToggle">Expand keywords as I type</span>
+    </label>
+    <label class="toggle">
+      <input id="offer" type="checkbox">
+      <span data-i18n="offerToggle">Show matching snippets while I type a keyword</span>
+    </label>
+    <div id="own" class="own" hidden>
+      <p class="small" data-i18n="ownNote">These snippets are kept in this browser only. Connect a free Slashtype library to have them on your other devices too.</p>
+      <button id="connect-button" type="button" class="quiet" data-i18n="connectButton">Connect a library</button>
+    </div>
+    <footer id="connected" hidden>
+      <span id="synced" class="small"></span>
+      <button id="sync" type="button" class="link" data-i18n="syncNow">Sync now</button>
+      <a id="edit" href="https://slashtype.co/app" target="_blank" rel="noopener" data-i18n="editSnippets">Edit snippets</a>
+      <button id="disconnect" type="button" class="link" data-i18n="disconnect">Disconnect</button>
+    </footer>
+  </section>
+
+  <section id="add" hidden>
+    <h1 id="add-title" data-i18n="addTitle">Add a snippet</h1>
+    <form id="add-form" novalidate>
+      <label for="add-keyword" data-i18n="addKeyword">Keyword</label>
+      <input id="add-keyword" dir="auto" autocomplete="off" spellcheck="false" placeholder="/sig" maxlength="64">
+      <label for="add-name"><span data-i18n="addName">Name</span> <span class="small" data-i18n="addOptional">(optional)</span></label>
+      <input id="add-name" dir="auto" autocomplete="off" placeholder="Email sign-off" data-i18n-placeholder="addNameExample" maxlength="200">
+      <label for="add-text" data-i18n="addText">Text</label>
+      <textarea id="add-text" dir="auto" rows="6" placeholder="Best,&#10;Alex" data-i18n-placeholder="addTextExample"></textarea>
+      <p class="small" data-i18n="addPlaceholders">Placeholders work too: {cursor}, {date}, {clipboard}.</p>
+      <p id="add-problem" class="problem" role="alert" hidden></p>
+      <div class="row">
+        <button id="add-save" type="submit" data-i18n="addSave">Save snippet</button>
+        <button id="add-cancel" type="button" class="quiet" data-i18n="cancel">Cancel</button>
+      </div>
+      <button id="add-delete" type="button" class="link" data-i18n="delete" hidden>Delete this snippet</button>
+    </form>
+  </section>
+
+  <script src="rules.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

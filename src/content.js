@@ -34,6 +34,10 @@
   let names = new Map();
   let inserting = false;
   let lastField = null;
+  /** In Thunderbird this runs in the window a mail is written in, whose document is the mail itself: what stands in it is
+   *  saved and sent. So the list of offers carries LIST there, and is gone before the mail is sent (background.js). */
+  const inMail = document.URL.startsWith("about:blank?compose");
+  const LIST = "data-slashtype-list";
 
   function useLibrary(library) {
     const snippets = Array.isArray(library?.snippets) ? library.snippets : [];
@@ -83,6 +87,8 @@
   }
 
   async function readClipboard() {
+    // The mail's window has no clipboard of its own to ask (it is no secure page), so the background reads it.
+    if (inMail) return (await api.runtime.sendMessage({ type: "slashtype:clipboard" }).catch(() => null))?.text ?? "";
     try {
       return await Promise.race([navigator.clipboard.readText(), new Promise((resolve) => setTimeout(() => resolve(""), 400))]);
     } catch {
@@ -184,6 +190,15 @@
     }
   }
 
+  function removeSelected() {
+    inserting = true;
+    try {
+      document.execCommand("delete");
+    } finally {
+      inserting = false;
+    }
+  }
+
   function moveCaret(host, direction, count) {
     const sel = selectionIn(host);
     if (!sel || typeof sel.modify !== "function") return;
@@ -214,6 +229,8 @@
     current.removeAllRanges();
     current.addRange(range);
     await tick(); // editors that follow the selection (ProseMirror, Lexical, Slate) read it before the text comes in
+    // Thunderbird's editor loses the line break before a keyword that is its line's only text when both change at once.
+    if (inMail && !node.data.slice(0, start).trim() && !node.data.slice(end).trim()) removeSelected();
     if (!insertRich(host, value.text)) return;
     await tick();
     if (value.cursorAt >= 0) moveCaret(host, "backward", R.graphemes(value.text.slice(value.cursorAt)));
@@ -298,7 +315,8 @@
     const c = dark ? { paper: "#1C1917", ink: "#F2EFE9", muted: "#A59D93", line: "#3A3531", key: "#F0795F", first: "#2A2522" }
       : { paper: "#FFFFFF", ink: "#1C1917", muted: "#6B645C", line: "#E2DDD3", key: "#BE301A", first: "#F7F5F0" };
     closeOffers();
-    const host = node("div", { all: "initial" });
+    const host = node("div", inMail ? {} : { all: "initial" });
+    if (inMail) host.setAttribute(LIST, "");
     Object.assign(host.style, { position: "fixed", left: "0", top: "0", zIndex: "2147483647", display: "block" });
     const root = host.attachShadow({ mode: "closed" });
     (field.el.closest("dialog[open]") ?? document.fullscreenElement ?? document.documentElement).append(host);
@@ -344,6 +362,10 @@
     host.style.top = `${want.top - size.top}px`;
     shown = { host, field, at };
     shown.keywords = found.keywords;
+    if (inMail) {
+      const { host: mine } = shown;
+      setTimeout(() => { if (shown?.host === mine) closeOffers(); }, 10000);
+    }
   }
 
   function take(keyword) {
@@ -436,7 +458,7 @@
         begun = false;
         closeOffers();
       }
-    } else if (/^(Arrow|Page|Home|End|Enter)/.test(event.key)) {
+    } else if (/^(Arrow|Page|Home|End|Enter)/.test(event.key) || (inMail && (event.ctrlKey || event.metaKey))) {
       begun = false;
       closeOffers();
     }
@@ -449,6 +471,11 @@
     if (shown && event.target?.contains?.(shown.field.el)) closeOffers();
   }, true);
   window.addEventListener("resize", closeOffers);
+  if (inMail) {
+    window.addEventListener("blur", closeOffers);
+    // One that a draft was saved with, while it was open.
+    for (const left of document.querySelectorAll(`[${LIST}]`)) left.remove();
+  }
 
   document.addEventListener("focusin", (event) => {
     const target = typeof event.composedPath === "function" ? event.composedPath()[0] : event.target;
@@ -481,8 +508,14 @@
   }
 
   api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type === "slashtype:sending") {
+      begun = false;
+      closeOffers();
+      sendResponse({ closed: true });
+      return undefined;
+    }
     if (message?.type !== "slashtype:insert") return undefined;
-    const field = lastField;
+    const field = lastField ?? fieldOf(deepActive());
     if (!field || !field.el.isConnected || deepActive() !== field.el) return undefined;
     const text = texts.get(String(message.keyword));
     if (text == null) return undefined;

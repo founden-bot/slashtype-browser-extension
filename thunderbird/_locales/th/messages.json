@@ -1,0 +1,263 @@
+{
+  "extName": {
+    "message": "ข้อความสำเร็จรูป & คีย์ลัดข้อความ - Slashtype"
+  },
+  "extDescription": {
+    "message": "เทมเพลตและคำตอบสำเร็จรูปสำหรับอีเมล พิมพ์ /คีย์ลัด ในข้อความ แล้วข้อความเต็มจะขึ้นมาแทนทันที ไม่ต้องมีบัญชี"
+  },
+  "menuSave": {
+    "message": "บันทึกเป็นข้อความสำเร็จรูปของ Slashtype"
+  },
+  "actionTitle": {
+    "message": "Slashtype: ค้นหาข้อความสำเร็จรูป"
+  },
+  "connectButton": {
+    "message": "เชื่อมต่อคลังข้อความ"
+  },
+  "pairingTitle": {
+    "message": "ทำต่อให้เสร็จในเว็บเบราว์เซอร์"
+  },
+  "pairingLead": {
+    "message": "ตรวจดูว่ารหัสในแท็บนั้นตรงกับรหัสด้านล่าง แล้วกด “Connect”"
+  },
+  "pairingOpen": {
+    "message": "เปิดอีกครั้ง"
+  },
+  "pairingCheck": {
+    "message": "เชื่อมต่อแล้ว"
+  },
+  "pairingRestart": {
+    "message": "เริ่มใหม่ด้วยรหัสใหม่"
+  },
+  "search": {
+    "message": "ค้นหาข้อความสำเร็จรูป"
+  },
+  "addOpen": {
+    "message": "เพิ่ม"
+  },
+  "addOpenTitle": {
+    "message": "เพิ่มข้อความสำเร็จรูป"
+  },
+  "snippetsList": {
+    "message": "ข้อความสำเร็จรูป"
+  },
+  "expandToggle": {
+    "message": "แทนที่คีย์ลัดด้วยข้อความทันทีที่พิมพ์"
+  },
+  "syncNow": {
+    "message": "ซิงค์เลย"
+  },
+  "editSnippets": {
+    "message": "แก้ไขข้อความ"
+  },
+  "disconnect": {
+    "message": "ยกเลิกการเชื่อมต่อ"
+  },
+  "addTitle": {
+    "message": "เพิ่มข้อความสำเร็จรูป"
+  },
+  "addKeyword": {
+    "message": "คีย์ลัด"
+  },
+  "addName": {
+    "message": "ชื่อ"
+  },
+  "addOptional": {
+    "message": "(ไม่บังคับ)"
+  },
+  "addNameExample": {
+    "message": "คำลงท้ายอีเมล"
+  },
+  "addText": {
+    "message": "ข้อความ"
+  },
+  "addTextExample": {
+    "message": "ขอบคุณ\nพลอย"
+  },
+  "addPlaceholders": {
+    "message": "ใส่ {cursor}, {date}, {clipboard} ได้ด้วย"
+  },
+  "addSave": {
+    "message": "บันทึกข้อความ"
+  },
+  "cancel": {
+    "message": "ยกเลิก"
+  },
+  "planCount": {
+    "message": "ใช้ข้อความฟรีไปแล้ว $1 จาก $2 รายการ"
+  },
+  "planFull": {
+    "message": "ใช้ข้อความฟรีครบ $1 รายการแล้ว"
+  },
+  "planUnlimited": {
+    "message": "ไม่จำกัดด้วย Personal"
+  },
+  "planGetUnlimited": {
+    "message": "เพิ่มได้ไม่จำกัดด้วยคลัง Personal"
+  },
+  "rateAsk": {
+    "message": "Slashtype ช่วยให้คุณพิมพ์น้อยลงไหม คะแนนจากคุณช่วยให้คนอื่นหาเจอง่ายขึ้น"
+  },
+  "rateLink": {
+    "message": "ให้คะแนนใน $1"
+  },
+  "rateNo": {
+    "message": "ไม่เป็นไร"
+  },
+  "syncedNow": {
+    "message": "เพิ่งซิงค์เมื่อสักครู่"
+  },
+  "syncedMinutes": {
+    "message": "ซิงค์เมื่อ $1 นาทีที่แล้ว"
+  },
+  "syncedHours": {
+    "message": "ซิงค์เมื่อ $1 ชั่วโมงที่แล้ว"
+  },
+  "syncedDays": {
+    "message": "ซิงค์เมื่อ $1 วันที่แล้ว"
+  },
+  "syncing": {
+    "message": "กำลังซิงค์..."
+  },
+  "syncFailed": {
+    "message": "ตอนนี้ซิงค์ไม่ได้"
+  },
+  "notSynced": {
+    "message": "ยังไม่ได้ซิงค์"
+  },
+  "emptyLibrary": {
+    "message": "ยังไม่มีข้อความสำเร็จรูป เพิ่มสักรายการ แล้วพิมพ์คีย์ลัดของมันในอีเมล"
+  },
+  "addFirst": {
+    "message": "เพิ่มข้อความสำเร็จรูปแรก"
+  },
+  "noMatch": {
+    "message": "ไม่พบข้อความสำเร็จรูปที่ตรงกัน"
+  },
+  "needKeyword": {
+    "message": "กรุณาใส่คีย์ลัด เช่น /addr"
+  },
+  "needText": {
+    "message": "กรุณาใส่ข้อความ"
+  },
+  "saved": {
+    "message": "บันทึก $1 แล้ว ลองพิมพ์ในอีเมลได้เลย"
+  },
+  "addFullCount": {
+    "message": "ใช้ข้อความฟรีครบ $1 รายการแล้ว"
+  },
+  "addFull": {
+    "message": "ใช้ข้อความฟรีครบทุกรายการแล้ว"
+  },
+  "exists": {
+    "message": "มีข้อความสำเร็จรูปสำหรับ $1 อยู่แล้ว"
+  },
+  "couldNotSave": {
+    "message": "บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง"
+  },
+  "copied": {
+    "message": "คัดลอก $1 แล้ว คลิกในช่องข้อความแล้ววางได้เลย"
+  },
+  "clickFirst": {
+    "message": "คลิกในเนื้อหาอีเมลที่คุณกำลังเขียนก่อน แล้วเลือกข้อความสำเร็จรูปอีกครั้ง"
+  },
+  "couldNotStart": {
+    "message": "Slashtype เริ่มทำงานไม่ได้ กรุณาปิดหน้าต่างนี้แล้วลองอีกครั้ง"
+  },
+  "keyOff": {
+    "message": "Thunderbird ถูกตัดการเชื่อมต่อ เพราะคีย์เชื่อมต่อถูกปิดบน slashtype.co กรุณาเชื่อมต่ออีกครั้ง"
+  },
+  "keyOffShort": {
+    "message": "Thunderbird ถูกตัดการเชื่อมต่อ เพราะคีย์เชื่อมต่อถูกปิดบน slashtype.co"
+  },
+  "busy": {
+    "message": "ตอนนี้ Slashtype มีการใช้งานมาก กรุณาลองอีกครั้งในอีกหนึ่งนาที"
+  },
+  "unreachable": {
+    "message": "ติดต่อ Slashtype ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง"
+  },
+  "change": {
+    "message": "แก้ไข"
+  },
+  "changeTitle": {
+    "message": "แก้ไขข้อความสำเร็จรูป"
+  },
+  "delete": {
+    "message": "ลบข้อความสำเร็จรูปนี้"
+  },
+  "deleted": {
+    "message": "ลบ $1 แล้ว"
+  },
+  "keywordSpaces": {
+    "message": "คีย์ลัดต้องไม่มีช่องว่าง"
+  },
+  "offerToggle": {
+    "message": "แสดงข้อความสำเร็จรูปที่ตรงกันขณะพิมพ์คีย์ลัด"
+  },
+  "ownNote": {
+    "message": "ข้อความสำเร็จรูปของคุณเก็บอยู่ใน Thunderbird บนคอมพิวเตอร์เครื่องนี้เท่านั้น เชื่อมต่อคลังข้อความ Slashtype ฟรีเพื่อใช้บนอุปกรณ์อื่นด้วย"
+  },
+  "starter1Keyword": {
+    "message": "/date"
+  },
+  "starter1Name": {
+    "message": "วันที่วันนี้"
+  },
+  "starter1Text": {
+    "message": "{date}"
+  },
+  "starter2Keyword": {
+    "message": "/thanks"
+  },
+  "starter2Name": {
+    "message": "ขอบคุณ แล้วจะติดต่อกลับ"
+  },
+  "starter2Text": {
+    "message": "ขอบคุณที่ติดต่อเข้ามา ได้รับข้อความของคุณแล้ว จะตรวจสอบและติดต่อกลับภายใน 1 วันทำการ"
+  },
+  "starter3Keyword": {
+    "message": "/sign"
+  },
+  "starter3Name": {
+    "message": "คำลงท้าย เคอร์เซอร์รออยู่ตรงชื่อ"
+  },
+  "starter3Text": {
+    "message": "ขอแสดงความนับถือ\n{cursor}"
+  },
+  "welcomeTitle": {
+    "message": "ลองพิมพ์ $1 ในช่องนี้"
+  },
+  "welcomeBox": {
+    "message": "ลองตรงนี้"
+  },
+  "welcomeDone": {
+    "message": "เท่านี้เอง ในอีเมลทุกฉบับที่คุณเขียนก็ทำงานแบบเดียวกัน"
+  },
+  "welcomeMore": {
+    "message": "ลองอีกสองคีย์ลัด: $1 และ $2"
+  },
+  "welcomeOwn": {
+    "message": "สร้างข้อความของคุณเอง"
+  },
+  "welcomeOwnExample": {
+    "message": "ที่อยู่ คำตอบที่ส่งบ่อย ลิงก์..."
+  },
+  "welcomeKnow": {
+    "message": "เรื่องที่ควรรู้"
+  },
+  "welcomeReload": {
+    "message": "ใช้ได้ในเนื้อหาอีเมล ส่วนในช่องหัวเรื่อง คีย์ลัดจะคงอยู่ตามที่พิมพ์"
+  },
+  "welcomeToolbar": {
+    "message": "ปุ่ม Slashtype ในหน้าต่างเขียนอีเมลใช้ค้นหา เพิ่ม และแก้ไขข้อความสำเร็จรูปได้"
+  },
+  "welcomePrivate": {
+    "message": "ข้อความสำเร็จรูปของคุณอยู่ใน Thunderbird จนกว่าคุณจะเชื่อมต่อคลังข้อความ Slashtype ไม่เก็บและไม่ได้รับสิ่งที่คุณเขียนในอีเมลเลย"
+  },
+  "welcomeConnect": {
+    "message": "ใช้ Slashtype อยู่แล้ว หรืออยากใช้ข้อความเหล่านี้บนอุปกรณ์อื่นด้วยใช่ไหม"
+  },
+  "locale": {
+    "message": "th"
+  }
+}
