@@ -219,7 +219,7 @@
     "message": "/توقيع"
   },
   "starter3Name": {
-    "message": "خاتمة، والمؤشر ينتظر اسمك"
+    "message": "توقيع، والمؤشر ينتظر اسمك"
   },
   "starter3Text": {
     "message": "مع خالص التحية،\n{cursor}"

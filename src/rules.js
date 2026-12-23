@@ -5,7 +5,8 @@
  * with no build step (the content script, the popup and the tests load it).
  *
  *   - A keyword expands the moment its last character is typed, when it starts the text or follows a space or
- *     punctuation, never inside a word or a path ("src/fix", "~/local", "http://x.com/cc").
+ *     punctuation, never inside a word or a path ("src/fix", "~/local", "http://x.com/cc"). Where words have no spaces
+ *     between them (Chinese, Japanese, Thai) one that begins with a sign may follow a letter ("地址是/addr").
  *   - When one keyword is the start of another ("/mo" and "/monitor"), the shorter waits for the next key: a space,
  *     Return, Tab or punctuation expands it (and stays after the text); a letter or digit goes on towards the longer.
  *
@@ -21,9 +22,12 @@
   /** Characters that keep a path, an address or a word going: a keyword never starts right after one of them. */
   const JOINERS = new Set(["/", "\\", ".", ":", "_", "-", "~", "@", "$", "%", "#", "&", "=", "+"]);
 
-  /** Whether a keyword may start right after `previous`. */
-  function startsAfter(previous) {
-    if (SPACE.test(previous)) return true;
+  /** The letters of languages written without spaces between words. */
+  const SPACELESS = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}ー]/u;
+
+  /** Whether a keyword may start right after `previous`; `sign`: it begins with a sign, such as "/". */
+  function startsAfter(previous, sign = false) {
+    if (SPACE.test(previous) || (sign && SPACELESS.test(previous))) return true;
     if (LETTERISH.test(previous)) return false;
     return !JOINERS.has(previous);
   }
@@ -75,7 +79,8 @@
    */
   function match(idx, text, atStart, late = false) {
     if (!text || idx.set.size === 0) return null;
-    const boundaryAt = (source, start) => (start === 0 ? atStart : startsAfter(lastCodePoint(source.slice(0, start))));
+    const boundaryAt = (source, start) =>
+      start === 0 ? atStart : startsAfter(lastCodePoint(source.slice(0, start)), !LETTERISH.test(source[start]));
     for (const keyword of idx.longestFirst) {
       if (idx.prefixes.has(keyword)) continue;
       if (text.endsWith(keyword) && boundaryAt(text, text.length - keyword.length)) {
@@ -105,7 +110,7 @@
     for (let n = longest; n >= 2; n--) {
       const typed = text.slice(-n);
       if (SPACE.test(typed) || LETTERISH.test(typed[0])) continue;
-      if (typed.length === text.length ? !atStart : !startsAfter(lastCodePoint(text.slice(0, -n)))) continue;
+      if (typed.length === text.length ? !atStart : !startsAfter(lastCodePoint(text.slice(0, -n)), true)) continue;
       const keywords = [...idx.set].filter((k) => k.startsWith(typed)).sort((a, b) => a.length - b.length || a.localeCompare(b));
       if (keywords.length) return { typed, keywords: keywords.slice(0, most) };
     }

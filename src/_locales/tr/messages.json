@@ -219,7 +219,7 @@
     "message": "/imza"
   },
   "starter3Name": {
-    "message": "Kapanış, imleç adınızı bekler"
+    "message": "İmza, imleç adınızı bekler"
   },
   "starter3Text": {
     "message": "Saygılarımla,\n{cursor}"
