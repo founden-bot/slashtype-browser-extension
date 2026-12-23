@@ -26,7 +26,7 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 
 ## Privacy & Permissions
 
-- Reads the text just before your cursor only while you type a keyword, and compares it with the snippets in the browser's own extension storage.
+- Reads at most 128 characters just before your cursor, inside the browser and only to see whether they hold one of your keywords, and compares them with the snippets in the browser's own extension storage.
 - Never reads password or email fields, never stores or sends what you type, and answers only real key presses, so a web page cannot trigger a snippet by itself.
 - Without a library it sends nothing. Connected to one, it talks only to `slashtype.co` over HTTPS with a key that can read and add snippets, which you can turn off anytime.
 - Full security model: [slashtype.co/security](https://slashtype.co/security?utm_source=github)
