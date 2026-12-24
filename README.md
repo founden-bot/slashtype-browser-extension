@@ -65,3 +65,10 @@ Use this extension alongside **Slashtype** on macOS (Apple Silicon + Intel, macO
 - **Homebrew Cask:** `brew install --cask founden-bot/slashtype/slashtype`
 - **Setapp:** [slashtype.co/setapp](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions)
 - **Localized TextExpander Switcher Guides:** [English](https://slashtype.co/textexpander-alternative) | [Deutsch](https://slashtype.co/de/textexpander-alternative-mac) | [Français](https://slashtype.co/fr/alternative-textexpander-mac) | [Español](https://slashtype.co/es/alternativa-textexpander-mac) | [Nederlands](https://slashtype.co/nl/textexpander-alternatief-mac) | [日本語](https://slashtype.co/ja/textexpander-mac)
+
+## Sync Across Every Device, IDE & Team Inbox
+
+One Slashtype library ($0 free for 20 snippets, **$39 once for life** on up to 5 computers, or **$240/year flat** for 25-computer teams) syncs across:
+- **Desktop & Launchers:** [Mac](https://slashtype.co) | [Windows](https://slashtype.co/windows) | [Raycast](https://www.raycast.com/slashtype/slashtype) | [Alfred](https://github.com/founden-bot/alfred-slashtype)
+- **Browsers & Editors:** [Edge & Firefox](https://slashtype.co/browser-extension) | [VS Code, Cursor & Windsurf (.vsix)](https://github.com/founden-bot/slashtype-vscode)
+- **Team Tools:** [Slack](https://slashtype.co/slack) | [Zendesk](https://slashtype.co/zendesk) | [Crisp](https://slashtype.co/crisp) | [Intercom](https://slashtype.co/intercom) | [LiveChat](https://slashtype.co/livechat) | [Front](https://slashtype.co/front) | [Help Scout](https://slashtype.co/helpscout) | [Missive](https://slashtype.co/missive) | [Pipedrive](https://slashtype.co/pipedrive) | [Trello](https://slashtype.co/trello) | [Gmail](https://slashtype.co/gmail) | [Outlook](https://slashtype.co/outlook)
