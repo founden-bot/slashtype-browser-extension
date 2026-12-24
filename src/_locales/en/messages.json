@@ -18,7 +18,7 @@
     "message": "Finish in the tab that opened"
   },
   "pairingLead": {
-    "message": "Check the code there matches this one, then press Connect."
+    "message": "Type this code there, then press Connect."
   },
   "pairingOpen": {
     "message": "Open it again"
@@ -256,8 +256,5 @@
   },
   "welcomeConnect": {
     "message": "Already use Slashtype, or want these snippets on your other devices?"
-  },
-  "locale": {
-    "message": "en"
   }
 }
