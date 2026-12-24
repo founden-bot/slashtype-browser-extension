@@ -10,6 +10,7 @@ It speaks 29 languages (`src/_locales`), right to left in Arabic and Hebrew, and
 
 - **Microsoft Edge Add-ons:** [Install Slashtype on Edge](https://microsoftedge.microsoft.com/addons/detail/lpmliicfbpblhgjpckomlainmdkkcbbp)
 - **Firefox Add-ons (AMO):** [Install Slashtype on Firefox](https://addons.mozilla.org/addon/slashtype-text-expander/)
+- **Thunderbird Add-ons:** [Slashtype for Thunderbird](https://addons.thunderbird.net/thunderbird/addon/slashtype/)
 - **macOS Native App (works inside Chrome, Arc, Brave, Safari, Terminal, VS Code & Slack — no Chrome extension needed):**
   - [Download notarized Mac app (.dmg)](https://slashtype.co/download/Slashtype.dmg?utm_source=github)
   - [Compare Setapp (3 Macs) and direct (5 Macs)](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions)
@@ -20,7 +21,7 @@ It speaks 29 languages (`src/_locales`), right to left in Arabic and Hebrew, and
 
 The same snippets while you write an email in Thunderbird 140 or later, on Windows, Mac and Linux. Free for 20 snippets without an account.
 
-- **Install:** download [Slashtype-for-Thunderbird.xpi](https://slashtype.co/download/Slashtype-for-Thunderbird.xpi?utm_source=github), then in Thunderbird open **Add-ons and Themes**, choose the gear, **Install Add-on From File**. More on [slashtype.co/thunderbird](https://slashtype.co/thunderbird?utm_source=github).
+- **Install:** in Thunderbird open **Add-ons and Themes**, search for **Slashtype** and add it. Its page: [Thunderbird Add-ons](https://addons.thunderbird.net/thunderbird/addon/slashtype/). More on [slashtype.co/thunderbird](https://slashtype.co/thunderbird?utm_source=github).
 - **Source:** the folder `thunderbird/` holds every file of that add-on as it ships: plain JavaScript, no bundler, no library. It shares `rules.js`, `content.js` and the windows with the browser extension in `src/`.
 - It works only in the message you are writing. Mail you read is never touched, except to save a text you selected and right-clicked.
 
