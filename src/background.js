@@ -32,7 +32,7 @@
  * in the person's own browser (openPage).
  */
 const SITE = "https://slashtype.co";
-const STORE = "chrome-web-store";
+const STORE = "__STORE__";
 const SYNC_MINUTES = 30;
 const MENU = "slashtype-save";
 const RATE_AFTER = 20;
