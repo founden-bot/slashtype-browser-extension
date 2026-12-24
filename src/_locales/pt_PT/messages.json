@@ -18,7 +18,7 @@
     "message": "Conclua no separador que se abriu"
   },
   "pairingLead": {
-    "message": "Confirme que o código nesse separador é igual a este e clique em \"Connect\"."
+    "message": "Escreva este código nesse separador e clique em \"Connect\"."
   },
   "pairingOpen": {
     "message": "Abrir novamente"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Também pode usar variáveis: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Coloque o que muda entre parênteses retos, como [nome]: fica selecionado para escrever por cima e Tab passa ao seguinte."
+  },
   "addSave": {
     "message": "Guardar modelo"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Modelos sem limite com a biblioteca Personal"
+  },
+  "todayCount": {
+    "message": "Modelos hoje: $1. Caracteres escritos por si pelo Slashtype: $2."
   },
   "rateAsk": {
     "message": "O Slashtype está a poupar-lhe tempo a escrever? Uma avaliação ajuda outras pessoas a encontrá-lo."

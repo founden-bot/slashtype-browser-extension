@@ -2,6 +2,8 @@
 
 [Slashtype](https://slashtype.co/browser-extension?utm_source=github) turns a short `/keyword` into your full text in any text box on the web: web mail, help desks, CRMs, chat, forms. `{date}`, `{time}`, `{clipboard}`, `{cursor}` and `{uuid}` fill themselves in.
 
+**Snippets with blanks (from 1.7.0):** write what changes each time in square brackets, like `Dear [name], see you on [day].` When the snippet goes in, the first one is selected: type over it, and Tab goes to the next. After the last one, Tab puts the cursor at the end of the snippet.
+
 From version 1.3.0 it works the moment you add it, without an account: up to 20 snippets stay in your browser and nothing is sent. Type two characters of a keyword and the matching snippets appear by the cursor. Connect a free Slashtype library when you want the same snippets in your other browsers and in every app on your Mac or Windows PC.
 
 It speaks 29 languages (`src/_locales`), right to left in Arabic and Hebrew, and works with input methods such as those for Korean, Japanese and Chinese. A wording that is off in your language? A correction to its `messages.json` is welcome.
@@ -38,6 +40,8 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 ## Privacy & Permissions
 
 - Reads at most 128 characters just before your cursor, inside the browser and only to see whether they hold one of your keywords, and compares them with the snippets in the browser's own extension storage.
+- After it put in a snippet with blanks, it looks for the next blank in that same box when you press Tab, until the last one is filled in. What you type there is neither kept nor sent.
+- The toolbar window shows how much it typed for you today: counted in your browser, never sent.
 - Never reads password or email fields, never stores or sends what you type, and answers only real key presses, so a web page cannot trigger a snippet by itself.
 - Without a library it sends nothing. Connected to one, it talks only to `slashtype.co` over HTTPS with a key that can read and add snippets, which you can turn off anytime.
 - Full security model: [slashtype.co/security](https://slashtype.co/security?utm_source=github)

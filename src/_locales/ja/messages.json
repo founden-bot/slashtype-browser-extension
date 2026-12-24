@@ -18,7 +18,7 @@
     "message": "開いたタブで接続を完了してください"
   },
   "pairingLead": {
-    "message": "タブに表示されたコードが下のコードと同じことを確認して、「Connect」を押してください。"
+    "message": "下のコードをタブの画面に入力して、「Connect」を押してください。"
   },
   "pairingOpen": {
     "message": "もう一度開く"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "{cursor}、{date}、{clipboard} も使えます。"
   },
+  "addBlanks": {
+    "message": "変わる部分は [名前] のように角かっこで囲みます。選択された状態で入るのでそのまま入力し、Tabで次へ進みます。"
+  },
   "addSave": {
     "message": "定型文を保存"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Personalライブラリで定型文を無制限に"
+  },
+  "todayCount": {
+    "message": "今日の定型文: $1件。代わりに入力した文字: $2字。"
   },
   "rateAsk": {
     "message": "Slashtypeで入力の手間は減りましたか？評価をいただけると、ほかの方にも見つけてもらいやすくなります。"

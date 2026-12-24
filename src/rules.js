@@ -13,6 +13,9 @@
  * Placeholders: {clipboard}, {cursor}, {date}, {time}, {datetime}, {day}, {uuid}, with Raycast's attributes
  * ({date format="yyyy-MM-dd" offset="+3d"}) or Alfred's spelling ({date:short}, {date +1w:dd.MM.yy}). Anything else in
  * braces types as written.
+ *
+ * Blanks (from 1.7.0; the Mac app from 0.3.19): words in square brackets stand for something to fill in ("[situation]",
+ * "[first name]"). The first is selected once the snippet is in, and Tab goes to the next.
  */
 (function (root) {
   "use strict";
@@ -268,19 +271,53 @@
     return new Intl.DateTimeFormat(locale, options).format(moment);
   }
 
+  // The same pattern as the Mac app's (mac/Sources/Placeholders.swift, blanks): a bracket that starts with a letter (or
+  // a number in words, "[2 to 3]"), on one line, not part of a word ("client[s]"), a link, a list index or code. Scripts
+  // that put words together without a space ("お客様[名前]", "ל[שם]") may have one right after a letter.
+  const BLANK = /(?<![\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}_\])!\\[$])\[(?=\p{L}|\d[^[\]\n]* [^[\]\n]*\p{L}|\d[^[\]\n]*\p{L}[^[\]\n]* )([^[\]\n"`{}<>=\\|]{2,60})\](?![([]|: ?https?:)/gu;
+
+  /** The blanks of a snippet's text, in order: { start, end }. A label in capitals that opens a line ("[URGENT] ...") is
+   *  part of the text, and so is "[sic]". */
+  function blanks(text) {
+    if (!text || !text.includes("[")) return [];
+    const found = [];
+    for (const m of text.matchAll(BLANK)) {
+      const opensLine = m.index === 0 || text[m.index - 1] === "\n";
+      if (m[1] === "sic" || (opensLine && m[1] === m[1].toUpperCase() && m[1] !== m[1].toLowerCase())) continue;
+      found.push({ start: m.index, end: m.index + m[0].length });
+    }
+    return found;
+  }
+
+  /** The person's own day, as "2026-12-24". */
+  const dayOf = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+  /** The characters a snippet (as `fill` answers it) typed for the person: its text without the blanks they fill in,
+   *  less the keyword. */
+  function typedFor({ text, blanks: open = [] }, keyword = "") {
+    return Math.max(0, graphemes(text) - open.reduce((n, b) => n + graphemes(text.slice(b.start, b.end)), 0) - graphemes(keyword));
+  }
+
   /**
    * The snippet's text with its placeholders filled. `cursorAt` is where the first {cursor} leaves the cursor (an index
-   * into `text`), or -1 when it has none.
+   * into `text`), or -1 when it has none. `blanks` are the places to fill in, in order ({ start, end } in `text`): only
+   * those the snippet itself was written with, never brackets that came out of the clipboard.
    */
   function fill(text, { now = new Date(), clipboard = "", locale } = {}) {
-    if (!text || !text.includes("{")) return { text: text || "", cursorAt: -1 };
+    if (!text) return { text: "", cursorAt: -1, blanks: [] };
     let out = "";
     let last = 0;
     let cursorAt = -1;
+    const written = blanks(text);
+    const found = [];
+    const take = (until) => {
+      for (const b of written) if (b.start >= last && b.end <= until) found.push({ start: out.length + b.start - last, end: out.length + b.end - last });
+      out += text.slice(last, until);
+    };
     for (const m of text.matchAll(TOKEN)) {
       const value = valueOf(m, now, clipboard, locale);
       if (value === null) continue;
-      out += text.slice(last, m.index);
+      take(m.index);
       if (value === CURSOR) {
         if (cursorAt < 0) cursorAt = out.length;
       } else {
@@ -288,8 +325,8 @@
       }
       last = m.index + m[0].length;
     }
-    out += text.slice(last);
-    return { text: out, cursorAt };
+    take(text.length);
+    return { text: out, cursorAt, blanks: found };
   }
 
   /** How many characters a person sees in `text` (so the cursor moves back by what they see). */
@@ -299,5 +336,5 @@
     return Array.from(text).length;
   }
 
-  root.SlashtypeRules = { startsAfter, ends, index, mayExpand, match, offers, needsClipboard, fill, formatPattern, graphemes };
+  root.SlashtypeRules = { startsAfter, ends, index, mayExpand, match, offers, needsClipboard, fill, blanks, typedFor, dayOf, formatPattern, graphemes };
 })(typeof globalThis !== "undefined" ? globalThis : this);

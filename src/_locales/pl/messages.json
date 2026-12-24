@@ -18,7 +18,7 @@
     "message": "Dokończ w karcie, która się otworzyła"
   },
   "pairingLead": {
-    "message": "Sprawdź, czy kod w tamtej karcie jest taki sam jak ten, i kliknij „Connect”."
+    "message": "Wpisz ten kod w tamtej karcie i kliknij „Connect”."
   },
   "pairingOpen": {
     "message": "Otwórz ponownie"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Działają też zmienne: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "To, co się zmienia, wpisz w nawiasach kwadratowych, np. [imię]: zaznaczy się do wpisania, a Tab przejdzie do następnego."
+  },
   "addSave": {
     "message": "Zapisz szablon"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Szablony bez limitu w bibliotece Personal"
+  },
+  "todayCount": {
+    "message": "Szablony dzisiaj: $1. Znaki wpisane za Ciebie: $2."
   },
   "rateAsk": {
     "message": "Slashtype oszczędza Ci pisania? Twoja ocena pomoże innym go znaleźć."

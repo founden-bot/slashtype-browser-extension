@@ -80,6 +80,16 @@
     );
   }
 
+  /** What Slashtype typed for the person in this browser today, counted here and sent nowhere (content.js). */
+  function renderToday() {
+    const today = current?.today?.day === R.dayOf(new Date()) ? current.today : null;
+    const line = $("today");
+    line.hidden = !today;
+    if (!today) return;
+    const number = new Intl.NumberFormat(document.documentElement.lang);
+    line.textContent = t("todayCount", number.format(today.snippets), number.format(today.characters));
+  }
+
   /** After real use, one line asking for a rating in the store this copy came from, offering nothing for it; either
    *  link ends it for good on this device. */
   function renderRate() {
@@ -306,6 +316,7 @@
       $("synced").textContent = status.problem === "offline" ? t("syncFailed") : status.syncedAt ? ago(status.syncedAt) : t("notSynced");
       $("edit").href = utm("/app");
       renderList();
+      renderToday();
       renderRate();
       if (adding) return;
       if (status.draft || openedToAdd) openAdd(status.draft ?? "");

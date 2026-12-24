@@ -18,7 +18,7 @@
     "message": "Selesaikan di tab yang terbuka"
   },
   "pairingLead": {
-    "message": "Pastikan kode di sana sama dengan kode ini, lalu klik \"Connect\"."
+    "message": "Ketik kode ini di sana, lalu klik \"Connect\"."
   },
   "pairingOpen": {
     "message": "Buka lagi"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Bisa juga memakai variabel: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Taruh bagian yang berubah dalam kurung siku, misalnya [nama]: bagian itu terpilih untuk Anda ganti, dan Tab pindah ke berikutnya."
+  },
   "addSave": {
     "message": "Simpan template"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Dapatkan template tanpa batas dengan pustaka Personal"
+  },
+  "todayCount": {
+    "message": "Template hari ini: $1. Karakter yang diketik untuk Anda: $2."
   },
   "rateAsk": {
     "message": "Apakah Slashtype menghemat waktu mengetik Anda? Rating Anda membantu orang lain menemukannya."

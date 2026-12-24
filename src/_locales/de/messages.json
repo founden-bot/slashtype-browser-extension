@@ -18,7 +18,7 @@
     "message": "Im geöffneten Tab abschließen"
   },
   "pairingLead": {
-    "message": "Prüfe, ob der Code dort mit diesem übereinstimmt, und klicke dann auf „Connect“."
+    "message": "Gib diesen Code dort ein und klicke dann auf „Connect“."
   },
   "pairingOpen": {
     "message": "Erneut öffnen"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Platzhalter funktionieren auch: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Was sich ändert, steht in eckigen Klammern, etwa [Name]: Es ist markiert und du tippst darüber, Tab springt zum nächsten."
+  },
   "addSave": {
     "message": "Baustein speichern"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Unbegrenzte Textbausteine mit der Personal-Bibliothek"
+  },
+  "todayCount": {
+    "message": "Textbausteine heute: $1. Für dich getippte Zeichen: $2."
   },
   "rateAsk": {
     "message": "Spart dir Slashtype Tipparbeit? Eine Bewertung hilft anderen, es zu finden."

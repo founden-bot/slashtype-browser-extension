@@ -37,6 +37,7 @@
     <ul id="results" role="listbox" aria-label="Snippets" data-i18n-aria-label="snippetsList"></ul>
     <div id="empty" hidden></div>
     <p id="copied" class="note" role="status" hidden></p>
+    <p id="today" class="plan" hidden></p>
     <p id="plan" class="plan" hidden></p>
     <p id="rate" class="plan" hidden></p>
     <label class="toggle">
@@ -68,6 +69,7 @@
       <input id="add-name" dir="auto" autocomplete="off" placeholder="Email sign-off" data-i18n-placeholder="addNameExample" maxlength="200">
       <label for="add-text" data-i18n="addText">Text</label>
       <textarea id="add-text" dir="auto" rows="6" placeholder="Best,&#10;Alex" data-i18n-placeholder="addTextExample"></textarea>
+      <p class="small" data-i18n="addBlanks">Put what changes in square brackets, like [name]: it is selected for you to type over, and Tab goes to the next.</p>
       <p class="small" data-i18n="addPlaceholders">Placeholders work too: {cursor}, {date}, {clipboard}.</p>
       <p id="add-problem" class="problem" role="alert" hidden></p>
       <div class="row">

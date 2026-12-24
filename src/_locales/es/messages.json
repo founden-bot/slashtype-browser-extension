@@ -18,7 +18,7 @@
     "message": "Termina en la pestaña que se abrió"
   },
   "pairingLead": {
-    "message": "Comprueba que el código de allí coincide con este y pulsa «Connect»."
+    "message": "Escribe allí este código y pulsa «Connect»."
   },
   "pairingOpen": {
     "message": "Abrirla de nuevo"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "También funcionan las variables: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Pon lo que cambia entre corchetes, como [nombre]: queda seleccionado para que escribas encima, y Tab pasa al siguiente."
+  },
   "addSave": {
     "message": "Guardar fragmento"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Fragmentos ilimitados con la biblioteca Personal"
+  },
+  "todayCount": {
+    "message": "Fragmentos hoy: $1. Caracteres escritos por ti: $2."
   },
   "rateAsk": {
     "message": "¿Slashtype te ahorra escribir? Una valoración ayuda a otras personas a encontrarlo."

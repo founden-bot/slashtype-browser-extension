@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Placeholders work too: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Put what changes in square brackets, like [name]: it is selected for you to type over, and Tab goes to the next."
+  },
   "addSave": {
     "message": "Save snippet"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Get unlimited snippets with the Personal library"
+  },
+  "todayCount": {
+    "message": "Snippets today: $1. Characters typed for you: $2."
   },
   "rateAsk": {
     "message": "Is Slashtype saving you typing? A rating helps other people find it."
@@ -256,5 +262,8 @@
   },
   "welcomeConnect": {
     "message": "Already use Slashtype, or want these snippets on your other devices?"
+  },
+  "locale": {
+    "message": "en"
   }
 }

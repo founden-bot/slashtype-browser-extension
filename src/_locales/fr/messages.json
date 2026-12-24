@@ -18,7 +18,7 @@
     "message": "Terminez dans l'onglet ouvert"
   },
   "pairingLead": {
-    "message": "Vérifiez que le code affiché là-bas correspond à celui-ci, puis cliquez sur « Connect »."
+    "message": "Saisissez ce code là-bas, puis cliquez sur « Connect »."
   },
   "pairingOpen": {
     "message": "Le rouvrir"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Les variables fonctionnent aussi : {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Mettez ce qui change entre crochets, comme [nom] : il est sélectionné, vous tapez par-dessus, et Tab passe au suivant."
+  },
   "addSave": {
     "message": "Enregistrer l'extrait"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Extraits illimités avec la bibliothèque Personal"
+  },
+  "todayCount": {
+    "message": "Extraits aujourd'hui : $1. Caractères tapés pour vous : $2."
   },
   "rateAsk": {
     "message": "Slashtype vous fait gagner du temps ? Une note aide d'autres personnes à le trouver."

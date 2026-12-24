@@ -32,7 +32,7 @@
  * in the person's own browser (openPage).
  */
 const SITE = "https://slashtype.co";
-const STORE = "__STORE__";
+const STORE = "chrome-web-store";
 const SYNC_MINUTES = 30;
 const MENU = "slashtype-save";
 const RATE_AFTER = 20;
@@ -371,7 +371,7 @@ async function disconnect() {
 }
 
 async function status() {
-  const s = await api.storage.local.get(["key", "pairing", "library", "syncedAt", "problem", "expand", "offer", "plan", "draft", "used", "rated", "own"]);
+  const s = await api.storage.local.get(["key", "pairing", "library", "syncedAt", "problem", "expand", "offer", "plan", "draft", "used", "rated", "own", "today"]);
   return {
     connected: Boolean(s.key),
     pairing: s.pairing ? { code: s.pairing.code, url: s.pairing.url, startedAt: s.pairing.startedAt } : null,
@@ -385,6 +385,8 @@ async function status() {
     plan: s.plan ?? null,
     draft: s.draft && Date.now() - s.draft.at < 10 * 60 * 1000 ? s.draft.text : null,
     rate: !s.rated && (Number(s.used) || 0) >= RATE_AFTER ? RATE_AT[STORE] ?? null : null,
+    // What it typed on the last day it was used (counted in content.js): the toolbar window shows it on that day.
+    today: s.today ?? null,
     store: STORE,
     site: SITE,
   };

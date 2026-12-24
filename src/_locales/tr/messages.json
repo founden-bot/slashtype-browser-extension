@@ -18,7 +18,7 @@
     "message": "Açılan sekmede tamamlayın"
   },
   "pairingLead": {
-    "message": "Oradaki kodun bununla aynı olduğunu kontrol edin, ardından “Connect” düğmesine basın."
+    "message": "Bu kodu oraya yazın, ardından “Connect” düğmesine basın."
   },
   "pairingOpen": {
     "message": "Yeniden aç"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Yer tutucular da çalışır: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Değişen kısmı köşeli ayraç içine yazın, örneğin [ad]: üzerine yazmanız için seçilir, Tab sonrakine geçer."
+  },
   "addSave": {
     "message": "Hazır metni kaydet"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Personal kitaplığıyla sınırsız hazır metin"
+  },
+  "todayCount": {
+    "message": "Bugünkü hazır metinler: $1. Sizin yerinize yazılan karakterler: $2."
   },
   "rateAsk": {
     "message": "Slashtype daha az yazmanızı sağlıyor mu? Puanınız, başkalarının onu bulmasına yardımcı olur."

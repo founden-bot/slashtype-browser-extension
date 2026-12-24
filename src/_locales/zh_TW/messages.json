@@ -18,7 +18,7 @@
     "message": "請到剛開啟的分頁完成連接"
   },
   "pairingLead": {
-    "message": "確認分頁上的代碼和下方一樣，再按「Connect」。"
+    "message": "在分頁上輸入下方的代碼，再按「Connect」。"
   },
   "pairingOpen": {
     "message": "再開一次"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "也可以加入 {cursor}、{date}、{clipboard}。"
   },
+  "addBlanks": {
+    "message": "會變的內容放在方括號裡，例如 [姓名]：它會被選取，直接輸入即可，按 Tab 跳到下一處。"
+  },
   "addSave": {
     "message": "儲存常用文字"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "改用 Personal 文字庫，則數無上限"
+  },
+  "todayCount": {
+    "message": "今天用了 $1 次常用文字，替你輸入了 $2 個字元。"
   },
   "rateAsk": {
     "message": "Slashtype 有幫你少打一些字嗎？留個評分，讓更多人找到它。"

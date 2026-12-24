@@ -9,6 +9,10 @@
  * takes one, Tab takes the first, Escape closes it, and typing on works as if it were not there. It stays away while the
  * page shows a list of its own for the same field, and the toolbar window turns it off.
  *
+ * A snippet with blanks ("[situation]") comes with the first one selected, and Tab goes to the next (from 1.7.0): the
+ * person fills it in right in the page's field, and what they type there is neither kept nor sent. Only while blanks are
+ * left does this look for them in that field.
+ *
  * Only what a person types counts (pressedAt): a page that writes a keyword into a field by itself, to see what it turns
  * into, gets nothing.
  *
@@ -93,12 +97,23 @@
     return el;
   }
 
+  /** Whether what is typed goes into this field. In a mail it always does: the whole document is the editor. */
+  const isIn = (field) => inMail || deepActive() === field.el;
+
   const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
   /** One more snippet put in, counted in this extension's storage on this device and never sent: after real use the
-   *  toolbar window asks once for a rating (background.js, RATE_AFTER). */
-  function counted() {
-    api.storage.local.get("used").then((s) => api.storage.local.set({ used: (Number(s.used) || 0) + 1 })).catch(() => {});
+   *  toolbar window asks once for a rating (background.js, RATE_AFTER), and `today` is what it shows the person of the
+   *  day: how many snippets, and how many characters they did not have to type. */
+  function counted(value, keyword = "") {
+    api.storage.local.get(["used", "today"]).then((s) => {
+      const day = R.dayOf(new Date());
+      const today = s.today?.day === day ? s.today : { day, snippets: 0, characters: 0 };
+      return api.storage.local.set({
+        used: (Number(s.used) || 0) + 1,
+        today: { day, snippets: today.snippets + 1, characters: today.characters + R.typedFor(value, keyword) },
+      });
+    }).catch(() => {});
   }
 
   async function readClipboard() {
@@ -160,8 +175,112 @@
       const head = value.text.slice(0, value.cursorAt);
       caretAt = start + (el.tagName === "INPUT" ? head.replace(/[\r\n]/g, "") : head).length;
     }
-    el.setSelectionRange(caretAt, caretAt);
-    counted();
+    if (!fillIn({ kind: "value", el }, value, start)) el.setSelectionRange(caretAt, caretAt);
+    counted(value, typed);
+  }
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // Blanks
+  // ---------------------------------------------------------------------------------------------------------------
+
+  /** The snippet whose blanks are being filled in: { field, blanks: their texts, tail: what follows the last one, end:
+   *  how much of that the caret passes when they are done }, or null. */
+  let filling = null;
+
+  function stopFilling() {
+    filling = null;
+  }
+
+  /** After a snippet went in: selects its first blank. Answers whether it has one that was found. In a rich editor
+   *  `start` is not known; the snippet is the text before the caret. */
+  function fillIn(field, value, start = null) {
+    filling = null;
+    // A one-line field drops the snippet's line breaks.
+    const oneLine = field.el.tagName === "INPUT";
+    const flat = (part) => (oneLine ? part.replace(/[\r\n]/g, "") : part);
+    const text = flat(value.text);
+    const found = value.blanks.map((b) => ({ start: flat(value.text.slice(0, b.start)).length, end: flat(value.text.slice(0, b.end)).length }));
+    if (!found.length || field.kind === "docs") return false;
+    const last = found[found.length - 1].end;
+    const cursor = text === value.text && value.cursorAt >= last ? value.cursorAt - last : text.length - last;
+    const next = { field, blanks: found.map((b) => text.slice(b.start, b.end)), tail: text.slice(last), end: cursor };
+    if (field.kind === "value") field.el.setSelectionRange(start + found[0].start, start + found[0].end);
+    else if (!selectFirstInRich(field.el, next.blanks)) return false;
+    filling = next;
+    return true;
+  }
+
+  /** The text nodes of a rich editor as one text, and where the selection stands in it. */
+  function textIn(host) {
+    const sel = selectionIn(host);
+    if (!sel) return null;
+    const nodes = [];
+    let text = "";
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      nodes.push({ node: walker.currentNode, at: text.length });
+      text += walker.currentNode.data;
+    }
+    const range = sel.getRangeAt(0);
+    const offsetOf = (container, offset) => {
+      if (!host.contains(container)) return -1;
+      if (container.nodeType === Node.TEXT_NODE) return (nodes.find((n) => n.node === container)?.at ?? -1) + offset;
+      const until = document.createRange();
+      until.setStart(host, 0);
+      until.setEnd(container, offset);
+      return nodes.filter((n) => until.comparePoint(n.node, 0) <= 0).reduce((sum, n) => sum + n.node.data.length, 0);
+    };
+    return { sel, nodes, text, start: offsetOf(range.startContainer, range.startOffset), end: offsetOf(range.endContainer, range.endOffset) };
+  }
+
+  function selectInRich({ sel, nodes }, from, to) {
+    const at = (offset, ending) => {
+      const n = nodes.findLast((x) => (ending ? x.at < offset : x.at <= offset) && x.at + x.node.data.length >= offset) ?? nodes[0];
+      return [n.node, offset - n.at];
+    };
+    const range = document.createRange();
+    range.setStart(...at(from, false));
+    range.setEnd(...at(to, true));
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  /** The first blank of the snippet that ends at the caret: of the texts like it, as many back as the snippet has. */
+  function selectFirstInRich(host, blanks) {
+    const all = textIn(host);
+    if (!all || all.end < 0) return false;
+    let at = all.end;
+    for (let left = blanks.filter((b) => b === blanks[0]).length; left > 0; left--) {
+      at = all.text.slice(0, at).lastIndexOf(blanks[0]);
+      if (at < 0) return false;
+    }
+    selectInRich(all, at, at + blanks[0].length);
+    return true;
+  }
+
+  /** Tab while blanks are left: selects the next one after the caret, or after the last one puts the caret where the
+   *  snippet ends. Answers whether it did, so that Tab does what the page makes of it when there is nothing left to do. */
+  function nextBlank() {
+    const { field, blanks, tail, end } = filling;
+    if (!field.el.isConnected || !isIn(field)) return stopFilling(), false;
+    const all = field.kind === "value" ? { text: field.el.value, end: field.el.selectionEnd } : textIn(field.el);
+    if (!all || all.end == null || all.end < 0) return stopFilling(), false;
+    const select = (from, to) => (field.kind === "value" ? field.el.setSelectionRange(from, to) : selectInRich(all, from, to));
+    let next = null;
+    for (const blank of new Set(blanks)) {
+      const at = all.text.indexOf(blank, all.end);
+      if (at >= 0 && (!next || at < next.at)) next = { at, blank };
+    }
+    if (next) {
+      select(next.at, next.at + next.blank.length);
+      return true;
+    }
+    stopFilling();
+    const plain = field.kind === "value" ? tail : tail.replace(/\n/g, "");
+    if (!plain.trim() || !all.text.startsWith(plain, all.end)) return false;
+    const to = all.end + (field.kind === "value" ? end : tail.slice(0, end).replace(/\n/g, "").length);
+    select(to, to);
+    return true;
   }
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -294,9 +413,20 @@
     if (inMail && !node.data.slice(0, start).trim() && !node.data.slice(end).trim()) removeSelected();
     if (!await insertRich(host, value.text)) return;
     await tick();
-    if (value.cursorAt >= 0) moveCaret(host, "backward", R.graphemes(value.text.slice(value.cursorAt)));
+    if (await fillInRich(host, value)) after = "";
+    else if (value.cursorAt >= 0) moveCaret(host, "backward", R.graphemes(value.text.slice(value.cursorAt)));
     else if (after) moveCaret(host, "forward", 1);
-    counted();
+    counted(value, typed);
+  }
+
+  /** fillIn() in a rich editor, which may draw what it took a moment later. */
+  async function fillInRich(host, value) {
+    if (!value.blanks.length) return false;
+    for (let tries = 0; tries < 3; tries++) {
+      await drawn();
+      if (fillIn({ kind: "rich", el: host }, value)) return true;
+    }
+    return false;
   }
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -347,7 +477,7 @@
       for (let i = 0; i < step; i++) pressInDocs(el, "ArrowRight", 39);
       remember(text + behind);
     }
-    counted();
+    counted({ text });
   }
 
   /** Puts the snippet in place of its keyword, characters [start, end) since the caret was last put somewhere. What was
@@ -645,8 +775,18 @@
     if (!event.isTrusted) return;
     pressedAt = performance.now();
     if (inDocs && !(shown && (event.key === "Tab" || event.key === "Escape"))) keyInDocs(event);
-    if (!shown || event.isComposing) return;
+    if (event.isComposing) return;
     const plain = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+    // A blank is selected or being filled in: Tab goes to the next, Escape leaves the rest as they are (and closes
+    // nothing on the page: an unsaved note may stand in a window that Escape closes).
+    if (!shown && filling && plain && (event.key === "Tab" || event.key === "Escape")) {
+      if (event.key === "Escape" ? !isIn(filling.field) : !nextBlank()) return stopFilling();
+      if (event.key === "Escape") stopFilling();
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    if (!shown) return;
     if (plain && (event.key === "Tab" || event.key === "Escape")) {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -678,7 +818,11 @@
     view.addEventListener("resize", closeOffers);
     window.addEventListener("blur", forget);
   }
-  document.addEventListener("focusout", closeOffers, true);
+  document.addEventListener("focusout", (event) => {
+    closeOffers();
+    // Another field of the page, not another window (looking something up and coming back goes on with the same note).
+    if (filling && event.relatedTarget) stopFilling();
+  }, true);
   document.addEventListener("mousedown", (event) => {
     if (shown && event.target !== shown.host) closeOffers();
   }, true);
@@ -713,15 +857,15 @@
       const inserted = replaceInValue(el, start, end, value.text);
       const head = value.cursorAt >= 0 ? value.text.slice(0, value.cursorAt) : null;
       const caretAt = start + (head === null ? inserted.length : (el.tagName === "INPUT" ? head.replace(/[\r\n]/g, "") : head).length);
-      el.setSelectionRange(caretAt, caretAt);
+      if (!fillIn(field, value, start)) el.setSelectionRange(caretAt, caretAt);
     } else if (field.kind === "docs") {
       return replaceInDocs(field.el, 0, value.text, value.cursorAt >= 0 ? R.graphemes(value.text.slice(value.cursorAt)) : 0);
     } else {
       if (!await insertRich(field.el, value.text)) return;
       await tick();
-      if (value.cursorAt >= 0) moveCaret(field.el, "backward", R.graphemes(value.text.slice(value.cursorAt)));
+      if (!await fillInRich(field.el, value) && value.cursorAt >= 0) moveCaret(field.el, "backward", R.graphemes(value.text.slice(value.cursorAt)));
     }
-    counted();
+    counted(value);
   }
 
   api.runtime.onMessage.addListener((message, _sender, sendResponse) => {

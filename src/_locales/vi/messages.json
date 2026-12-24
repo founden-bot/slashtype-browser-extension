@@ -18,7 +18,7 @@
     "message": "Hoàn tất ở thẻ vừa mở"
   },
   "pairingLead": {
-    "message": "Kiểm tra xem mã ở đó có giống mã dưới đây không, rồi nhấn “Connect”."
+    "message": "Nhập mã dưới đây vào đó, rồi nhấn “Connect”."
   },
   "pairingOpen": {
     "message": "Mở lại"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Có thể dùng cả {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Đặt phần thay đổi trong ngoặc vuông, ví dụ [tên]: phần đó được chọn sẵn để bạn gõ đè, còn Tab chuyển sang phần tiếp theo."
+  },
   "addSave": {
     "message": "Lưu văn bản mẫu"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Dùng thư viện Personal để không bị giới hạn"
+  },
+  "todayCount": {
+    "message": "Văn bản mẫu hôm nay: $1. Ký tự đã gõ giúp bạn: $2."
   },
   "rateAsk": {
     "message": "Slashtype có giúp bạn đỡ phải gõ không? Đánh giá của bạn giúp người khác tìm thấy tiện ích này."

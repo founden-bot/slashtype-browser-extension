@@ -18,7 +18,7 @@
     "message": "Slutför i fliken som öppnades"
   },
   "pairingLead": {
-    "message": "Kontrollera att koden där är samma som här och klicka sedan på ”Connect”."
+    "message": "Skriv in den här koden där och klicka sedan på ”Connect”."
   },
   "pairingOpen": {
     "message": "Öppna igen"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Platshållare fungerar också: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Sätt det som ändras inom hakparentes, som [namn]: Det markeras så att du kan skriva över det, och Tabb går till nästa."
+  },
   "addSave": {
     "message": "Spara textsnutten"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Få obegränsat med textsnuttar med Personal-biblioteket"
+  },
+  "todayCount": {
+    "message": "Textsnuttar i dag: $1. Tecken skrivna åt dig: $2."
   },
   "rateAsk": {
     "message": "Skriver du mindre tack vare Slashtype? Ett betyg hjälper andra att hitta det."

@@ -18,7 +18,7 @@
     "message": "Finalizează în fila care s-a deschis"
   },
   "pairingLead": {
-    "message": "Verifică dacă acolo apare același cod ca aici, apoi apasă pe „Connect”."
+    "message": "Scrie acolo acest cod, apoi apasă pe „Connect”."
   },
   "pairingOpen": {
     "message": "Deschide din nou"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Poți folosi și variabile: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Pune ce se schimbă între paranteze pătrate, de exemplu [nume]: este selectat ca să scrii peste el, iar Tab trece la următorul."
+  },
   "addSave": {
     "message": "Salvează șablonul"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Șabloane nelimitate cu biblioteca Personal"
+  },
+  "todayCount": {
+    "message": "Șabloane azi: $1. Caractere scrise în locul tău: $2."
   },
   "rateAsk": {
     "message": "Slashtype te ajută să scrii mai puțin? O evaluare îi ajută și pe alții să îl găsească."

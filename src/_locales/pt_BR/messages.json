@@ -18,7 +18,7 @@
     "message": "Conclua na aba que abriu"
   },
   "pairingLead": {
-    "message": "Confira se o código de lá é igual a este e clique em \"Connect\"."
+    "message": "Digite este código lá e clique em \"Connect\"."
   },
   "pairingOpen": {
     "message": "Abrir de novo"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Variáveis também funcionam: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Coloque o que muda entre colchetes, como [nome]: fica selecionado para você digitar por cima, e Tab vai para o próximo."
+  },
   "addSave": {
     "message": "Salvar trecho"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Trechos ilimitados com a biblioteca Personal"
+  },
+  "todayCount": {
+    "message": "Trechos hoje: $1. Caracteres digitados por você pelo Slashtype: $2."
   },
   "rateAsk": {
     "message": "O Slashtype está poupando sua digitação? Uma avaliação ajuda outras pessoas a encontrá-lo."
