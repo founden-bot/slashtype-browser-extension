@@ -14,6 +14,9 @@
  *
  * Password fields, email fields (they have no caret position) and fields that cannot be edited are never read.
  *
+ * Google Docs and Slides draw their text themselves, so there is no field to read (from 1.6.0): there the last characters
+ * typed are remembered in this page, no more than the longest keyword needs, until the caret goes elsewhere.
+ *
  * On a Mac that also runs the Slashtype app, the app catches a keyword's last key before the browser sees it, so the
  * same keyword is never expanded twice.
  */
@@ -38,6 +41,18 @@
    *  saved and sent. So the list of offers carries LIST there, and is gone before the mail is sent (background.js). */
   const inMail = document.URL.startsWith("about:blank?compose");
   const LIST = "data-slashtype-list";
+  /** In Google Docs and Slides this runs in the hidden frame their editors take the keys in; the text and the caret are
+   *  drawn in the page around it, so the list of offers is shown there. */
+  const inDocs = (() => {
+    try {
+      return window.parent !== window && window.parent.location.hostname === "docs.google.com"
+        && Boolean(window.frameElement?.classList.contains("docs-texteventtarget-iframe"));
+    } catch {
+      return false;
+    }
+  })();
+  const view = inDocs ? window.parent : window;
+  const page = view.document;
 
   function useLibrary(library) {
     const snippets = Array.isArray(library?.snippets) ? library.snippets : [];
@@ -68,7 +83,7 @@
       const type = (node.getAttribute("type") || "").toLowerCase();
       return VALUE_TYPES.has(type) && !node.readOnly && !node.disabled ? { kind: "value", el: node } : null;
     }
-    if (node.isContentEditable) return { kind: "rich", el: node };
+    if (node.isContentEditable) return { kind: inDocs ? "docs" : "rich", el: node };
     return null;
   }
 
@@ -159,16 +174,62 @@
     return sel && sel.rangeCount > 0 ? sel : null;
   }
 
-  /** Puts text where the selection is, the way each editor takes it: a paste for several lines (every editor reads a
-   *  paste of plain text as its own lines), typing for one line; plain insertion when the editor takes neither. */
-  function insertRich(host, text) {
+  /** The page's own world in Firefox, which lets a page read nothing of an object an extension made; Chrome needs none. */
+  const theirs = window.wrappedJSObject ?? window;
+  const theirObject = (values) => Object.assign(new theirs.Object(), values);
+
+  /** A paste of plain text, as the page itself would get one. Firefox takes no data with a new event, so it is filled
+   *  afterwards (from 1.6.0: before, an editor that reads a paste itself got an empty one there). */
+  function pasteOf(text) {
+    const paste = new theirs.ClipboardEvent("paste", theirObject({ bubbles: true, cancelable: true, composed: true, clipboardData: new theirs.DataTransfer() }));
+    paste.clipboardData.setData("text/plain", text);
+    return paste;
+  }
+
+  /** Tells an editor what is about to go in, as the browser does when a person types, and answers whether the editor put
+   *  it in itself. Chrome says nothing of what an extension puts in, and editors that keep the text in a model of their
+   *  own (CKEditor, Slate, Lexical) act on nothing else: up to 1.5.0 they lost the snippet or mixed up the text.
+   *  `over`: what is selected on the page is to be replaced, which the editor may not know of yet. */
+  function takenByEditor(host, inputType, data, over = false) {
+    const init = theirObject({ bubbles: true, cancelable: true, composed: true, inputType, data });
+    if (over) {
+      const { startContainer, startOffset, endContainer, endOffset } = selectionIn(host).getRangeAt(0);
+      init.targetRanges = theirs.Array.of(new theirs.StaticRange(theirObject({ startContainer, startOffset, endContainer, endOffset })));
+    }
+    return !host.dispatchEvent(new theirs.InputEvent("beforeinput", init));
+  }
+
+  /** Until the page has drawn what an editor just took (at most 50 ms: a window behind others draws nothing). */
+  const drawn = () => new Promise((resolve) => { requestAnimationFrame(() => setTimeout(resolve, 0)); setTimeout(resolve, 50); });
+
+  /** Puts text where the selection is, the way each editor takes it: its first line announced as typing, for the editors
+   *  that put it in themselves, and what follows as a paste (every editor reads a paste of plain text as its own lines),
+   *  or line by line in one that takes typing but leaves a paste to the browser; plain insertion where the editor takes
+   *  neither. */
+  async function insertRich(host, text) {
     inserting = true;
     try {
-      if (text.includes("\n")) {
-        const data = new DataTransfer();
-        data.setData("text/plain", text);
-        const paste = new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true, composed: true });
-        if (!host.dispatchEvent(paste)) return true;
+      const end = text.indexOf("\n");
+      const line = end < 0 ? text : text.slice(0, end);
+      const hadRange = Boolean(selectionIn(host) && !selectionIn(host).isCollapsed);
+      const taken = Boolean(
+        line && !inMail && selectionIn(host)
+          && (takenByEditor(host, "insertText", line, true) || (hadRange && (!selectionIn(host) || selectionIn(host).isCollapsed))),
+      );
+      if (taken) {
+        if (end < 0) return true;
+        text = text.slice(end);
+        await drawn();
+      }
+      if (end >= 0 && !host.dispatchEvent(pasteOf(text))) return true;
+      if (taken) {
+        const rest = text.split("\n").slice(1);
+        while (rest.length && takenByEditor(host, "insertLineBreak", null)) {
+          const next = rest.shift();
+          if (next) takenByEditor(host, "insertText", next);
+        }
+        if (!rest.length) return true;
+        text = `\n${rest.join("\n")}`;
       }
       if (document.execCommand("insertText", false, text)) return true;
       const sel = selectionIn(host);
@@ -231,15 +292,115 @@
     await tick(); // editors that follow the selection (ProseMirror, Lexical, Slate) read it before the text comes in
     // Thunderbird's editor loses the line break before a keyword that is its line's only text when both change at once.
     if (inMail && !node.data.slice(0, start).trim() && !node.data.slice(end).trim()) removeSelected();
-    if (!insertRich(host, value.text)) return;
+    if (!await insertRich(host, value.text)) return;
     await tick();
     if (value.cursorAt >= 0) moveCaret(host, "backward", R.graphemes(value.text.slice(value.cursorAt)));
     else if (after) moveCaret(host, "forward", 1);
     counted();
   }
 
-  const beforeCaret = (field) => (field.kind === "value" ? beforeCaretInValue(field.el) : beforeCaretInRich(field.el));
-  const putIn = (field, at) => (field.kind === "value" ? putInValue(field.el, at) : putInRich(field.el, at));
+  // ---------------------------------------------------------------------------------------------------------------
+  // Google Docs and Slides
+  // ---------------------------------------------------------------------------------------------------------------
+
+  /** The last characters typed since the caret was last put somewhere, and how many before them were let go. */
+  let recent = "";
+  let gone = 0;
+
+  function forget() {
+    recent = "";
+    gone = 0;
+  }
+
+  /** Remembers what was typed: as much as the longest keyword needs, and what may be typed while a snippet goes in. */
+  function remember(text) {
+    const keep = (idx.longestFirst[0]?.length ?? 0) + 16;
+    recent += text;
+    if (recent.length > keep) {
+      gone += recent.length - keep;
+      recent = recent.slice(-keep);
+    }
+  }
+
+  function pressInDocs(el, key, keyCode, shiftKey = false) {
+    el.dispatchEvent(new KeyboardEvent("keydown", { key, code: key, keyCode, which: keyCode, shiftKey, bubbles: true, cancelable: true, composed: true }));
+  }
+
+  /** Erases `erase` characters before `behind`, puts `text` there as a paste, and leaves the caret at `{cursor}` (`back`
+   *  before the end of `text`) or back behind `behind`. When `behind` ends with a space (e.g. a keyword followed by Space),
+   *  stepping left over `behind` instead of erasing and re-pasting it keeps the space intact, because real Google Docs
+   *  strips trailing spaces from plain-text pastes; `await tick()` before ArrowRight lets Docs commit the paste first. */
+  async function replaceInDocs(el, erase, text, back, behind = "") {
+    const keepBehind = behind.endsWith(" ");
+    const step = keepBehind ? R.graphemes(behind) : 0;
+    const pasteText = keepBehind ? text : text + behind;
+    const toErase = keepBehind ? erase : erase + R.graphemes(behind);
+    const toBack = keepBehind ? back : (back > 0 ? back + R.graphemes(behind) : 0);
+    for (let i = 0; i < step; i++) pressInDocs(el, "ArrowLeft", 37);
+    for (let i = 0; i < toErase; i++) pressInDocs(el, "Backspace", 8);
+    el.dispatchEvent(pasteOf(pasteText));
+    forget();
+    if (toBack > 0 || step > 0) await tick();
+    if (toBack > 0) {
+      for (let i = 0; i < toBack; i++) pressInDocs(el, "ArrowLeft", 37);
+    } else {
+      for (let i = 0; i < step; i++) pressInDocs(el, "ArrowRight", 39);
+      remember(text + behind);
+    }
+    counted();
+  }
+
+  /** Puts the snippet in place of its keyword, characters [start, end) since the caret was last put somewhere. What was
+   *  typed after it meanwhile goes in again behind it (or stays untouched when ending in a trailing space). */
+  async function putInDocs(el, { keyword, start, end, typed = keyword }, trail = "") {
+    const snippet = texts.get(keyword);
+    if (snippet == null) return;
+    const value = await filled(snippet);
+    if (start < gone || recent.slice(start - gone, end - gone) !== typed) return;
+    const behind = recent.slice(end - gone);
+    const back = value.cursorAt >= 0 ? R.graphemes(value.text.slice(value.cursorAt) + trail) : 0;
+    await replaceInDocs(el, R.graphemes(typed), value.text + trail, back, behind);
+  }
+
+  /** A real key press in the hidden frame that types nothing by itself, or moves the caret away from what was typed. */
+  function keyInDocs(event) {
+    const { key } = event;
+    if (["Shift", "Control", "Alt", "AltGraph", "Meta", "CapsLock", "Dead", "Process", "Unidentified"].includes(key) || event.isComposing) return;
+    const shortcut = event.metaKey || (event.ctrlKey && !event.getModifierState("AltGraph"));
+    if (key.length === 1 && !shortcut) return; // the character comes with its keypress
+    if (key === "Backspace" && !shortcut && !event.altKey) {
+      recent = Array.from(recent).slice(0, -1).join("");
+      return;
+    }
+    // Return and Tab end a keyword that waits, and move the caret to a line or a table cell of its own: plain Return
+    // goes into the same paste as the snippet (after tick(), so Docs doesn't drop the paste during keydown).
+    if ((key === "Enter" || key === "Tab") && !shortcut && expanding) {
+      const hit = R.match(idx, `${recent}\n`, gone === 0, composed);
+      const field = hit?.after ? fieldOf(deepActive()) : null;
+      if (field) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeOffers();
+        const { shiftKey, keyCode } = event;
+        const at = { ...hit, start: gone + hit.start, end: gone + hit.end };
+        if (key === "Enter" && !shiftKey) {
+          void tick().then(() => putInDocs(field.el, at, "\n")).then(forget);
+        } else {
+          void tick().then(() => putInDocs(field.el, at)).then(() => {
+            forget();
+            pressInDocs(field.el, key, keyCode, shiftKey);
+          });
+        }
+        return;
+      }
+    }
+    forget();
+  }
+
+  const beforeCaret = (field) => (field.kind === "value" ? beforeCaretInValue(field.el)
+    : field.kind === "docs" ? { text: recent, from: gone } : beforeCaretInRich(field.el));
+  const putIn = (field, at) => (field.kind === "value" ? putInValue(field.el, at)
+    : field.kind === "docs" ? putInDocs(field.el, at) : putInRich(field.el, at));
 
   // ---------------------------------------------------------------------------------------------------------------
   // The list of snippets a keyword being typed may become
@@ -265,8 +426,13 @@
     "borderRightStyle", "paddingTop", "paddingLeft", "paddingRight", "fontFamily", "fontSize", "fontWeight", "fontStyle",
     "fontStretch", "letterSpacing", "wordSpacing", "lineHeight", "textTransform", "textIndent", "tabSize", "direction", "textAlign"];
 
-  /** Where the keyword being typed stands on the screen. An input does not say it, so its text is laid out once more. */
+  /** Where the keyword being typed stands on the screen, or null. An input does not say it, so its text is laid out once
+   *  more; Google Docs draws the person's own caret as an element of the page. */
   function placeOf(field, at, root) {
+    if (field.kind === "docs") {
+      const r = page.getElementById("kix-current-user-cursor-caret")?.getBoundingClientRect();
+      return r?.height ? { left: r.left, top: r.top, bottom: r.bottom } : null;
+    }
     if (field.kind === "rich") {
       const range = document.createRange();
       range.setStart(at.node, at.start);
@@ -311,7 +477,7 @@
   /** Every style is set on the elements themselves, inside a closed shadow root: a page's own styles and its content
    *  security policy leave it as it is. */
   function showOffers(field, found, at) {
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = !inDocs && matchMedia("(prefers-color-scheme: dark)").matches; // Docs' paper is white either way
     const c = dark ? { paper: "#1C1917", ink: "#F2EFE9", muted: "#A59D93", line: "#3A3531", key: "#F0795F", first: "#2A2522" }
       : { paper: "#FFFFFF", ink: "#1C1917", muted: "#6B645C", line: "#E2DDD3", key: "#BE301A", first: "#F7F5F0" };
     closeOffers();
@@ -319,8 +485,9 @@
     if (inMail) host.setAttribute(LIST, "");
     Object.assign(host.style, { position: "fixed", left: "0", top: "0", zIndex: "2147483647", display: "block" });
     const root = host.attachShadow({ mode: "closed" });
-    (field.el.closest("dialog[open]") ?? document.fullscreenElement ?? document.documentElement).append(host);
+    ((inDocs ? null : field.el.closest("dialog[open]")) ?? page.fullscreenElement ?? page.documentElement).append(host);
     const place = placeOf(field, at, root);
+    if (!place) return host.remove();
     const list = node("div", {
       boxSizing: "border-box", width: "320px", maxWidth: "calc(100vw - 16px)", padding: "4px", background: c.paper, color: c.ink,
       border: `1px solid ${c.line}`, borderRadius: "8px", boxShadow: "0 8px 24px rgba(28,25,23,.18)", font: '13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif',
@@ -355,8 +522,8 @@
     }
     root.append(list);
     const size = list.getBoundingClientRect();
-    const below = place.bottom + 6 + size.height <= innerHeight || place.top - 6 - size.height < 0;
-    const want = { left: Math.max(8, Math.min(place.left, innerWidth - size.width - 8)), top: below ? place.bottom + 6 : place.top - 6 - size.height };
+    const below = place.bottom + 6 + size.height <= view.innerHeight || place.top - 6 - size.height < 0;
+    const want = { left: Math.max(8, Math.min(place.left, view.innerWidth - size.width - 8)), top: below ? place.bottom + 6 : place.top - 6 - size.height };
     // Inside a dialog that is moved by a transform, "fixed" counts from the dialog: what the browser made of 0, 0 is taken off.
     host.style.left = `${want.left - size.left}px`;
     host.style.top = `${want.top - size.top}px`;
@@ -389,9 +556,9 @@
   let composed = false;
 
   /** After a key: a keyword that is complete becomes its snippet; one still being typed is offered what it may become. */
-  async function look(field, typed, complete, late = false) {
+  async function look(field, typed, complete, late = false, waitDraw = false) {
     const turn = ++looks;
-    await tick();
+    await (waitDraw ? drawn() : tick());
     const before = beforeCaret(field);
     if (!before) return closeOffers();
     if (complete && before.text.endsWith(typed)) {
@@ -405,7 +572,7 @@
     }
     if (turn !== looks || !begun) return;
     const found = offering && !pageHasList(field.el) ? R.offers(idx, before.text, before.from === 0) : null;
-    if (!found) {
+    if (!found || (inDocs && found.typed[0] === "@")) { // Google Docs opens a list of its own for "@"
       closeOffers();
       begun = idx.firstSigns.has(typed);
       return;
@@ -414,23 +581,51 @@
     showOffers(field, found, { node: before.node, start: end - found.typed.length, end, typed: found.typed });
   }
 
-  function typedInto(event, typed, late) {
-    const complete = typed !== "" && R.mayExpand(idx, typed);
+  function typedInto(event, typed, late, { target = null, waitDraw = false } = {}) {
+    const complete = !inDocs && typed !== "" && R.mayExpand(idx, typed);
     if (offering && idx.firstSigns.has(typed)) begun = true;
     if (!complete && !begun) return;
-    const target = typeof event.composedPath === "function" ? event.composedPath()[0] : event.target;
-    const field = fieldOf(target) ?? fieldOf(deepActive());
-    if (field) void look(field, typed, complete, late);
+    const node = target ?? (typeof event.composedPath === "function" ? event.composedPath()[0] : event.target);
+    const field = fieldOf(node) ?? fieldOf(deepActive());
+    if (field) void look(field, typed, complete, late, waitDraw);
   }
+
+  /** In Google Docs what was typed is known at the key itself, so a keyword is found there, however fast the next key
+   *  comes; the snippet goes in once Docs has the key. */
+  function typedInDocs(event, typed, late) {
+    const hit = R.mayExpand(idx, typed) ? R.match(idx, recent, gone === 0, late) : null;
+    const field = hit ? fieldOf(deepActive()) : null;
+    if (!field) return typedInto(event, typed, late);
+    begun = false;
+    looks++;
+    closeOffers();
+    const at = { ...hit, start: gone + hit.start, end: gone + hit.end };
+    void tick().then(() => putInDocs(field.el, at));
+  }
+
   const mayLook = () => !inserting && expanding && idx.set.size > 0 && performance.now() - pressedAt <= PRESSED_WITHIN;
 
   document.addEventListener("input", (event) => {
     // What an input method puts in is read when it hands the word over (compositionend, below), not while it is made.
-    if (event.isComposing || event.inputType === "insertCompositionText") return;
+    if (inDocs || event.isComposing || event.inputType === "insertCompositionText") return;
     const late = composed;
     composed = false;
     if (!event.isTrusted || !mayLook()) return;
     typedInto(event, event.inputType === "insertText" && typeof event.data === "string" && Array.from(event.data).length === 1 ? event.data : "", late);
+  }, true);
+
+  // Editors that keep the text in a model of their own (CKEditor, Slate, Lexical, Trix) cancel beforeinput and draw
+  // the text themselves, so the browser never fires input: watch for a cancelled beforeinput and read once drawn.
+  document.addEventListener("beforeinput", (event) => {
+    if (inDocs || !event.isTrusted || event.isComposing || event.inputType === "insertCompositionText") return;
+    const target = typeof event.composedPath === "function" ? event.composedPath()[0] : event.target;
+    const typed = event.inputType === "insertText" && typeof event.data === "string" && Array.from(event.data).length === 1 ? event.data : "";
+    const late = composed;
+    setTimeout(() => {
+      if (!event.defaultPrevented || !mayLook()) return;
+      composed = false;
+      typedInto(event, typed, late, { target, waitDraw: true });
+    }, 0);
   }, true);
 
   // Chrome marks compositionend as if a page had made it, so the word is taken from the last real compositionupdate, and
@@ -442,12 +637,14 @@
   document.addEventListener("compositionend", (event) => {
     composed = making !== "" && event.data === making;
     making = "";
-    if (composed && mayLook()) typedInto(event, Array.from(event.data).at(-1), false);
+    if (inDocs && composed && expanding) remember(event.data);
+    if (composed && mayLook()) (inDocs ? typedInDocs : typedInto)(event, Array.from(event.data).at(-1), false);
   }, true);
 
   window.addEventListener("keydown", (event) => {
     if (!event.isTrusted) return;
     pressedAt = performance.now();
+    if (inDocs && !(shown && (event.key === "Tab" || event.key === "Escape"))) keyInDocs(event);
     if (!shown || event.isComposing) return;
     const plain = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
     if (plain && (event.key === "Tab" || event.key === "Escape")) {
@@ -463,6 +660,24 @@
       closeOffers();
     }
   }, true);
+  if (inDocs) {
+    window.addEventListener("keypress", (event) => {
+      if (!event.isTrusted || event.isComposing || Array.from(event.key).length !== 1) return;
+      const late = composed;
+      composed = false;
+      if (!expanding) return forget();
+      remember(event.key);
+      if (mayLook()) typedInDocs(event, event.key, late);
+    }, true);
+    page.addEventListener("mousedown", (event) => {
+      if (event.target === shown?.host) return;
+      forget();
+      closeOffers();
+    }, true);
+    page.addEventListener("scroll", closeOffers, true);
+    view.addEventListener("resize", closeOffers);
+    window.addEventListener("blur", forget);
+  }
   document.addEventListener("focusout", closeOffers, true);
   document.addEventListener("mousedown", (event) => {
     if (shown && event.target !== shown.host) closeOffers();
@@ -499,8 +714,10 @@
       const head = value.cursorAt >= 0 ? value.text.slice(0, value.cursorAt) : null;
       const caretAt = start + (head === null ? inserted.length : (el.tagName === "INPUT" ? head.replace(/[\r\n]/g, "") : head).length);
       el.setSelectionRange(caretAt, caretAt);
+    } else if (field.kind === "docs") {
+      return replaceInDocs(field.el, 0, value.text, value.cursorAt >= 0 ? R.graphemes(value.text.slice(value.cursorAt)) : 0);
     } else {
-      if (!insertRich(field.el, value.text)) return;
+      if (!await insertRich(field.el, value.text)) return;
       await tick();
       if (value.cursorAt >= 0) moveCaret(field.el, "backward", R.graphemes(value.text.slice(value.cursorAt)));
     }
