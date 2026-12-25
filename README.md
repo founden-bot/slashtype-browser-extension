@@ -80,3 +80,12 @@ One Slashtype library ($0 free for 20 snippets, **$39 once for life** on up to 5
 ## Sync Across Every Editor, Browser & Desktop
 
 One Slashtype library ($39 once for up to 5 computers, or $240/year flat for 25-computer teams) syncs across [macOS](https://slashtype.co), [Windows](https://slashtype.co/windows), [Edge & Firefox](https://slashtype.co/browser-extension), [VS Code / Cursor / Windsurf](https://marketplace.visualstudio.com/items?itemName=slashtype.slashtype), [JetBrains IDEs](https://slashtype.co/jetbrains), [Sublime Text](https://slashtype.co/sublime), [Neovim](https://slashtype.co/neovim), [Emacs](https://slashtype.co/emacs), [Slack](https://slashtype.co/slack), [Zendesk](https://slashtype.co/zendesk), and [Intercom](https://slashtype.co/intercom).
+
+## Local-Only Browser EHR & Clinical Charting (Zero Account Required)
+
+From **v1.3.0+** (and **Tab-through `[blanks]` from v1.7.0**), the Slashtype browser extension works without an account and keeps up to 20 templates strictly inside your browser's local storage with zero network requests:
+
+- Works inside browser EHRs (**SimplePractice, JaneApp, TherapyNotes, Practice Better, Elation, Athenahealth**), Gmail, Outlook, Front, and Pipedrive.
+- Reads at most 128 characters before the cursor locally in your browser only to match your keywords; never stores or sends what you type.
+- **20 zero-PHI clinical charting dot-phrases & interactive Tab-through sandbox:** [slashtype.co/clinical-notes-text-expander-mac](https://slashtype.co/clinical-notes-text-expander-mac?utm_source=github-slashtype-browser-extension)
+- **HIPAA / BAA note:** Slashtype does not sign BAAs. Never place patient names or PHI inside snippets; store blank structural shells only.
