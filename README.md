@@ -13,7 +13,7 @@ It speaks 29 languages (`src/_locales`), right to left in Arabic and Hebrew, and
 - **Microsoft Edge Add-ons:** [Install Slashtype on Edge](https://microsoftedge.microsoft.com/addons/detail/lpmliicfbpblhgjpckomlainmdkkcbbp)
 - **Firefox Add-ons (AMO):** [Install Slashtype on Firefox](https://addons.mozilla.org/addon/slashtype-text-expander/)
 - **Thunderbird Add-ons:** [Slashtype for Thunderbird](https://addons.thunderbird.net/thunderbird/addon/slashtype/)
-- **macOS Native App (works inside Chrome, Arc, Brave, Safari, Terminal, VS Code & Slack — no Chrome extension needed):**
+- **macOS Native App (works inside Chrome, Arc, Brave, Safari, Terminal, VS Code & Slack - no Chrome extension needed):**
   - [Download notarized Mac app (.dmg)](https://slashtype.co/download/Slashtype.dmg?utm_source=github)
   - [Compare Setapp (3 Macs) and direct (5 Macs)](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions)
   - Homebrew: `brew install --cask founden-bot/slashtype/slashtype`
@@ -35,7 +35,7 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 2. Open `chrome://extensions` (or `brave://extensions`), enable **Developer mode**, click **Load unpacked**, and select the `src/` folder.
 3. The welcome page opens: type `/thanks` in its box, then make your own snippet. To bring snippets from another app, connect a free library from the toolbar button and import your TextExpander CSV, Raycast JSON, Alfred `.alfredsnippets`, Espanso YAML, or aText CSV at [slashtype.co/app/import](https://slashtype.co/app/import?utm_source=github).
 
-> **On macOS?** You don't need any browser extension in Chrome, Arc, Brave, or Safari — the native Swift Mac app expands `/keywords` system-wide across every browser and desktop app with zero browser memory overhead.
+> **On macOS?** You don't need any browser extension in Chrome, Arc, Brave, or Safari - the native Swift Mac app expands `/keywords` system-wide across every browser and desktop app with zero browser memory overhead.
 
 ## Privacy & Permissions
 
@@ -89,3 +89,10 @@ From **v1.3.0+** (and **Tab-through `[blanks]` from v1.7.0**), the Slashtype bro
 - Reads at most 128 characters before the cursor locally in your browser only to match your keywords; never stores or sends what you type.
 - **20 zero-PHI clinical charting dot-phrases & interactive Tab-through sandbox:** [slashtype.co/clinical-notes-text-expander-mac](https://slashtype.co/clinical-notes-text-expander-mac?utm_source=github-slashtype-browser-extension)
 - **HIPAA / BAA note:** Slashtype does not sign BAAs. Never place patient names or PHI inside snippets; store blank structural shells only.
+
+## 2027 Renewal Comparison & Interactive 20-Snippet Role Packs
+
+- **TextExpander vs Raycast Pro vs Slashtype (2027):** https://slashtype.co/textexpander-vs-raycast-snippets
+- **Technical Recruiters & Hiring (20 messages):** https://slashtype.co/recruiting-text-expander-mac
+- **Executive Assistants & Chiefs of Staff (20 templates):** https://slashtype.co/executive-assistant-text-expander-mac
+- **Multilingual Customer Success (20 templates, EN/DE/FR/ES/NL/JA):** https://slashtype.co/multilingual-customer-success-text-expander-mac
