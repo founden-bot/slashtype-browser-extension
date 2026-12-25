@@ -18,7 +18,7 @@
     "message": "Dokončete to ve webovém prohlížeči"
   },
   "pairingLead": {
-    "message": "Zkontrolujte, že je tam stejný kód jako tady, a klikněte na „Connect“."
+    "message": "Zadejte tam tento kód a klikněte na „Connect“."
   },
   "pairingOpen": {
     "message": "Otevřít znovu"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Fungují i proměnné: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Co se mění, dejte do hranatých závorek, třeba [jméno]: označí se k přepsání a Tab přejde na další."
+  },
   "addSave": {
     "message": "Uložit šablonu"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Neomezený počet šablon s knihovnou Personal"
+  },
+  "todayCount": {
+    "message": "Šablony použité dnes: $1. Znaky napsané za vás: $2."
   },
   "rateAsk": {
     "message": "Šetří vám Slashtype psaní? Hodnocení pomůže ostatním ho najít."

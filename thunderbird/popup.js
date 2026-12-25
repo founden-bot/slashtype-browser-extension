@@ -80,6 +80,16 @@
     );
   }
 
+  /** What Slashtype typed for the person in this browser today, counted here and sent nowhere (content.js). */
+  function renderToday() {
+    const today = current?.today?.day === R.dayOf(new Date()) ? current.today : null;
+    const line = $("today");
+    line.hidden = !today;
+    if (!today) return;
+    const number = new Intl.NumberFormat(document.documentElement.lang);
+    line.textContent = t("todayCount", number.format(today.snippets), number.format(today.characters));
+  }
+
   /** After real use, one line asking for a rating in the store this copy came from, offering nothing for it; either
    *  link ends it for good on this device. */
   function renderRate() {
@@ -262,12 +272,23 @@
     problem.hidden = false;
   }
 
+  /** Whether the page took the snippet into the field the cursor is in (content.js, takeChosen). The frame with the
+   *  cursor answers either way; where nothing of this extension runs (the browser's own pages, a frame it may not read)
+   *  nobody does, so after `until` no frame takes it any more and it is copied. */
+  async function putInPage(tabId, keyword) {
+    const until = Date.now() + 1000;
+    const answer = await Promise.race([
+      api.tabs.sendMessage(tabId, { type: "slashtype:insert", keyword, pass: crypto.randomUUID(), until }).catch(() => null),
+      new Promise((resolve) => setTimeout(() => resolve(null), 1200)),
+    ]);
+    return answer?.inserted === true;
+  }
+
   async function choose(snippet) {
     $("copied").hidden = true;
     try {
       const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-      const answer = tab?.id != null ? await api.tabs.sendMessage(tab.id, { type: "slashtype:insert", keyword: snippet.keyword }).catch(() => null) : null;
-      if (answer?.inserted) {
+      if (tab?.id != null && await putInPage(tab.id, snippet.keyword)) {
         window.close();
         return;
       }
@@ -306,6 +327,7 @@
       $("synced").textContent = status.problem === "offline" ? t("syncFailed") : status.syncedAt ? ago(status.syncedAt) : t("notSynced");
       $("edit").href = utm("/app");
       renderList();
+      renderToday();
       renderRate();
       if (adding) return;
       if (status.draft || openedToAdd) openAdd(status.draft ?? "");

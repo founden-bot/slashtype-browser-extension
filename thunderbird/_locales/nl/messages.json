@@ -18,7 +18,7 @@
     "message": "Rond het af in je webbrowser"
   },
   "pairingLead": {
-    "message": "Controleer of de code daar overeenkomt met deze en klik dan op 'Connect'."
+    "message": "Typ deze code daar en klik dan op 'Connect'."
   },
   "pairingOpen": {
     "message": "Opnieuw openen"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Variabelen werken ook: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Zet wat verandert tussen vierkante haken, zoals [naam]: het staat geselecteerd, je typt eroverheen en Tab gaat naar het volgende."
+  },
   "addSave": {
     "message": "Fragment opslaan"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Onbeperkt tekstfragmenten met de Personal-bibliotheek"
+  },
+  "todayCount": {
+    "message": "Tekstfragmenten vandaag: $1. Tekens voor je getypt: $2."
   },
   "rateAsk": {
     "message": "Bespaart Slashtype je typewerk? Een beoordeling helpt anderen het te vinden."

@@ -18,7 +18,7 @@
     "message": "웹브라우저에서 마무리하세요"
   },
   "pairingLead": {
-    "message": "탭에 나온 코드가 아래 코드와 같은지 확인한 다음 'Connect'를 누르세요."
+    "message": "아래 코드를 탭에 입력한 다음 'Connect'를 누르세요."
   },
   "pairingOpen": {
     "message": "다시 열기"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "{cursor}, {date}, {clipboard}도 쓸 수 있어요."
   },
+  "addBlanks": {
+    "message": "바뀌는 부분은 [이름]처럼 대괄호로 묶으세요. 선택된 채로 들어가니 바로 입력하고, Tab으로 다음으로 넘어가요."
+  },
   "addSave": {
     "message": "상용구 저장"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Personal 라이브러리로 상용구 무제한 쓰기"
+  },
+  "todayCount": {
+    "message": "오늘 넣은 상용구: $1개. 대신 입력한 글자: $2자."
   },
   "rateAsk": {
     "message": "Slashtype 덕분에 타이핑이 줄었나요? 평가를 남겨 주시면 다른 분들이 찾는 데 도움이 돼요."

@@ -18,7 +18,7 @@
     "message": "Fejezze be a webböngészőben"
   },
   "pairingLead": {
-    "message": "Ellenőrizze, hogy ott is ez a kód látható-e, majd kattintson a „Connect” gombra."
+    "message": "Írja be ott ezt a kódot, majd kattintson a „Connect” gombra."
   },
   "pairingOpen": {
     "message": "Megnyitás újra"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Változók is használhatók: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Ami változik, tegye szögletes zárójelbe, például [név]: ki lesz jelölve, átírhatja, a Tab pedig a következőre ugrik."
+  },
   "addSave": {
     "message": "Sablon mentése"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Korlátlan számú sablon a Personal könyvtárral"
+  },
+  "todayCount": {
+    "message": "Mai sablonok: $1. Ön helyett begépelt karakterek: $2."
   },
   "rateAsk": {
     "message": "Kevesebbet kell gépelnie a Slashtype-pal? Értékelésével segít, hogy mások is megtalálják."

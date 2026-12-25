@@ -18,7 +18,7 @@
     "message": "Viimeistele verkkoselaimessa"
   },
   "pairingLead": {
-    "message": "Tarkista, että koodi on siellä sama kuin tässä, ja valitse sitten ”Connect”."
+    "message": "Kirjoita tämä koodi sinne ja valitse sitten ”Connect”."
   },
   "pairingOpen": {
     "message": "Avaa uudelleen"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Voit käyttää myös muuttujia: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Laita vaihtuva kohta hakasulkeisiin, esim. [nimi]: se valitaan valmiiksi, kirjoitat sen päälle ja sarkain siirtyy seuraavaan."
+  },
   "addSave": {
     "message": "Tallenna tekstipohja"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Hanki rajattomasti tekstipohjia Personal-kirjastolla"
+  },
+  "todayCount": {
+    "message": "Tekstipohjia tänään: $1. Merkkejä kirjoitettu puolestasi: $2."
   },
   "rateAsk": {
     "message": "Säästääkö Slashtype sinulta kirjoitusvaivaa? Arvostelu auttaa muita löytämään sen."

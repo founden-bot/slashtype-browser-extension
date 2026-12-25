@@ -18,7 +18,7 @@
     "message": "Completa nel browser web"
   },
   "pairingLead": {
-    "message": "Controlla che il codice in quella scheda sia uguale a questo, poi fai clic su \"Connect\"."
+    "message": "Scrivi questo codice in quella scheda, poi fai clic su \"Connect\"."
   },
   "pairingOpen": {
     "message": "Apri di nuovo"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Puoi usare anche i segnaposto: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Metti ciò che cambia tra parentesi quadre, come [nome]: viene selezionato, ci scrivi sopra e Tab passa al successivo."
+  },
   "addSave": {
     "message": "Salva snippet"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Snippet illimitati con la libreria Personal"
+  },
+  "todayCount": {
+    "message": "Snippet oggi: $1. Caratteri scritti per te: $2."
   },
   "rateAsk": {
     "message": "Slashtype ti fa scrivere di meno? Una valutazione aiuta altre persone a trovarlo."

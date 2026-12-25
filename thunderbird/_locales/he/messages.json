@@ -18,7 +18,7 @@
     "message": "מסיימים בדפדפן האינטרנט"
   },
   "pairingLead": {
-    "message": "ודאו שהקוד שם זהה לקוד הזה, ואז לחצו על \"Connect\"."
+    "message": "הקלידו שם את הקוד הזה, ואז לחצו על \"Connect\"."
   },
   "pairingOpen": {
     "message": "פתיחה מחדש"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "אפשר לשלב גם משתנים: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "שימו את מה שמשתנה בסוגריים מרובעים, כמו [שם]: הוא מסומן כדי שתקלידו במקומו, ו-Tab עובר לבא."
+  },
   "addSave": {
     "message": "שמירת התבנית"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "תבניות ללא הגבלה עם ספריית Personal"
+  },
+  "todayCount": {
+    "message": "תבניות היום: $1. תווים שהוקלדו בשבילכם: $2."
   },
   "rateAsk": {
     "message": "האם Slashtype חוסך לכם הקלדה? דירוג יעזור לאחרים למצוא אותו."

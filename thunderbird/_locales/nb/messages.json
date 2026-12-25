@@ -18,7 +18,7 @@
     "message": "Fullfør i nettleseren"
   },
   "pairingLead": {
-    "message": "Sjekk at koden der er den samme som her, og klikk på «Connect»."
+    "message": "Skriv inn denne koden der, og klikk på «Connect»."
   },
   "pairingOpen": {
     "message": "Åpne igjen"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "Plassholdere virker også: {cursor}, {date}, {clipboard}."
   },
+  "addBlanks": {
+    "message": "Sett det som endres i hakeparentes, som [navn]: Det blir markert så du kan skrive over, og Tab går til det neste."
+  },
   "addSave": {
     "message": "Lagre tekstsnutten"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "Få ubegrenset med tekstsnutter med Personal-biblioteket"
+  },
+  "todayCount": {
+    "message": "Tekstsnutter i dag: $1. Tegn skrevet for deg: $2."
   },
   "rateAsk": {
     "message": "Skriver du mindre takket være Slashtype? En vurdering hjelper andre med å finne det."

@@ -40,7 +40,6 @@
   let texts = new Map();
   let names = new Map();
   let inserting = false;
-  let lastField = null;
   /** In Thunderbird this runs in the window a mail is written in, whose document is the mail itself: what stands in it is
    *  saved and sent. So the list of offers carries LIST there, and is gone before the mail is sent (background.js). */
   const inMail = document.URL.startsWith("about:blank?compose");
@@ -176,6 +175,7 @@
       caretAt = start + (el.tagName === "INPUT" ? head.replace(/[\r\n]/g, "") : head).length;
     }
     if (!fillIn({ kind: "value", el }, value, start)) el.setSelectionRange(caretAt, caretAt);
+    else filling.fresh = typed === keyword;
     counted(value, typed);
   }
 
@@ -184,7 +184,8 @@
   // ---------------------------------------------------------------------------------------------------------------
 
   /** The snippet whose blanks are being filled in: { field, blanks: their texts, tail: what follows the last one, end:
-   *  how much of that the caret passes when they are done }, or null. */
+   *  how much of that the caret passes when they are done, fresh: the keyword typed to its end has only just selected the
+   *  first one, and the space many people type after a word is not its answer }, or null. */
   let filling = null;
 
   function stopFilling() {
@@ -385,14 +386,15 @@
     for (let i = 0; i < count; i++) sel.modify("move", direction, "character");
   }
 
-  /** The text just before the caret in a rich editor (of the text node it stands in), or null. */
+  /** The text just before the caret in a rich editor (of the text node it stands in), or null. A space typed at the end of
+   *  a line stands there as a non-breaking one, and is read as the space it is. */
   function beforeCaretInRich(host) {
     const sel = selectionIn(host);
     if (!sel || !sel.isCollapsed) return null;
     const node = sel.anchorNode;
     if (!node || node.nodeType !== Node.TEXT_NODE || !host.contains(node)) return null;
     const from = Math.max(0, sel.anchorOffset - LOOK_BACK);
-    return { text: node.data.slice(from, sel.anchorOffset), from, node };
+    return { text: node.data.slice(from, sel.anchorOffset).replaceAll("\u00a0", " "), from, node };
   }
 
   /** Puts the snippet in place of its keyword, node.data[start, end). */
@@ -412,16 +414,34 @@
     // Thunderbird's editor loses the line break before a keyword that is its line's only text when both change at once.
     if (inMail && !node.data.slice(0, start).trim() && !node.data.slice(end).trim()) removeSelected();
     if (!await insertRich(host, value.text)) return;
-    await tick();
-    if (await fillInRich(host, value)) after = "";
-    else if (value.cursorAt >= 0) moveCaret(host, "backward", R.graphemes(value.text.slice(value.cursorAt)));
-    else if (after) moveCaret(host, "forward", 1);
+    await caretInRich(host, value, after);
+    if (filling) filling.fresh = typed === keyword;
     counted(value, typed);
+  }
+
+  /** The caret after a snippet in a rich editor: in its first blank, at `{cursor}`, or behind `after`. An editor that draws
+   *  its text itself puts the caret at the end when it does, so it is moved after that, or at the person's next key. */
+  async function caretInRich(host, value, after = "") {
+    if (value.blanks.length) {
+      await tick();
+      if (await fillInRich(host, value)) return;
+    }
+    const back = value.cursorAt >= 0 ? R.graphemes(value.text.slice(value.cursorAt)) : 0;
+    if (value.cursorAt >= 0 ? back : after) await place(drawn, () => moveCaret(host, back ? "backward" : "forward", back || 1));
+  }
+
+  /** Moves the caret after a snippet that has just gone in, once the page has it (`ready`), or at the person's next key if
+   *  that comes first: a letter typed meanwhile would stand in the wrong place. */
+  let placeCaret = null;
+  async function place(ready, move) {
+    const now = () => { placeCaret = null; move(); };
+    placeCaret = now;
+    await ready();
+    if (placeCaret === now) now();
   }
 
   /** fillIn() in a rich editor, which may draw what it took a moment later. */
   async function fillInRich(host, value) {
-    if (!value.blanks.length) return false;
     for (let tries = 0; tries < 3; tries++) {
       await drawn();
       if (fillIn({ kind: "rich", el: host }, value)) return true;
@@ -459,7 +479,7 @@
   /** Erases `erase` characters before `behind`, puts `text` there as a paste, and leaves the caret at `{cursor}` (`back`
    *  before the end of `text`) or back behind `behind`. When `behind` ends with a space (e.g. a keyword followed by Space),
    *  stepping left over `behind` instead of erasing and re-pasting it keeps the space intact, because real Google Docs
-   *  strips trailing spaces from plain-text pastes; `await tick()` before ArrowRight lets Docs commit the paste first. */
+   *  strips trailing spaces from plain-text pastes; the caret moves in a later task (place), once Docs has the paste. */
   async function replaceInDocs(el, erase, text, back, behind = "") {
     const keepBehind = behind.endsWith(" ");
     const step = keepBehind ? R.graphemes(behind) : 0;
@@ -470,13 +490,16 @@
     for (let i = 0; i < toErase; i++) pressInDocs(el, "Backspace", 8);
     el.dispatchEvent(pasteOf(pasteText));
     forget();
-    if (toBack > 0 || step > 0) await tick();
-    if (toBack > 0) {
-      for (let i = 0; i < toBack; i++) pressInDocs(el, "ArrowLeft", 37);
-    } else {
-      for (let i = 0; i < step; i++) pressInDocs(el, "ArrowRight", 39);
-      remember(text + behind);
-    }
+    const move = () => {
+      if (toBack > 0) {
+        for (let i = 0; i < toBack; i++) pressInDocs(el, "ArrowLeft", 37);
+      } else {
+        for (let i = 0; i < step; i++) pressInDocs(el, "ArrowRight", 39);
+        remember(text + behind);
+      }
+    };
+    if (toBack > 0 || step > 0) await place(tick, move);
+    else move();
     counted({ text });
   }
 
@@ -773,10 +796,18 @@
 
   window.addEventListener("keydown", (event) => {
     if (!event.isTrusted) return;
+    placeCaret?.();
     pressedAt = performance.now();
     if (inDocs && !(shown && (event.key === "Tab" || event.key === "Escape"))) keyInDocs(event);
     if (event.isComposing) return;
     const plain = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+    const fresh = filling?.fresh && isIn(filling.field);
+    if (filling) filling.fresh = false;
+    if (fresh && plain && event.key === " ") {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
     // A blank is selected or being filled in: Tab goes to the next, Escape leaves the rest as they are (and closes
     // nothing on the page: an unsaved note may stand in a window that Escape closes).
     if (!shown && filling && plain && (event.key === "Tab" || event.key === "Escape")) {
@@ -811,6 +842,7 @@
     }, true);
     page.addEventListener("mousedown", (event) => {
       if (event.target === shown?.host) return;
+      placeCaret?.();
       forget();
       closeOffers();
     }, true);
@@ -836,14 +868,8 @@
     for (const left of document.querySelectorAll(`[${LIST}]`)) left.remove();
   }
 
-  document.addEventListener("focusin", (event) => {
-    const target = typeof event.composedPath === "function" ? event.composedPath()[0] : event.target;
-    const field = fieldOf(target);
-    if (field) lastField = field;
-  }, true);
-
   // ---------------------------------------------------------------------------------------------------------------
-  // A snippet chosen in the toolbar's search, put into the field this frame had in focus
+  // A snippet chosen in the toolbar's search, put into the field the cursor is in
   // ---------------------------------------------------------------------------------------------------------------
 
   async function insertChosen(field, text) {
@@ -862,10 +888,44 @@
       return replaceInDocs(field.el, 0, value.text, value.cursorAt >= 0 ? R.graphemes(value.text.slice(value.cursorAt)) : 0);
     } else {
       if (!await insertRich(field.el, value.text)) return;
-      await tick();
-      if (!await fillInRich(field.el, value) && value.cursorAt >= 0) moveCaret(field.el, "backward", R.graphemes(value.text.slice(value.cursorAt)));
+      await caretInRich(field.el, value);
     }
     counted(value);
+  }
+
+  /* The choice reaches every frame of the page, and the cursor is in one of them. A frame cannot tell by itself: an
+   * editor's frame (TinyMCE's, the hidden one of Google Docs) names its body as the active element whether the person is
+   * in it, has left it or never was. Only the page around it knows. So the top page starts, and a page whose active
+   * element is a frame hands the choice's `pass` to that frame, down to the one the cursor is in: it alone takes the
+   * snippet, or says that it has no field for it. The pass is a random word of that one choice (popup.js), and it is all
+   * a page could see of this. */
+  let chosen = null;
+  let reached = "";
+
+  function takeChosen() {
+    const { keyword, pass, until, sendResponse } = chosen;
+    chosen = null;
+    if (Date.now() > until) return;
+    const active = deepActive();
+    if (/^I?FRAME$/.test(active?.tagName)) {
+      active.contentWindow?.postMessage({ slashtypePass: pass }, "*");
+      return;
+    }
+    const field = fieldOf(active);
+    const text = texts.get(String(keyword));
+    const inserted = field !== null && text != null;
+    sendResponse({ inserted });
+    if (inserted) setTimeout(() => void insertChosen(field, text), 120);
+  }
+
+  if (window !== window.top) {
+    window.addEventListener("message", (event) => {
+      const pass = event.source === window.parent && event.data?.slashtypePass;
+      if (typeof pass !== "string") return;
+      event.stopImmediatePropagation();
+      reached = pass;
+      if (chosen?.pass === pass) takeChosen();
+    }, true);
   }
 
   api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -876,13 +936,9 @@
       return undefined;
     }
     if (message?.type !== "slashtype:insert") return undefined;
-    const field = lastField ?? fieldOf(deepActive());
-    if (!field || !field.el.isConnected || deepActive() !== field.el) return undefined;
-    const text = texts.get(String(message.keyword));
-    if (text == null) return undefined;
-    sendResponse({ inserted: true });
-    setTimeout(() => void insertChosen(field, text), 120);
-    return undefined;
+    chosen = { ...message, sendResponse };
+    if (window === window.top || reached === chosen.pass) takeChosen();
+    return true;
   });
 
   // ---------------------------------------------------------------------------------------------------------------

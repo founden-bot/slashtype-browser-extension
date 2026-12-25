@@ -18,7 +18,7 @@
     "message": "请在网页浏览器中完成连接"
   },
   "pairingLead": {
-    "message": "确认那里显示的代码与下方一致，然后点击“Connect”。"
+    "message": "在那里输入下方的代码，然后点击“Connect”。"
   },
   "pairingOpen": {
     "message": "重新打开"
@@ -77,6 +77,9 @@
   "addPlaceholders": {
     "message": "还可以使用 {cursor}、{date}、{clipboard}。"
   },
+  "addBlanks": {
+    "message": "会变的内容放在方括号里，例如 [姓名]：它会被选中，直接输入即可，按 Tab 跳到下一处。"
+  },
   "addSave": {
     "message": "保存快捷短语"
   },
@@ -94,6 +97,9 @@
   },
   "planGetUnlimited": {
     "message": "使用 Personal 短语库，数量不限"
+  },
+  "todayCount": {
+    "message": "今天用了 $1 次快捷短语，替你输入了 $2 个字符。"
   },
   "rateAsk": {
     "message": "Slashtype 帮你少打字了吗？给个评分，能帮更多人找到它。"
