@@ -96,3 +96,9 @@ From **v1.3.0+** (and **Tab-through `[blanks]` from v1.7.0**), the Slashtype bro
 - **Technical Recruiters & Hiring (20 messages):** https://slashtype.co/recruiting-text-expander-mac
 - **Executive Assistants & Chiefs of Staff (20 templates):** https://slashtype.co/executive-assistant-text-expander-mac
 - **Multilingual Customer Success (20 templates, EN/DE/FR/ES/NL/JA):** https://slashtype.co/multilingual-customer-success-text-expander-mac
+
+### Localized Guides (日本語 · 한국어 · Deutsch · Français · Español · Nederlands)
+
+- **日本語:** [PhraseExpress代替](https://slashtype.co/ja/phraseexpress-alternative?utm_source=github-slashtype-browser-extension) · [Text Blaze代替](https://slashtype.co/ja/text-blaze-alternative?utm_source=github-slashtype-browser-extension) · [TextExpander代替](https://slashtype.co/ja/textexpander-mac?utm_source=github-slashtype-browser-extension)
+- **한국어:** [TextExpander 대안](https://slashtype.co/ko/textexpander-alternative-mac?utm_source=github-slashtype-browser-extension) · [Windows 상용구 입력기](https://slashtype.co/ko/windows-text-expander?utm_source=github-slashtype-browser-extension)
+- **Europe:** [DE Text Blaze](https://slashtype.co/de/text-blaze-alternative?utm_source=github-slashtype-browser-extension) · [FR PhraseExpress](https://slashtype.co/fr/alternative-phraseexpress?utm_source=github-slashtype-browser-extension) · [ES PhraseExpress](https://slashtype.co/es/alternativa-phraseexpress?utm_source=github-slashtype-browser-extension) · [NL PhraseExpress](https://slashtype.co/nl/phraseexpress-alternatief?utm_source=github-slashtype-browser-extension)
