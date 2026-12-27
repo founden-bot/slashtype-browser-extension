@@ -41,6 +41,8 @@ button.link { background: none; border: none; color: var(--muted); padding: 0; m
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .own { border-top: 1px solid var(--line); padding-top: 10px; }
 .own p { margin-bottom: 8px; }
+.own .bring { margin: 10px 0 0; font-size: 12px; }
+.own .bring a { color: var(--primary); text-underline-offset: 3px; }
 #connect-button { width: 100%; }
 .links { display: flex; gap: 14px; }
 .row { display: flex; gap: 8px; margin-bottom: 10px; }

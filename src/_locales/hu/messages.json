@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Már használja a Slashtype-ot, vagy más eszközein is szeretné ezeket a sablonokat?"
   },
-  "locale": {
-    "message": "hu"
+  "bringOpen": {
+    "message": "Sablonok áthozása másik alkalmazásból"
+  },
+  "bringWaiting": {
+    "message": "Importálva, de az ingyenes korlát felett: $1."
   }
 }

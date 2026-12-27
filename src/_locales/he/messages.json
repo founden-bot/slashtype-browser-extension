@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "כבר משתמשים ב-Slashtype, או רוצים את התבניות האלה גם במכשירים האחרים שלכם?"
   },
-  "locale": {
-    "message": "he"
+  "bringOpen": {
+    "message": "ייבוא תבניות מאפליקציה אחרת"
+  },
+  "bringWaiting": {
+    "message": "יובאו, אבל מעל המגבלה החינמית: $1."
   }
 }

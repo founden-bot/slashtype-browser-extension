@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Bruger du allerede Slashtype, eller vil du have dine standardtekster på dine andre enheder?"
   },
-  "locale": {
-    "message": "da"
+  "bringOpen": {
+    "message": "Hent standardtekster fra en anden app"
+  },
+  "bringWaiting": {
+    "message": "Importeret, men over den gratis grænse: $1."
   }
 }

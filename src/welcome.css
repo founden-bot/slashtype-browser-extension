@@ -28,6 +28,7 @@ form label { display: block; font-size: 14px; color: var(--muted); margin: 14px 
 button { font: inherit; font-weight: 500; cursor: pointer; min-height: 44px; padding: 10px 20px; margin-top: 16px; border-radius: 6px; border: 1px solid var(--primary); background: var(--primary); color: #fff; }
 button.quiet { background: transparent; color: var(--ink); border-color: var(--line); margin-top: 0; }
 button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.small a { color: var(--primary); text-underline-offset: 3px; }
 .small { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
 .done { margin: 12px 0 0; font-weight: 500; }
 .problem { color: var(--primary); font-size: 14px; margin: 12px 0 0; }

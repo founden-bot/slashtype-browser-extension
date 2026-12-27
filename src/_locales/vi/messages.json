@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Bạn đang dùng Slashtype, hoặc muốn có các văn bản mẫu này trên thiết bị khác?"
   },
-  "locale": {
-    "message": "vi"
+  "bringOpen": {
+    "message": "Đưa văn bản mẫu từ ứng dụng khác sang"
+  },
+  "bringWaiting": {
+    "message": "Đã nhập nhưng vượt giới hạn miễn phí: $1."
   }
 }

@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Använder du redan Slashtype, eller vill du ha textsnuttarna på dina andra enheter?"
   },
-  "locale": {
-    "message": "sv"
+  "bringOpen": {
+    "message": "Hämta textsnuttar från en annan app"
+  },
+  "bringWaiting": {
+    "message": "Importerade, men över gratisgränsen: $1."
   }
 }

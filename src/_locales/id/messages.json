@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Sudah memakai Slashtype, atau ingin template ini di perangkat Anda yang lain?"
   },
-  "locale": {
-    "message": "id"
+  "bringOpen": {
+    "message": "Bawa template dari aplikasi lain"
+  },
+  "bringWaiting": {
+    "message": "Sudah diimpor, tetapi melebihi batas gratis: $1."
   }
 }

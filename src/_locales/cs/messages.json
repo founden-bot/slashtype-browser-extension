@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Už Slashtype používáte, nebo chcete mít tyto šablony i na dalších zařízeních?"
   },
-  "locale": {
-    "message": "cs"
+  "bringOpen": {
+    "message": "Přenést šablony z jiné aplikace"
+  },
+  "bringWaiting": {
+    "message": "Importováno, ale nad bezplatný limit: $1."
   }
 }

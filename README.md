@@ -33,7 +33,7 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 
 1. Clone this repository (`git clone https://github.com/founden-bot/slashtype-browser-extension.git`).
 2. Open `chrome://extensions` (or `brave://extensions`), enable **Developer mode**, click **Load unpacked**, and select the `src/` folder.
-3. The welcome page opens: type `/thanks` in its box, then make your own snippet. To bring snippets from another app, connect a free library from the toolbar button and import your TextExpander CSV, Raycast JSON, Alfred `.alfredsnippets`, Espanso YAML, or aText CSV at [slashtype.co/app/import](https://slashtype.co/app/import?utm_source=github).
+3. The welcome page opens: type `/thanks` in its box, then make your own snippet. To bring snippets from another app (from version 1.8.0), choose its export file at [slashtype.co/import-snippets](https://slashtype.co/import-snippets?utm_source=github) in the same browser and press Add: Text Blaze, TextExpander CSV, Raycast JSON, Alfred `.alfredsnippets`, Espanso YAML and aText CSV all work, without an account. The file is read in that tab and nothing is uploaded.
 
 > **On macOS?** You don't need any browser extension in Chrome, Arc, Brave, or Safari - the native Swift Mac app expands `/keywords` system-wide across every browser and desktop app with zero browser memory overhead.
 

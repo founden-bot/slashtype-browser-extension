@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Używasz już Slashtype albo chcesz mieć te szablony na innych urządzeniach?"
   },
-  "locale": {
-    "message": "pl"
+  "bringOpen": {
+    "message": "Przenieś szablony z innej aplikacji"
+  },
+  "bringWaiting": {
+    "message": "Zaimportowane, ale ponad darmowy limit: $1."
   }
 }

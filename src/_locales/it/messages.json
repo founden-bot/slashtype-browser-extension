@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Usi già Slashtype o vuoi questi snippet anche sugli altri tuoi dispositivi?"
   },
-  "locale": {
-    "message": "it"
+  "bringOpen": {
+    "message": "Porta gli snippet da un’altra app"
+  },
+  "bringWaiting": {
+    "message": "Importati, ma oltre il limite gratuito: $1."
   }
 }

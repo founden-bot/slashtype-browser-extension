@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "¿Ya usas Slashtype o quieres estos fragmentos en tus otros dispositivos?"
   },
-  "locale": {
-    "message": "es"
+  "bringOpen": {
+    "message": "Traer fragmentos de otra aplicación"
+  },
+  "bringWaiting": {
+    "message": "Importados, pero por encima del límite gratuito: $1."
   }
 }

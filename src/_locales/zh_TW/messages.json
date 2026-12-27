@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "已經在用 Slashtype，或想在其他裝置上使用這些常用文字嗎？"
   },
-  "locale": {
-    "message": "zh_TW"
+  "bringOpen": {
+    "message": "從其他 App 匯入常用文字"
+  },
+  "bringWaiting": {
+    "message": "已匯入，但超過免費上限：$1 則。"
   }
 }

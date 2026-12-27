@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "هل تستخدم Slashtype بالفعل، أو تريد هذه النصوص الجاهزة على أجهزتك الأخرى؟"
   },
-  "locale": {
-    "message": "ar"
+  "bringOpen": {
+    "message": "استيراد نصوص جاهزة من تطبيق آخر"
+  },
+  "bringWaiting": {
+    "message": "تم استيرادها لكنها فوق الحد المجاني: $1."
   }
 }

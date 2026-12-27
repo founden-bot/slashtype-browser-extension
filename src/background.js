@@ -32,7 +32,7 @@
  * in the person's own browser (openPage).
  */
 const SITE = "https://slashtype.co";
-const STORE = "chrome-web-store";
+const STORE = "__STORE__";
 const SYNC_MINUTES = 30;
 const MENU = "slashtype-save";
 const RATE_AFTER = 20;
@@ -41,6 +41,10 @@ const OWN_LIMIT = 20;
 /** The same limits as the website's (apps/app/src/lib/slashtype/keywords.ts). */
 const KEYWORD_MAX = 64;
 const TEXT_MAX = 100000;
+/** The one page of the website that hands snippets over: it reads another app's file in the tab, and adds them here when
+ *  the person presses its button (content.js). What goes over OWN_LIMIT waits here until a library with room takes it. */
+const IMPORT_PAGE = "/import-snippets";
+const WAITING_MAX = 3000;
 const api = globalThis.browser ?? globalThis.chrome;
 /** Where each store takes a rating: its own page of this extension (Opera has none until it has published it). */
 const RATE_AT = {
@@ -151,6 +155,63 @@ async function moveOwn(expected) {
   return moved;
 }
 
+/** Adds the snippets of another app that a page of the website read (IMPORT_PAGE): as many as this browser keeps, and the
+ *  rest waits. One that is here already stays as it is. A connected library takes a file on the website itself. */
+async function bringIn(list) {
+  if ((await api.storage.local.get("key")).key) return { ok: false, reason: "connected" };
+  const rows = (Array.isArray(list) ? list : []).slice(0, WAITING_MAX).map((s) => ({
+    keyword: String(s?.keyword ?? "").trim(), name: String(s?.name ?? "").trim().slice(0, 200), text: String(s?.text ?? ""),
+  })).filter((s) => s.keyword.length >= 2 && s.keyword.length <= KEYWORD_MAX && !/\s/u.test(s.keyword) && s.text && s.text.length <= TEXT_MAX);
+  return changeOwn(async (kept) => {
+    const taken = new Set(kept.map((s) => s.keyword));
+    const next = [...kept];
+    const over = [];
+    let existing = 0;
+    for (const s of rows) {
+      if (taken.has(s.keyword)) { existing++; continue; }
+      taken.add(s.keyword);
+      (next.length < OWN_LIMIT ? next : over).push(s);
+    }
+    const before = (await api.storage.local.get("waiting")).waiting ?? [];
+    const waiting = [...over, ...before.filter((s) => !taken.has(s.keyword))].slice(0, WAITING_MAX);
+    await api.storage.local.set({ waiting });
+    return { list: next, result: { ok: true, added: next.length - kept.length, existing, waiting: waiting.length, limit: OWN_LIMIT } };
+  });
+}
+
+const base64 = (text) => {
+  let bytes = "";
+  for (const b of new TextEncoder().encode(text)) bytes += String.fromCharCode(b);
+  return btoa(bytes);
+};
+
+/** Sends what waits to the connected library, as far as it has room; what the library then holds stops waiting
+ *  (fetchLibrary). Answers whether anything went. */
+async function moveWaiting(expected) {
+  const { key, remote, plan, waiting } = await api.storage.local.get(["key", "remote", "plan", "waiting"]);
+  if (!key || key !== expected || !remote || !waiting?.length) return false;
+  if (plan && !plan.personal && plan.freeSnippets && remote.snippets.length >= plan.freeSnippets) return false;
+  let sent = false;
+  // The website takes a file of 1 MB at most, so a large collection goes in parts.
+  for (let at = 0; at < waiting.length;) {
+    const part = [];
+    for (let size = 0; at < waiting.length && (!part.length || size + waiting[at].text.length < 200000); at++) {
+      part.push(waiting[at]);
+      size += waiting[at].text.length + 100;
+    }
+    const response = await fetch(`${SITE}/api/v1/import`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ fileName: "slashtype.json", content: base64(JSON.stringify(part)) }),
+    }).catch(() => null);
+    const answer = response?.ok ? await response.json().catch(() => null) : null;
+    if (!answer) break;
+    sent ||= answer.added > 0;
+    if (answer.leftOut > 0) break;
+  }
+  return sent;
+}
+
 function post(key, { keyword, name, text }) {
   return fetch(`${SITE}/api/v1/snippets`, {
     method: "POST",
@@ -249,7 +310,10 @@ async function sync() {
   const { key } = await api.storage.local.get("key");
   if (!key) return { ok: false, reason: "not_connected" };
   const answer = await fetchLibrary(key);
-  return answer.ok && (await moveOwn(key)) > 0 ? fetchLibrary(key) : answer;
+  if (!answer.ok) return answer;
+  const moved = await moveOwn(key);
+  const now = moved > 0 ? await fetchLibrary(key) : answer;
+  return now.ok && (await moveWaiting(key)) ? fetchLibrary(key) : now;
 }
 
 async function fetchLibrary(key) {
@@ -278,6 +342,11 @@ async function fetchLibrary(key) {
       text: String(s.text ?? ""),
     })).filter((s) => s.keyword);
     await api.storage.local.set({ remote: { version: Number(answer.version ?? 0), snippets }, plan: planOf(answer.plan), syncedAt: Date.now(), problem: null });
+    const { waiting } = await api.storage.local.get("waiting");
+    if (waiting?.length) {
+      const held = new Set(snippets.map((s) => s.keyword));
+      await api.storage.local.set({ waiting: waiting.filter((s) => !held.has(s.keyword)) });
+    }
     await publish();
     return { ok: true, count: snippets.length };
   });
@@ -406,7 +475,7 @@ async function clearConnection() {
 
 async function status() {
   await writes;
-  const s = await api.storage.local.get(["key", "pairing", "library", "remote", "syncedAt", "problem", "expand", "offer", "plan", "draft", "used", "rated", "own", "today"]);
+  const s = await api.storage.local.get(["key", "pairing", "library", "remote", "syncedAt", "problem", "expand", "offer", "plan", "draft", "used", "rated", "own", "today", "waiting"]);
   return {
     connected: Boolean(s.key),
     pairing: s.pairing ? { code: s.pairing.code, url: s.pairing.url, startedAt: s.pairing.startedAt } : null,
@@ -414,6 +483,7 @@ async function status() {
     remoteCount: s.remote?.snippets?.length ?? 0,
     kept: Array.isArray(s.own) ? s.own.length : 0,
     keptLimit: OWN_LIMIT,
+    waiting: Array.isArray(s.waiting) ? s.waiting.length : 0,
     syncedAt: s.syncedAt ?? null,
     problem: s.problem ?? null,
     expand: s.expand !== false,
@@ -434,10 +504,11 @@ function fromThisExtension(sender) {
   return sender?.id === api.runtime.id && typeof sender?.url === "string" && sender.url.startsWith(api.runtime.getURL(""));
 }
 
-function fromConnectPage(sender) {
+/** Whether a page of the website asks, and which one: `path` says whether its path is the one. */
+function fromSite(sender, path) {
   try {
     const url = new URL(sender?.url ?? "");
-    return url.origin === SITE && url.pathname.startsWith("/app/link/");
+    return url.origin === SITE && path(url.pathname);
   } catch {
     return false;
   }
@@ -445,7 +516,14 @@ function fromConnectPage(sender) {
 
 async function handle(message, sender) {
   const type = message?.type;
-  if (type === "slashtype:poll") return fromConnectPage(sender) ? { state: await poll() } : null;
+  if (type === "slashtype:poll") return fromSite(sender, (path) => path.startsWith("/app/link/")) ? { state: await poll() } : null;
+  // The website's importer: it hears whether a library is connected and how many more fit here, and can add. Nothing else.
+  if (type === "slashtype:room" || type === "slashtype:bring") {
+    if (!fromSite(sender, (path) => path === IMPORT_PAGE)) return null;
+    if (type === "slashtype:bring") return bringIn(message.snippets);
+    const now = await status();
+    return { connected: now.connected, room: Math.max(0, OWN_LIMIT - now.kept), limit: OWN_LIMIT };
+  }
   // A snippet with {clipboard} is going into a mail (content.js, only in Thunderbird, which has the permission for it).
   if (type === "slashtype:clipboard" && inMail && sender?.tab?.type === "messageCompose") return { text: await navigator.clipboard.readText().catch(() => "") };
   if (!fromThisExtension(sender)) return null;
@@ -474,6 +552,7 @@ async function handle(message, sender) {
       if (String(message.url).startsWith("https://")) await openPage(String(message.url));
       return status();
     }
+    case "slashtype:forget-waiting": await commit(() => api.storage.local.remove("waiting")); return status();
     case "slashtype:forget-draft": await api.storage.local.remove("draft"); return status();
     default: return null;
   }

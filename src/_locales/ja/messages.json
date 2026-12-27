@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "すでにSlashtypeをお使いの方や、この定型文をほかの端末でも使いたい方はこちら。"
   },
-  "locale": {
-    "message": "ja"
+  "bringOpen": {
+    "message": "ほかのアプリの定型文を取り込む"
+  },
+  "bringWaiting": {
+    "message": "取り込み済みですが、無料の上限を超えています: $1件。"
   }
 }

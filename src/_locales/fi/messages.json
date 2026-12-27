@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Käytätkö jo Slashtypea, tai haluatko nämä tekstipohjat muillekin laitteillesi?"
   },
-  "locale": {
-    "message": "fi"
+  "bringOpen": {
+    "message": "Tuo tekstipohjia toisesta sovelluksesta"
+  },
+  "bringWaiting": {
+    "message": "Tuotu, mutta yli ilmaisen rajan: $1."
   }
 }

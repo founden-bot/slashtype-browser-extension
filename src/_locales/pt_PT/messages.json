@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Já utiliza o Slashtype ou quer ter estes modelos também nos seus outros dispositivos?"
   },
-  "locale": {
-    "message": "pt_PT"
+  "bringOpen": {
+    "message": "Trazer modelos de outra aplicação"
+  },
+  "bringWaiting": {
+    "message": "Importados, mas acima do limite gratuito: $1."
   }
 }

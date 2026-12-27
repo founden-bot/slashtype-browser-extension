@@ -71,13 +71,23 @@
     line.hidden = !free;
     if (!free) return;
     const count = current?.connected ? current.remoteCount : current?.kept ?? snippets.length;
-    const full = count >= free;
+    const waiting = current?.waiting ?? 0;
+    const full = count >= free || waiting > 0;
     line.classList.toggle("full", full);
-    const upgrade = plan.upgrade ? link(full ? t("planGetUnlimited") : t("planUnlimited"), fromHere(plan.upgrade, full ? "library-full" : "plan-line")) : null;
+    const upgrade = plan.upgrade ? link(full ? t("planGetUnlimited") : t("planUnlimited"), fromHere(plan.upgrade, waiting ? "import-waiting" : full ? "library-full" : "plan-line")) : null;
     line.replaceChildren(
-      `${full ? t("planFull", free) : t("planCount", count, free)} `,
+      `${count >= free ? t("planFull", free) : t("planCount", count, free)} `,
+      ...(waiting ? [`${t("bringWaiting", waiting)} `] : []),
       ...(upgrade ? [upgrade] : []),
+      ...(waiting ? [" ", forgetWaiting()] : []),
     );
+  }
+
+  /** Lets go of the imported snippets that do not fit (background.js, `waiting`). */
+  function forgetWaiting() {
+    const no = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: t("rateNo") });
+    no.addEventListener("click", () => void act("slashtype:forget-waiting"));
+    return no;
   }
 
   /** What Slashtype typed for the person in this browser today, counted here and sent nowhere (content.js). */
@@ -327,6 +337,9 @@
       $("problem").hidden = status.connected || status.problem !== "key_off";
       $("synced").textContent = status.problem === "offline" ? t("syncFailed") : status.syncedAt ? ago(status.syncedAt) : t("notSynced");
       $("edit").href = utm("/app");
+      // The importer hands snippets to the extension of the browser it is open in, so not to a mail program's.
+      $("bring").hidden = Boolean(api.windows?.openDefaultBrowser);
+      $("bring").href = fromHere(`${status.site}/import-snippets`, "bring");
       renderList();
       renderToday();
       renderRate();

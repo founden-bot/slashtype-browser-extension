@@ -953,4 +953,26 @@
     };
     setTimeout(ask, 1500);
   }
+
+  // The website's importer (background.js, IMPORT_PAGE): it reads another app's file in this tab, and hands the snippets
+  // over when the person presses its button. The background answers that page alone; no page is ever told a snippet.
+  if (location.hostname === "slashtype.co" && location.pathname === "/import-snippets" && window === window.top) {
+    const tell = (words) => window.postMessage({ from: "slashtype-extension", ...words }, location.origin);
+    const here = async () => {
+      // An extension that was updated or removed since this page opened throws here: the page then hears nothing.
+      try {
+        const room = await api.runtime.sendMessage({ type: "slashtype:room" });
+        if (room) tell({ says: "here", ...room });
+      } catch { /* the page goes on without the extension */ }
+    };
+    window.addEventListener("message", async (event) => {
+      if (event.source !== window || event.origin !== location.origin || event.data?.from !== "slashtype-site") return;
+      if (event.data.says === "hello") void here();
+      if (event.data.says !== "bring") return;
+      let answer = null;
+      try { answer = await api.runtime.sendMessage({ type: "slashtype:bring", snippets: event.data.snippets }); } catch { /* as above */ }
+      tell({ says: "brought", ...(answer ?? { ok: false }) });
+    });
+    void here();
+  }
 })();

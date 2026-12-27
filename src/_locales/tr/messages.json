@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Slashtype’ı zaten kullanıyor musunuz ya da bu hazır metinleri diğer cihazlarınızda da ister misiniz?"
   },
-  "locale": {
-    "message": "tr"
+  "bringOpen": {
+    "message": "Başka bir uygulamadan hazır metin getir"
+  },
+  "bringWaiting": {
+    "message": "İçe aktarıldı ama ücretsiz sınırın üzerinde: $1."
   }
 }

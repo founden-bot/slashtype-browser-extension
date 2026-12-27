@@ -23,6 +23,12 @@
     box.focus();
   });
 
+  // The importer hands snippets to the extension of the browser it is open in, so not to a mail program's.
+  $("bring-line").hidden = Boolean(api.windows?.openDefaultBrowser);
+  void api.runtime.sendMessage({ type: "slashtype:status" }).then((status) => {
+    if (status?.site) $("bring").href = `${status.site}/import-snippets?utm_source=${status.store}&utm_medium=extension&utm_campaign=welcome`;
+  }).catch(() => {});
+
   $("own-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const problem = $("own-problem");

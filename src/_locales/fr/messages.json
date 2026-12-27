@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Vous utilisez déjà Slashtype, ou voulez ces extraits sur vos autres appareils ?"
   },
-  "locale": {
-    "message": "fr"
+  "bringOpen": {
+    "message": "Importer des extraits d’une autre application"
+  },
+  "bringWaiting": {
+    "message": "Importés, mais au-delà de la limite gratuite : $1."
   }
 }

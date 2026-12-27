@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Folosești deja Slashtype sau vrei aceste șabloane și pe celelalte dispozitive?"
   },
-  "locale": {
-    "message": "ro"
+  "bringOpen": {
+    "message": "Adu șabloane din altă aplicație"
+  },
+  "bringWaiting": {
+    "message": "Importate, dar peste limita gratuită: $1."
   }
 }

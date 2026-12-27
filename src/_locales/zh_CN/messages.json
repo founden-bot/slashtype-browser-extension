@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "已经在用 Slashtype，或者想在其他设备上使用这些快捷短语？"
   },
-  "locale": {
-    "message": "zh_CN"
+  "bringOpen": {
+    "message": "从其他应用导入快捷短语"
+  },
+  "bringWaiting": {
+    "message": "已导入，但超出免费上限：$1 条。"
   }
 }

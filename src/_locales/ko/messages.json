@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "이미 Slashtype을 쓰고 있거나, 이 상용구를 다른 기기에서도 쓰고 싶으세요?"
   },
-  "locale": {
-    "message": "ko"
+  "bringOpen": {
+    "message": "다른 앱의 상용구 가져오기"
+  },
+  "bringWaiting": {
+    "message": "가져왔지만 무료 한도를 넘은 상용구: $1개."
   }
 }

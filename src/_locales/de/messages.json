@@ -263,7 +263,10 @@
   "welcomeConnect": {
     "message": "Nutzt du Slashtype schon, oder möchtest du diese Textbausteine auf deinen anderen Geräten?"
   },
-  "locale": {
-    "message": "de"
+  "bringOpen": {
+    "message": "Textbausteine aus einer anderen App holen"
+  },
+  "bringWaiting": {
+    "message": "Importiert, aber über dem kostenlosen Limit: $1."
   }
 }
