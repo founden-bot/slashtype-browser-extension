@@ -48,14 +48,23 @@ If you are switching from **Text Blaze**, **Magical**, or **TextExpander** on Wi
 
 ## Pricing
 
-- **Free:** Up to 20 snippets on 1 Mac + unlimited browser extensions, no trial timer.
-- **Personal:** **$39 once for life** (no subscription; or $24/yr / $3/mo) for unlimited snippets across up to 5 Macs. For up to 3 Macs, you can also buy the app separately on [Setapp](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions).
-- **Team:** **$240/year flat** (or $29/mo) for up to 25 team Macs, zero per-seat fees. See [slashtype.co/pricing](https://slashtype.co/pricing?utm_source=github).
+- **Free:** up to 20 snippets, in your browser without an account, or in a free library that also types them in every app on one Mac or Windows PC.
+- **Personal:** **$39 once for life** (or $24 a year, or $3 a month) for as many snippets as you like on up to 5 computers, Mac and Windows mixed, and in the browsers you connect. For up to 3 Macs, the Mac app is also sold on [Setapp](https://slashtype.co/setapp?utm_source=github-slashtype-browser-extension&utm_medium=readme&utm_campaign=mac-editions).
+- **Team:** **$240 a year** (or $29 a month), one price for up to 25 computers. See [slashtype.co/pricing](https://slashtype.co/pricing?utm_source=github).
+
+## Coming from Magical or Text Blaze
+
+Read on their own pages on 27 December 2026. We make Slashtype, so the last line says what it does not do.
+
+- **Magical:** its text expander is still in the Chrome Web Store (200,000 users, last updated on 9 December 2026). The company's own website now sells AI agents for healthcare operations: its front page no longer mentions the text expander, and its pricing page leads back to that front page. [What to compare](https://slashtype.co/magical-alternative-mac?utm_source=github)
+- **Text Blaze:** a subscription, $2.99 a month billed yearly for one person and $6.99 a month per person for a business, with forms and rules. [What to compare](https://slashtype.co/text-blaze-alternative?utm_source=github)
+- **Slashtype:** $39 once. In Edge and Firefox it is this extension. In Chrome it works through the Mac or Windows app, which types in every other app too.
+- **What Slashtype does not do:** formatted text, pictures, forms with rules, or filling in a contact's details from the page you are on. If you rely on those, stay with one that has them.
 
 ## Free Tools for Switchers
 
 - [Free Local Snippet Format Converter](https://slashtype.co/snippet-converter?utm_source=github) (TextExpander CSV, Raycast JSON, Alfred `.alfredsnippets`, Espanso YAML, aText, macOS `.plist`)
-- [Text Blaze Alternative for Mac](https://slashtype.co/text-blaze-alternative?utm_source=github) · [Magical Alternative for Mac](https://slashtype.co/magical-alternative-mac?utm_source=github) · [TextExpander Alternative](https://slashtype.co/textexpander-alternative?utm_source=github)
+- [Text Blaze alternative](https://slashtype.co/text-blaze-alternative?utm_source=github) · [Magical Alternative for Mac](https://slashtype.co/magical-alternative-mac?utm_source=github) · [TextExpander Alternative](https://slashtype.co/textexpander-alternative?utm_source=github)
 
 ## License
 
