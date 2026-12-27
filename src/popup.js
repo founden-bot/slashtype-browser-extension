@@ -70,7 +70,7 @@
     const free = plan && !plan.personal ? plan.freeSnippets : null;
     line.hidden = !free;
     if (!free) return;
-    const count = current?.connected ? snippets.length : current?.kept ?? snippets.length;
+    const count = current?.connected ? current.remoteCount : current?.kept ?? snippets.length;
     const full = count >= free;
     line.classList.toggle("full", full);
     const upgrade = plan.upgrade ? link(full ? t("planGetUnlimited") : t("planUnlimited"), fromHere(plan.upgrade, full ? "library-full" : "plan-line")) : null;
@@ -317,6 +317,7 @@
       const adding = !$("add").hidden;
       show(adding ? "add" : "library");
       const stored = await api.storage.local.get("library");
+      if (current !== status) return;
       snippets = Array.isArray(stored.library?.snippets) ? stored.library.snippets : [];
       $("expand").checked = status.expand;
       $("offer").checked = status.offer;
@@ -338,11 +339,14 @@
     $("pairing-code").textContent = status.pairing.code;
   }
 
+  let action = 0;
   async function act(type, extra) {
+    const request = ++action;
     try {
-      await render(await send(type, extra));
+      const result = await send(type, extra);
+      if (request === action) await render(result);
     } catch (error) {
-      await render({ error: String(error?.message ?? error) });
+      if (request === action) await render({ error: String(error?.message ?? error) });
     }
   }
 
@@ -393,8 +397,9 @@
   });
 
   void act("slashtype:status").then(async () => {
-    // A library older than a few minutes is fetched again while the window is open.
-    if (current?.connected && (!current.syncedAt || Date.now() - current.syncedAt > 5 * 60 * 1000)) await act("slashtype:sync");
+    // Check a full free library on reopening, including straight back from a purchase.
+    const atLimit = current?.plan?.freeSnippets && current.remoteCount >= current.plan.freeSnippets;
+    if (current?.connected && (atLimit || !current.syncedAt || Date.now() - current.syncedAt > 5 * 60 * 1000)) await act("slashtype:sync");
     else if (current?.pairing) await act("slashtype:sync");
   });
 })();

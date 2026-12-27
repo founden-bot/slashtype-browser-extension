@@ -84,18 +84,25 @@ function starters() {
   return [1, 2, 3].map((n) => ({ keyword: t(`starter${n}Keyword`), name: t(`starter${n}Name`), text: t(`starter${n}Text`), starter: true }));
 }
 
-let ownChain = Promise.resolve();
-/** One change of the kept snippets at a time, so two windows never write over each other. */
+// Local edits, connection changes and network results share one write queue.
+// Network requests never hold it, so Disconnect works even when a server is slow.
+let writes = Promise.resolve();
+function commit(change) {
+  const next = writes.then(change);
+  writes = next.catch(() => {});
+  return next;
+}
+let pairingRequest = 0;
+let reading = 0;
 function changeOwn(change) {
-  const next = ownChain.then(async () => {
-    const list = await own();
-    const answer = await change(list);
-    if (answer?.list) await api.storage.local.set({ own: answer.list });
-    await publish();
+  return commit(async () => {
+    const answer = await change(await own());
+    if (answer?.list) {
+      await api.storage.local.set({ own: answer.list });
+      await publish();
+    }
     return answer?.result ?? null;
   });
-  ownChain = next.catch(() => {});
-  return next;
 }
 
 /** Keeps a snippet in this browser: a new one, or in place of the one with keyword `was`. */
@@ -123,19 +130,23 @@ function deleteOwn(keyword) {
 
 /** Adds the snippets made in this browser to the connected library, as far as it has room; what it takes leaves `own`.
  *  Answers how many it took. */
-async function moveOwn() {
+async function moveOwn(expected) {
   const { key, remote, plan } = await api.storage.local.get(["key", "remote", "plan"]);
-  if (!key || !remote) return 0;
+  if (!key || key !== expected || !remote) return 0;
   const taken = new Set(remote.snippets.map((s) => s.keyword));
   const room = plan && !plan.personal && plan.freeSnippets ? plan.freeSnippets - remote.snippets.length : Infinity;
   let moved = 0;
   for (const s of (await own()).filter((x) => !x.starter && !taken.has(x.keyword))) {
-    if (moved >= room) break;
+    if (moved >= room || (await api.storage.local.get("key")).key !== key) break;
     const response = await post(key, s).catch(() => null);
     if (!response || (!response.ok && response.status !== 400 && response.status !== 409)) break;
     if (!response.ok) continue;
     moved++;
-    await changeOwn((list) => ({ list: list.filter((x) => x.keyword !== s.keyword) }));
+    // A successful upload confirms only the exact copy sent, never a later edit.
+    await changeOwn(async (list) => {
+      if ((await api.storage.local.get("key")).key !== key) return;
+      return { list: list.filter(x => x.keyword !== s.keyword || x.text !== s.text || x.name !== s.name) };
+    });
   }
   return moved;
 }
@@ -157,14 +168,20 @@ function form(fields) {
 }
 
 async function startPairing({ open = true } = {}) {
+  const request = ++pairingRequest;
+  await commit(() => api.storage.local.remove("pairing"));
   const response = await fetch(`${SITE}/api/apps/pair`, { method: "POST", body: form({ app: "browser", from: STORE }) });
   const answer = await response.json().catch(() => null);
   if (!response.ok || !answer?.code) {
     throw new Error(answer?.error === "busy" ? t("busy") : t("unreachable"));
   }
   const pairing = { code: answer.code, secret: answer.secret, url: answer.url, startedAt: Date.now() };
-  await api.storage.local.set({ pairing, problem: null });
-  await api.alarms.create("pair", { periodInMinutes: 0.5 });
+  if (!await commit(async () => {
+    if (request !== pairingRequest || (await api.storage.local.get("key")).key) return false;
+    await api.storage.local.set({ pairing, problem: null });
+    await api.alarms.create("pair", { periodInMinutes: 0.5 });
+    return true;
+  })) return null;
   if (open) await openPage(pairing.url);
   void pollSoon();
   return pairing;
@@ -192,19 +209,23 @@ async function pollOnce() {
     return "waiting";
   }
   const state = answer?.state ?? "waiting";
-  if (state === "ready" && answer.key) {
-    await api.storage.local.set({ key: answer.key, connectedAt: Date.now(), problem: null });
+  const ready = state === "ready" && answer.key;
+  if (!ready && !["expired", "claimed", "unknown"].includes(state)) return "waiting";
+  const applied = await commit(async () => {
+    const active = await api.storage.local.get(["pairing", "key"]);
+    if (active.key || active.pairing?.secret !== pairing.secret) return false;
+    if (ready) {
+      reading++;
+      await api.storage.local.remove(["remote", "plan", "syncedAt"]);
+      await api.storage.local.set({ key: answer.key, connectedAt: Date.now(), problem: null });
+    }
     await api.storage.local.remove("pairing");
     await api.alarms.clear("pair");
-    await sync();
-    return "ready";
-  }
-  if (state === "expired" || state === "claimed" || state === "unknown") {
-    await api.storage.local.remove("pairing");
-    await api.alarms.clear("pair");
-    return state;
-  }
-  return "waiting";
+    return true;
+  });
+  if (!applied) return "none";
+  if (ready) await sync();
+  return state;
 }
 
 let pollingSoon = false;
@@ -225,38 +246,41 @@ async function pollSoon() {
 
 /** Fetches the library, adds to it what was made here before it was connected, and keeps it. */
 async function sync() {
-  const answer = await fetchLibrary();
-  return answer.ok && (await moveOwn()) > 0 ? fetchLibrary() : answer;
-}
-
-/** A key that was turned off disconnects this browser. */
-async function fetchLibrary() {
   const { key } = await api.storage.local.get("key");
   if (!key) return { ok: false, reason: "not_connected" };
-  let response;
+  const answer = await fetchLibrary(key);
+  return answer.ok && (await moveOwn(key)) > 0 ? fetchLibrary(key) : answer;
+}
+
+async function fetchLibrary(key) {
+  if ((await api.storage.local.get("key")).key !== key) return { ok: false, reason: "not_connected" };
+  const request = ++reading;
+  let response, answer;
   try {
     response = await fetch(`${SITE}/api/v1/snippets?store=${encodeURIComponent(STORE)}`, { headers: { Authorization: `Bearer ${key}` }, cache: "no-store" });
+    if (response.ok) answer = await response.json();
   } catch {
-    await api.storage.local.set({ problem: "offline" });
-    return { ok: false, reason: "offline" };
+    // Keep the last complete library when a connection fails or data is incomplete.
   }
-  if (response.status === 401) {
-    await keyOff();
-    return { ok: false, reason: "key_off" };
-  }
-  if (!response.ok) {
-    await api.storage.local.set({ problem: "offline" });
-    return { ok: false, reason: "offline" };
-  }
-  const answer = await response.json().catch(() => null);
-  const snippets = (Array.isArray(answer?.snippets) ? answer.snippets : []).map((s) => ({
-    keyword: String(s.keyword ?? ""),
-    name: String(s.name ?? ""),
-    text: String(s.text ?? ""),
-  })).filter((s) => s.keyword);
-  await api.storage.local.set({ remote: { version: Number(answer?.version ?? 0), snippets }, plan: planOf(answer?.plan), syncedAt: Date.now(), problem: null });
-  await publish();
-  return { ok: true, count: snippets.length };
+  return commit(async () => {
+    if (request !== reading || (await api.storage.local.get("key")).key !== key) return { ok: false, reason: "stale" };
+    if (response?.status === 401) {
+      await keyOff();
+      return { ok: false, reason: "key_off" };
+    }
+    if (!Array.isArray(answer?.snippets) || !answer?.plan) {
+      await api.storage.local.set({ problem: "offline" });
+      return { ok: false, reason: "offline" };
+    }
+    const snippets = answer.snippets.map((s) => ({
+      keyword: String(s.keyword ?? ""),
+      name: String(s.name ?? ""),
+      text: String(s.text ?? ""),
+    })).filter((s) => s.keyword);
+    await api.storage.local.set({ remote: { version: Number(answer.version ?? 0), snippets }, plan: planOf(answer.plan), syncedAt: Date.now(), problem: null });
+    await publish();
+    return { ok: true, count: snippets.length };
+  });
 }
 
 /** The library's plan as the site states it; an upgrade address is kept only when it is the site's own. */
@@ -290,12 +314,16 @@ async function addSnippet(fields) {
     return { ok: false, reason: "offline", error: t("unreachable") };
   }
   const answer = await response.json().catch(() => null);
-  if (response.status === 401) {
-    await keyOff();
+  const same = await commit(async () => {
+    if ((await api.storage.local.get("key")).key !== key) return false;
+    if (response.status === 401) await keyOff();
+    if (response.ok) await api.storage.local.remove("draft");
+    return true;
+  });
+  if (!same || response.status === 401) {
     return { ok: false, reason: "key_off", error: t("keyOffShort") };
   }
   if (response.ok) {
-    await api.storage.local.remove("draft");
     await sync();
     return { ok: true, keyword: String(answer?.added?.keyword ?? body.keyword) };
   }
@@ -363,7 +391,13 @@ api.compose?.onBeforeSend.addListener(async (tab) => {
   await api.tabs.sendMessage(tab.id, { type: "slashtype:sending" }).catch(() => {});
 });
 
-async function disconnect() {
+function disconnect() {
+  pairingRequest++;
+  reading++;
+  return commit(clearConnection);
+}
+
+async function clearConnection() {
   await api.storage.local.remove(["key", "remote", "syncedAt", "pairing", "connectedAt", "plan", "draft"]);
   await api.storage.local.set({ problem: null });
   await api.alarms.clear("pair");
@@ -371,11 +405,13 @@ async function disconnect() {
 }
 
 async function status() {
-  const s = await api.storage.local.get(["key", "pairing", "library", "syncedAt", "problem", "expand", "offer", "plan", "draft", "used", "rated", "own", "today"]);
+  await writes;
+  const s = await api.storage.local.get(["key", "pairing", "library", "remote", "syncedAt", "problem", "expand", "offer", "plan", "draft", "used", "rated", "own", "today"]);
   return {
     connected: Boolean(s.key),
     pairing: s.pairing ? { code: s.pairing.code, url: s.pairing.url, startedAt: s.pairing.startedAt } : null,
     count: s.library?.snippets?.length ?? 0,
+    remoteCount: s.remote?.snippets?.length ?? 0,
     kept: Array.isArray(s.own) ? s.own.length : 0,
     keptLimit: OWN_LIMIT,
     syncedAt: s.syncedAt ?? null,
@@ -427,7 +463,7 @@ async function handle(message, sender) {
     }
     case "slashtype:sync": {
       if ((await api.storage.local.get("pairing")).pairing) await poll();
-      await sync();
+      else await sync();
       return status();
     }
     case "slashtype:disconnect": await disconnect(); return status();
