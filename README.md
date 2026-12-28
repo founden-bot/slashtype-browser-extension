@@ -2,6 +2,8 @@
 
 > **Try live in your browser (zero install):** test `/keyword` expansion with Tab-filled `[blanks]` in the [Slashtype Playground](https://slashtype.co/playground?utm_source=github-browser-ext&utm_medium=readme&utm_campaign=browser-tryout), or drop your TextExpander / Raycast / Alfred / Espanso file into the [local browser importer](https://slashtype.co/import-snippets?utm_source=github-browser-ext&utm_medium=readme&utm_campaign=browser-tryout).
 
+- **Live on Google Workspace Marketplace (Gmail Add-on):** [Slashtype for Gmail](https://workspace.google.com/marketplace/app/slashtype_text_expander_and_canned_respo/531809974917) — 1-click canned responses in Gmail web & mobile, **compose-only permission (cannot read your mail)**, 20 free snippets with your Google account, 29 languages, synced to Mac, Windows & phones ([slashtype.co/gmail](https://slashtype.co/gmail?utm_source=github-readme)).
+
 [Slashtype](https://slashtype.co/browser-extension?utm_source=github) turns a short `/keyword` into your full text in any text box on the web: web mail, help desks, CRMs, chat, forms. `{date}`, `{time}`, `{clipboard}`, `{cursor}` and `{uuid}` fill themselves in.
 
 **Snippets with blanks (from 1.7.0):** write what changes each time in square brackets, like `Dear [name], see you on [day].` When the snippet goes in, the first one is selected: type over it, and Tab goes to the next. After the last one, Tab puts the cursor at the end of the snippet.
