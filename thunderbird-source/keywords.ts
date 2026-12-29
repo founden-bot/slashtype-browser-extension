@@ -7,6 +7,10 @@
  *     punctuation (never inside a word or a path such as "src/fix").
  *   - When one keyword is the start of another ("/mo" and "/monitor"), the shorter one waits for the next key: a
  *     space, Return or punctuation expands it; another letter keeps typing towards the longer one.
+ *   - A keyword that is a plain word ("pt", "omw", "24h") always waits like that, so it never cuts into a longer word
+ *     ("ptosis"). Typed with a capital ("Pt"), its text begins with one too; "PT" is left alone.
+ *     (From 29 Dec 2026: Mac 0.3.24, Windows 1.5.0, the browser extension 1.8.4. Before them, and in the editions that
+ *     are still to follow, a plain word expands at its last letter; knowledge node plain-words-wait-dec29 lists them.)
  */
 
 export const KEYWORD_MAX = 64;
@@ -18,6 +22,46 @@ export type SnippetFields = { keyword: string; name: string; text: string };
 /** The demo's sample keywords start at the same boundaries as the Mac matcher. */
 export function isKeywordBoundary(before: string): boolean {
   return !/[\p{Letter}\p{Mark}\p{Number}/\\.:_~@$%#&=+\-]$/u.test(before);
+}
+
+const LETTERISH = /[\p{Letter}\p{Mark}\p{Number}]/u;
+/** Chinese, Japanese and Thai put no spaces between words, so there is no end to wait for. */
+const SPACELESS = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}ー]/u;
+
+/** Whether a keyword begins and ends as ordinary words do, so it waits for the end of the word. */
+export function waitsForWordEnd(keyword: string): boolean {
+  const letters = Array.from(keyword);
+  return [letters[0], letters[letters.length - 1]].every((c) => c && LETTERISH.test(c) && !SPACELESS.test(c));
+}
+
+/** The text with its first letter as a capital. */
+export function capitalized(text: string): string {
+  const first = Array.from(text.slice(0, 2))[0] ?? "";
+  const capital = first.toUpperCase();
+  return Array.from(capital).length === 1 ? capital + text.slice(first.length) : text;
+}
+
+/** What the last typed character sets off in a demo, by the rules above. `before` is the text up to the cursor. The
+ *  answer: the sample, the text ahead of its keyword, the character that ended it (it stays behind the snippet), and
+ *  how the snippet's text goes in (with a capital when the keyword was typed with one). */
+export function expansionAt<T extends { keyword: string }>(before: string, samples: readonly T[]): { sample: T; head: string; after: string; as: (text: string) => string } | null {
+  const own = new Set(samples.map((s) => s.keyword).filter(Boolean));
+  const spellings = samples.filter((s) => s.keyword).flatMap((sample) => {
+    const { keyword } = sample;
+    const capital = waitsForWordEnd(keyword) && keyword === keyword.toLowerCase() ? capitalized(keyword) : keyword;
+    return [{ typed: keyword, sample, as: (text: string) => text }, ...(own.has(capital) ? [] : [{ typed: capital, sample, as: capitalized }])];
+  }).sort((a, b) => b.typed.length - a.typed.length);
+  const waits = (typed: string) => waitsForWordEnd(typed) || spellings.some((s) => s.typed !== typed && s.typed.startsWith(typed));
+  const after = Array.from(before.slice(-2)).pop() ?? "";
+  const ended = /\s/u.test(after) || !(LETTERISH.test(after) || ["_", "-", "/"].includes(after));
+  for (const [text, waited] of [[before, false], [before.slice(0, before.length - after.length), true]] as const) {
+    if (waited && !ended) break;
+    for (const { typed, sample, as } of spellings) {
+      const head = text.slice(0, text.length - typed.length);
+      if (waits(typed) === waited && text.endsWith(typed) && isKeywordBoundary(head)) return { sample, head, after: waited ? after : "", as };
+    }
+  }
+  return null;
 }
 
 /** The keyword as stored: trimmed. Null with a reason when it cannot be a keyword. */

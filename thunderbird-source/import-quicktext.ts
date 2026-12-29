@@ -6,7 +6,7 @@
  *
  * - Most of its people pick a template from a menu and give it no keyword, so one without gets its name as its keyword
  *   ("Payment reminder" is /payment-reminder). One with a keyword keeps it: Quicktext waits for Tab after it, so these
- *   come in with a / in front by default (slashByDefault).
+ *   come in as they are, and expand at the space after them (slashByDefault).
  * - An HTML template comes in as its text: Slashtype's snippets are plain text.
  * - [[CURSOR]], [[CLIPBOARD]], [[DATE]] and [[TIME]] become Slashtype's own, and [[TEXT=group|name]] the text of that
  *   template. Recipient and sender details, questions and selected text become manual Tab fields. A choice is a prompt

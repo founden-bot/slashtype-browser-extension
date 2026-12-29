@@ -6,6 +6,9 @@ const exports = {};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TEXT_MAX = exports.NAME_MAX = exports.KEYWORD_MAX = void 0;
 exports.isKeywordBoundary = isKeywordBoundary;
+exports.waitsForWordEnd = waitsForWordEnd;
+exports.capitalized = capitalized;
+exports.expansionAt = expansionAt;
 exports.checkKeyword = checkKeyword;
 exports.checkSnippet = checkSnippet;
 exports.overlaps = overlaps;
@@ -16,6 +19,38 @@ exports.NAME_MAX = 200;
 exports.TEXT_MAX = 100_000;
 function isKeywordBoundary(before) {
     return !/[\p{Letter}\p{Mark}\p{Number}/\\.:_~@$%#&=+\-]$/u.test(before);
+}
+const LETTERISH = /[\p{Letter}\p{Mark}\p{Number}]/u;
+const SPACELESS = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}ー]/u;
+function waitsForWordEnd(keyword) {
+    const letters = Array.from(keyword);
+    return [letters[0], letters[letters.length - 1]].every((c) => c && LETTERISH.test(c) && !SPACELESS.test(c));
+}
+function capitalized(text) {
+    const first = Array.from(text.slice(0, 2))[0] ?? "";
+    const capital = first.toUpperCase();
+    return Array.from(capital).length === 1 ? capital + text.slice(first.length) : text;
+}
+function expansionAt(before, samples) {
+    const own = new Set(samples.map((s) => s.keyword).filter(Boolean));
+    const spellings = samples.filter((s) => s.keyword).flatMap((sample) => {
+        const { keyword } = sample;
+        const capital = waitsForWordEnd(keyword) && keyword === keyword.toLowerCase() ? capitalized(keyword) : keyword;
+        return [{ typed: keyword, sample, as: (text) => text }, ...(own.has(capital) ? [] : [{ typed: capital, sample, as: capitalized }])];
+    }).sort((a, b) => b.typed.length - a.typed.length);
+    const waits = (typed) => waitsForWordEnd(typed) || spellings.some((s) => s.typed !== typed && s.typed.startsWith(typed));
+    const after = Array.from(before.slice(-2)).pop() ?? "";
+    const ended = /\s/u.test(after) || !(LETTERISH.test(after) || ["_", "-", "/"].includes(after));
+    for (const [text, waited] of [[before, false], [before.slice(0, before.length - after.length), true]]) {
+        if (waited && !ended)
+            break;
+        for (const { typed, sample, as } of spellings) {
+            const head = text.slice(0, text.length - typed.length);
+            if (waits(typed) === waited && text.endsWith(typed) && isKeywordBoundary(head))
+                return { sample, head, after: waited ? after : "", as };
+        }
+    }
+    return null;
 }
 function checkKeyword(raw) {
     const keyword = raw.trim();
@@ -56,27 +91,41 @@ function importKeyword(keyword, slash) {
 
 return exports;
 })();
-// import-blanks.ts
+// blanks.ts
 const part1 = (() => {
 const exports = {};
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.findBlanks = findBlanks;
-exports.cleanBlankLabel = cleanBlankLabel;
+exports.blanksIn = blanksIn;
 const BLANK = /(?<![\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}_\])!\\[$])\[(?=\p{L}|\d[^[\]\n]* [^[\]\n]*\p{L}|\d[^[\]\n]*\p{L}[^[\]\n]* )([^[\]\n"`{}<>=\\|]{2,60})\](?![([]|: ?https?:)/gu;
-function findBlanks(text) {
-    if (!text || !text.includes("["))
+function blanksIn(text) {
+    if (!text?.includes('['))
         return [];
     const found = [];
     for (const m of text.matchAll(BLANK)) {
-        const idx = m.index ?? 0;
-        const opensLine = idx === 0 || text[idx - 1] === "\n";
-        if (m[1] === "sic" || (opensLine && m[1] === m[1].toUpperCase() && m[1] !== m[1].toLowerCase()))
+        const start = m.index ?? 0;
+        const label = m[1];
+        if (m[0] === text.trim())
+            return [];
+        const opensLine = start === 0 || text[start - 1] === '\n';
+        if (label === 'sic' || (opensLine && label === label.toUpperCase() && label !== label.toLowerCase()))
             continue;
-        found.push({ start: idx, end: idx + m[0].length, label: m[1] });
+        found.push({ start, end: start + m[0].length, label });
     }
     return found;
 }
+
+return exports;
+})();
+// import-blanks.ts
+const part2 = (() => {
+const exports = {};
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.findBlanks = void 0;
+exports.cleanBlankLabel = cleanBlankLabel;
+const blanks_1 = part1;
+exports.findBlanks = blanks_1.blanksIn;
 function cleanBlankLabel(raw, fallback) {
     const cleaned = raw
         .replace(/[[\]\n"`{}<>=\\|]/g, " ")
@@ -93,7 +142,7 @@ function cleanBlankLabel(raw, fallback) {
 return exports;
 })();
 // import-quicktext.ts
-const part2 = (() => {
+const part3 = (() => {
 const exports = {};
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -102,7 +151,7 @@ exports.isQuicktext = isQuicktext;
 exports.quicktextEntries = quicktextEntries;
 exports.quicktextXmlEntries = quicktextXmlEntries;
 exports.keywordNamer = keywordNamer;
-const import_blanks_1 = part1;
+const import_blanks_1 = part2;
 const ENTITIES = {
     amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", auml: "ä", ouml: "ö", uuml: "ü", Auml: "Ä", Ouml: "Ö", Uuml: "Ü", szlig: "ß",
     eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", euro: "€", copy: "©", reg: "®", ndash: "\u2013", mdash: "\u2014", hellip: "…",
@@ -260,7 +309,7 @@ function read(templates) {
 return exports;
 })();
 // import-parts.ts
-const part3 = (() => {
+const part4 = (() => {
 const exports = {};
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -306,5 +355,5 @@ function importParts(rows, base = "converted-snippets") {
 
 return exports;
 })();
-globalThis.SlashtypeReader = Object.assign({}, part0, part1, part2, part3);
+globalThis.SlashtypeReader = Object.assign({}, part0, part1, part2, part3, part4);
 })();

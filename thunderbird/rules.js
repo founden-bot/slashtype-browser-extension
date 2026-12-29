@@ -9,6 +9,8 @@
  *     between them (Chinese, Japanese, Thai) one that begins with a sign may follow a letter ("地址是/addr").
  *   - When one keyword is the start of another ("/mo" and "/monitor"), the shorter waits for the next key: a space,
  *     Return, Tab or punctuation expands it (and stays after the text); a letter or digit goes on towards the longer.
+ *   - A keyword that is a plain word ("pt", "omw", "24h") always waits like that, so it never cuts into a longer word
+ *     ("ptosis"). Typed with a capital ("Pt"), its text begins with one too; "PT" is left alone.
  *
  * Placeholders: {clipboard}, {cursor}, {date}, {time}, {datetime}, {day}, {uuid}, with Raycast's attributes
  * ({date format="yyyy-MM-dd" offset="+3d"}) or Alfred's spelling ({date:short}, {date +1w:dd.MM.yy}). Anything else in
@@ -47,25 +49,48 @@
     return tail[tail.length - 1] || "";
   }
 
-  /** The library's keywords, ready to match: the keywords, every start of one, each keyword's last character, and the
-   *  signs keywords begin with ("/", ";"), where the list of offers may start. */
+  /** Whether a keyword begins and ends as ordinary words do, in a language that puts spaces between words. */
+  function isPlainWord(keyword) {
+    const chars = Array.from(keyword);
+    return [chars[0], chars[chars.length - 1]].every((c) => c && LETTERISH.test(c) && !SPACELESS.test(c));
+  }
+
+  /** The text with its first letter as a capital. */
+  function capitalized(text) {
+    const first = Array.from(text.slice(0, 2))[0] || "";
+    const capital = first.toUpperCase();
+    return Array.from(capital).length === 1 ? capital + text.slice(first.length) : text;
+  }
+
+  /** The library's keywords, ready to match: the keywords, every start of one (and each plain word itself, which waits
+   *  for its end), each keyword's last character, the signs keywords begin with ("/", ";"), where the list of offers may
+   *  start, and every way a keyword may be typed, the longest first ("Pt" for "pt", unless "Pt" is one of its own). */
   function index(keywords) {
     const set = new Set();
     for (const raw of keywords || []) {
       const keyword = String(raw || "");
       if (keyword && !SPACE.test(keyword)) set.add(keyword);
     }
+    const capitals = new Map();
+    for (const keyword of set) {
+      if (!isPlainWord(keyword) || keyword !== keyword.toLowerCase()) continue;
+      const capital = capitalized(keyword);
+      if (capital !== keyword && !set.has(capital)) capitals.set(capital, keyword);
+    }
     const prefixes = new Set();
     const lastChars = new Set();
     const firstSigns = new Set();
-    for (const keyword of set) {
+    for (const keyword of [...set, ...capitals.keys()]) {
       const chars = Array.from(keyword);
       for (let i = 1; i < chars.length; i++) prefixes.add(chars.slice(0, i).join(""));
+      if (isPlainWord(keyword)) prefixes.add(keyword);
       lastChars.add(chars[chars.length - 1]);
       if (!LETTERISH.test(chars[0])) firstSigns.add(chars[0]);
     }
-    const longestFirst = [...set].sort((a, b) => b.length - a.length);
-    return { set, prefixes, lastChars, firstSigns, longestFirst };
+    const byLength = (a, b) => b.length - a.length;
+    const longestFirst = [...set].sort(byLength);
+    const spellings = [...set, ...capitals.keys()].sort(byLength);
+    return { set, capitals, prefixes, lastChars, firstSigns, longestFirst, spellings };
   }
 
   /** Whether a typed character could finish a keyword or end a waiting one (cheap test before reading the field). */
@@ -77,6 +102,7 @@
    * What to expand, given the text before the caret (ending with the character just typed). `atStart` says whether
    * that text begins where the field (or the block) begins. Answers { keyword, start, end, after }: replace
    * text[start, end) with the snippet; `after` is the character that ended a waiting keyword, which stays after it.
+   * `capital: true` beside them when a plain word was typed with a capital, so its text begins with one.
    * `late`: the text before that character came through an input method (Korean, Japanese, Chinese, an accent made of
    * two keys), which hands a word over only with the key after it, so any keyword may have waited for this one.
    */
@@ -84,20 +110,19 @@
     if (!text || idx.set.size === 0) return null;
     const boundaryAt = (source, start) =>
       start === 0 ? atStart : startsAfter(lastCodePoint(source.slice(0, start)), !LETTERISH.test(source[start]));
-    for (const keyword of idx.longestFirst) {
-      if (idx.prefixes.has(keyword)) continue;
-      if (text.endsWith(keyword) && boundaryAt(text, text.length - keyword.length)) {
-        return { keyword, start: text.length - keyword.length, end: text.length, after: "" };
-      }
+    const found = (typed, end, after) => {
+      const keyword = idx.capitals.get(typed);
+      return { keyword: keyword ?? typed, start: end - typed.length, end, after, ...(keyword ? { capital: true } : {}) };
+    };
+    for (const typed of idx.spellings) {
+      if (!idx.prefixes.has(typed) && text.endsWith(typed) && boundaryAt(text, text.length - typed.length)) return found(typed, text.length, "");
     }
-    const typed = lastCodePoint(text);
-    if (!ends(typed)) return null;
-    const head = text.slice(0, text.length - typed.length);
-    for (const keyword of idx.longestFirst) {
-      if (!late && !idx.prefixes.has(keyword)) continue;
-      if (head.endsWith(keyword) && boundaryAt(head, head.length - keyword.length)) {
-        return { keyword, start: head.length - keyword.length, end: head.length, after: typed };
-      }
+    const last = lastCodePoint(text);
+    if (!ends(last)) return null;
+    const head = text.slice(0, text.length - last.length);
+    for (const typed of idx.spellings) {
+      if (!late && !idx.prefixes.has(typed)) continue;
+      if (head.endsWith(typed) && boundaryAt(head, head.length - typed.length)) return found(typed, head.length, last);
     }
     return null;
   }
@@ -277,13 +302,15 @@
   const BLANK = /(?<![\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}_\])!\\[$])\[(?=\p{L}|\d[^[\]\n]* [^[\]\n]*\p{L}|\d[^[\]\n]*\p{L}[^[\]\n]* )([^[\]\n"`{}<>=\\|]{2,60})\](?![([]|: ?https?:)/gu;
 
   /** The blanks of a snippet's text, in order: { start, end }. A label in capitals that opens a line ("[URGENT] ...") is
-   *  part of the text, and so is "[sic]". */
+   *  part of the text, and so is "[sic]". Brackets that are the whole snippet are a mark the person writes ("[inaudible]",
+   *  "[crosstalk]" in a transcript), never something to fill in. */
   function blanks(text) {
     if (!text || !text.includes("[")) return [];
     const found = [];
     for (const m of text.matchAll(BLANK)) {
       const opensLine = m.index === 0 || text[m.index - 1] === "\n";
       if (m[1] === "sic" || (opensLine && m[1] === m[1].toUpperCase() && m[1] !== m[1].toLowerCase())) continue;
+      if (m[0] === text.trim()) return [];
       found.push({ start: m.index, end: m.index + m[0].length });
     }
     return found;
@@ -336,5 +363,5 @@
     return Array.from(text).length;
   }
 
-  root.SlashtypeRules = { startsAfter, ends, index, mayExpand, match, offers, needsClipboard, fill, blanks, typedFor, dayOf, formatPattern, graphemes };
+  root.SlashtypeRules = { startsAfter, ends, isPlainWord, capitalized, index, mayExpand, match, offers, needsClipboard, fill, blanks, typedFor, dayOf, formatPattern, graphemes };
 })(typeof globalThis !== "undefined" ? globalThis : this);

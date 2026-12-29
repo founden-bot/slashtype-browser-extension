@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const common = ["import-parts"];
-const quicktext = ["keywords", "import-blanks", "import-quicktext", ...common];
+const quicktext = ["keywords", "blanks", "import-blanks", "import-quicktext", ...common];
 
 function sharedReader(ts, dir, name, files) {
   const built = new Map();

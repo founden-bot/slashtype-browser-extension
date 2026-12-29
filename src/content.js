@@ -169,9 +169,15 @@
     return { text: el.value.slice(from, caret), from };
   }
 
+  /** A keyword's text, as it goes in: with a capital when the keyword was typed with one (rules.js, match). */
+  function textFor(keyword, capital) {
+    const text = texts.get(keyword);
+    return capital && text != null ? R.capitalized(text) : text;
+  }
+
   /** Puts the snippet in place of its keyword, el.value[start, end). */
-  async function putInValue(el, { keyword, start, end, typed = keyword, after = "" }) {
-    const snippet = texts.get(keyword);
+  async function putInValue(el, { keyword, capital, start, end, typed = keyword, after = "" }) {
+    const snippet = textFor(keyword, capital);
     if (snippet == null) return;
     const value = await filled(snippet);
     if (el.value.slice(start, end) !== typed || el.value.slice(end, end + after.length) !== after) return;
@@ -405,8 +411,8 @@
   }
 
   /** Puts the snippet in place of its keyword, node.data[start, end). */
-  async function putInRich(host, { node, keyword, start, end, typed = keyword, after = "" }) {
-    const snippet = texts.get(keyword);
+  async function putInRich(host, { node, keyword, capital, start, end, typed = keyword, after = "" }) {
+    const snippet = textFor(keyword, capital);
     if (snippet == null) return;
     const value = await filled(snippet);
     if (!node.isConnected || node.data.slice(start, end) !== typed) return;
@@ -512,8 +518,8 @@
 
   /** Puts the snippet in place of its keyword, characters [start, end) since the caret was last put somewhere. What was
    *  typed after it meanwhile goes in again behind it (or stays untouched when ending in a trailing space). */
-  async function putInDocs(el, { keyword, start, end, typed = keyword }, trail = "") {
-    const snippet = texts.get(keyword);
+  async function putInDocs(el, { keyword, capital, start, end, typed = keyword }, trail = "") {
+    const snippet = textFor(keyword, capital);
     if (snippet == null) return;
     const value = await filled(snippet);
     if (start < gone || recent.slice(start - gone, end - gone) !== typed) return;
@@ -542,7 +548,7 @@
         event.stopImmediatePropagation();
         closeOffers();
         const { shiftKey, keyCode } = event;
-        const at = { ...hit, start: gone + hit.start, end: gone + hit.end };
+        const at = { ...hit, typed: recent.slice(hit.start, hit.end), start: gone + hit.start, end: gone + hit.end };
         if (key === "Enter" && !shiftKey) {
           void tick().then(() => putInDocs(field.el, at, "\n")).then(forget);
         } else {
@@ -773,7 +779,7 @@
     begun = false;
     looks++;
     closeOffers();
-    const at = { ...hit, start: gone + hit.start, end: gone + hit.end };
+    const at = { ...hit, typed: recent.slice(hit.start, hit.end), start: gone + hit.start, end: gone + hit.end };
     void tick().then(() => putInDocs(field.el, at));
   }
 
