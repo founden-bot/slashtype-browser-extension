@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="qtImport">Quicktext</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="quicktext.css">
+</head>
+<body>
+  <main>
+    <header><img src="icons/icon-48.png" width="28" height="28" alt=""><span class="brand">Slashtype</span></header>
+    <h1 data-i18n="qtImport"></h1>
+    <section id="choose" hidden>
+      <label for="file" data-i18n="qtHelp"></label>
+      <p class="small" id="limits"></p>
+      <input id="file" type="file" accept=".json,.xml,application/json,text/xml" aria-describedby="limits">
+      <p class="small" data-i18n="welcomePrivate"></p>
+      <div id="review" hidden>
+        <label id="samples"><input type="checkbox" id="replace"><span data-i18n="qtReplace"></span></label>
+        <details id="skips" hidden><summary id="skipped"></summary><ul id="omitted"></ul></details>
+        <label><input type="checkbox" id="all"><strong id="selected"></strong></label>
+        <div id="rows"></div>
+        <div class="actions">
+          <div role="status"><div id="now"></div><div id="later" class="small"></div></div>
+          <button type="button" id="save" data-i18n="qtSave"></button>
+        </div>
+      </div>
+    </section>
+    <section id="result" hidden>
+      <p id="saved" role="status"></p>
+      <div id="example" hidden>
+        <h2 id="try-title"></h2>
+        <textarea id="try" rows="4" dir="auto" spellcheck="false" autocomplete="off" aria-labelledby="try-title" data-i18n-placeholder="welcomeBox"></textarea>
+        <p class="small" data-i18n="welcomeReload"></p>
+      </div>
+      <button id="again" class="quiet" type="button" data-i18n="qtImport"></button>
+    </section>
+    <section class="connect" id="pending" hidden>
+      <h2 id="waiting"></h2>
+      <details><summary data-i18n="snippetsList"></summary><div id="queue"></div></details>
+      <p id="instructions" class="small" data-i18n="qtSync"></p>
+      <button type="button" id="connect" data-i18n="connectButton"></button>
+      <button type="button" id="upgrade" data-i18n="planGetUnlimited" hidden></button>
+    </section>
+    <section id="pairing" hidden>
+      <h2 data-i18n="pairingTitle"></h2>
+      <p data-i18n="pairingLead"></p>
+      <code id="code" dir="ltr"></code>
+      <button id="check" type="button" data-i18n="pairingCheck"></button>
+      <button id="cancel" class="quiet" type="button" data-i18n="cancel"></button>
+    </section>
+    <section id="connected" hidden>
+      <p id="synced" role="status"></p>
+      <button id="sync" class="quiet" type="button" data-i18n="syncNow"></button>
+      <button id="web" class="quiet" type="button" data-i18n="bringOpen"></button>
+    </section>
+    <p id="problem" role="alert" hidden></p>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="reader.js"></script>
+  <script src="rules.js"></script>
+  <script src="content.js"></script>
+  <script src="quicktext.js"></script>
+</body>
+</html>

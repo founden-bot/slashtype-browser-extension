@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Expansor de texto e atalhos - Slashtype"
+    "message": "Modelos de e-mail e respostas prontas - Slashtype"
   },
   "extDescription": {
     "message": "Modelos e respostas prontas para e-mail: digite um /atalho na mensagem e ele vira seu texto, resposta ou assinatura. Sem conta."
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "Já usa o Slashtype ou quer estes trechos nos seus outros aparelhos?"
+  },
+  "bringOpen": {
+    "message": "Trazer trechos de outro app"
+  },
+  "bringWaiting": {
+    "message": "Importados, mas acima do limite grátis: $1."
+  },
+  "qtImport": {
+    "message": "Importar do Quicktext"
+  },
+  "qtHelp": {
+    "message": "Escolha um arquivo exportado do Quicktext. Confira cada resposta em texto simples antes de salvar."
+  },
+  "qtReplace": {
+    "message": "Substituir exemplos não alterados"
+  },
+  "qtSkip": {
+    "message": "Scripts, duplicatas ou respostas inválidas ignorados ($1)"
+  },
+  "qtNow": {
+    "message": "Prontas para usar ($1)"
+  },
+  "qtWaiting": {
+    "message": "Aguardando no Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Salvar seleção"
+  },
+  "qtBad": {
+    "message": "Escolha uma exportação válida do Quicktext dentro dos limites acima."
+  },
+  "qtSync": {
+    "message": "Conecte a biblioteca para sincronizar as respostas. Para ter mais espaço, mude para Personal e sincronize de novo."
   },
   "locale": {
     "message": "pt_BR"

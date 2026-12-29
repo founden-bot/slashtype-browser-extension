@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Už Slashtype používáte, nebo chcete mít tyto šablony i na dalších zařízeních?"
   },
+  "bringOpen": {
+    "message": "Přenést šablony z jiné aplikace"
+  },
+  "bringWaiting": {
+    "message": "Importováno, ale nad bezplatný limit: $1."
+  },
+  "qtImport": {
+    "message": "Import z Quicktextu"
+  },
+  "qtHelp": {
+    "message": "Vyberte export z Quicktextu. Před uložením zkontrolujte každou odpověď jako prostý text."
+  },
+  "qtReplace": {
+    "message": "Nahradit neupravené ukázky"
+  },
+  "qtSkip": {
+    "message": "Přeskočené skripty, duplicity nebo neplatné odpovědi ($1)"
+  },
+  "qtNow": {
+    "message": "Ihned k použití ($1)"
+  },
+  "qtWaiting": {
+    "message": "Čeká v Thunderbirdu ($1)"
+  },
+  "qtSave": {
+    "message": "Uložit vybrané odpovědi"
+  },
+  "qtBad": {
+    "message": "Vyberte platný export z Quicktextu v uvedených mezích."
+  },
+  "qtSync": {
+    "message": "Připojte knihovnu a synchronizujte odpovědi. Pro více místa přejděte na Personal a synchronizujte znovu."
+  },
   "locale": {
     "message": "cs"
   }

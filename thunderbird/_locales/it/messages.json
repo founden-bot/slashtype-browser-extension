@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Espansore di testo e snippet - Slashtype"
+    "message": "Modelli email e risposte pronte - Slashtype"
   },
   "extDescription": {
     "message": "Modelli e risposte pronte per le email: digita una /abbreviazione nel messaggio e compare il tuo testo o la firma. Senza account."
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "Usi già Slashtype o vuoi questi snippet anche sugli altri tuoi dispositivi?"
+  },
+  "bringOpen": {
+    "message": "Porta gli snippet da un’altra app"
+  },
+  "bringWaiting": {
+    "message": "Importati, ma oltre il limite gratuito: $1."
+  },
+  "qtImport": {
+    "message": "Importa da Quicktext"
+  },
+  "qtHelp": {
+    "message": "Scegli un file esportato da Quicktext. Controlla ogni risposta in testo semplice prima di salvarla."
+  },
+  "qtReplace": {
+    "message": "Sostituisci gli esempi non modificati"
+  },
+  "qtSkip": {
+    "message": "Script, duplicati o risposte non valide ignorati ($1)"
+  },
+  "qtNow": {
+    "message": "Pronte da usare ($1)"
+  },
+  "qtWaiting": {
+    "message": "In attesa in Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Salva le risposte selezionate"
+  },
+  "qtBad": {
+    "message": "Scegli un file di Quicktext valido entro i limiti indicati."
+  },
+  "qtSync": {
+    "message": "Collega la libreria per sincronizzare le risposte. Per più spazio, passa a Personal e sincronizza di nuovo."
   },
   "locale": {
     "message": "it"

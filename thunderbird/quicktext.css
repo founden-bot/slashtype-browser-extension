@@ -1,0 +1,29 @@
+[hidden] { display: none !important; }
+body { background: var(--card); overflow-wrap: anywhere; }
+main { max-width: 700px; padding-block-start: 28px; }
+header { margin-bottom: 24px; }
+h1 { font-size: clamp(22px, 5vw, 29px); }
+section { margin-bottom: 24px; }
+input[type=file] { margin-top: 12px; padding: 10px; font-size: 14px; }
+input::file-selector-button { font: inherit; color: var(--ink); background: transparent; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; margin-inline-end: 10px; }
+input[type=checkbox] { width: 18px; height: 18px; flex: none; margin: 4px 0; accent-color: var(--primary); }
+#review { margin-top: 22px; }
+#review label, .row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; }
+#review label, summary { cursor: pointer; }
+#rows, #queue { max-height: min(45vh, 500px); overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+#queue { margin-block: 12px; }
+.row { padding-inline: 14px; }
+.row + .row { border-top: 1px solid var(--line); }
+details { min-width: 0; flex: 1; }
+code { color: var(--ink); font-size: 0.94em; font-weight: 600; }
+pre { margin-bottom: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; }
+summary span { color: var(--muted); font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; }
+.actions button, .actions .small { margin: 0; }
+button:disabled { opacity: .6; cursor: default; }
+#instructions, #again { margin-top: 18px; }
+#code { display: block; font-size: 24px; letter-spacing: .12em; }
+#problem { font-weight: 500; }
+button { max-width: 100%; }
+#skips { margin: 6px 0; font-size: 14px; }
+#skips ul { margin-top: 8px; }

@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "已經在用 Slashtype，或想在其他裝置上使用這些常用文字嗎？"
   },
+  "bringOpen": {
+    "message": "從其他 App 匯入常用文字"
+  },
+  "bringWaiting": {
+    "message": "已匯入，但超過免費上限：$1 則。"
+  },
+  "qtImport": {
+    "message": "從 Quicktext 匯入"
+  },
+  "qtHelp": {
+    "message": "選擇 Quicktext 匯出的檔案。儲存前請以純文字檢查每則回覆。"
+  },
+  "qtReplace": {
+    "message": "取代未修改的範例"
+  },
+  "qtSkip": {
+    "message": "已略過指令碼、重複項目或無效回覆（$1 則）"
+  },
+  "qtNow": {
+    "message": "可立即使用（$1 則）"
+  },
+  "qtWaiting": {
+    "message": "在 Thunderbird 中等候（$1 則）"
+  },
+  "qtSave": {
+    "message": "儲存選取的回覆"
+  },
+  "qtBad": {
+    "message": "請選擇符合上述限制的有效 Quicktext 匯出檔案。"
+  },
+  "qtSync": {
+    "message": "連接資料庫以同步回覆。如需更多空間，請升級至 Personal 後再次同步。"
+  },
   "locale": {
     "message": "zh_TW"
   }

@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Bạn đang dùng Slashtype, hoặc muốn có các văn bản mẫu này trên thiết bị khác?"
   },
+  "bringOpen": {
+    "message": "Đưa văn bản mẫu từ ứng dụng khác sang"
+  },
+  "bringWaiting": {
+    "message": "Đã nhập nhưng vượt giới hạn miễn phí: $1."
+  },
+  "qtImport": {
+    "message": "Nhập từ Quicktext"
+  },
+  "qtHelp": {
+    "message": "Chọn tệp xuất từ Quicktext. Xem từng câu trả lời ở dạng văn bản thuần trước khi lưu."
+  },
+  "qtReplace": {
+    "message": "Thay thế các mẫu chưa chỉnh sửa"
+  },
+  "qtSkip": {
+    "message": "Đã bỏ qua mã lệnh, bản trùng hoặc câu trả lời không hợp lệ ($1)"
+  },
+  "qtNow": {
+    "message": "Dùng được ngay ($1)"
+  },
+  "qtWaiting": {
+    "message": "Đang chờ trong Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Lưu các câu đã chọn"
+  },
+  "qtBad": {
+    "message": "Chọn tệp Quicktext hợp lệ trong giới hạn trên."
+  },
+  "qtSync": {
+    "message": "Kết nối thư viện để đồng bộ câu trả lời. Để có thêm chỗ, hãy nâng cấp lên Personal rồi đồng bộ lại."
+  },
   "locale": {
     "message": "vi"
   }

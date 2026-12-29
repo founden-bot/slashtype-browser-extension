@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Folosești deja Slashtype sau vrei aceste șabloane și pe celelalte dispozitive?"
   },
+  "bringOpen": {
+    "message": "Adu șabloane din altă aplicație"
+  },
+  "bringWaiting": {
+    "message": "Importate, dar peste limita gratuită: $1."
+  },
+  "qtImport": {
+    "message": "Importă din Quicktext"
+  },
+  "qtHelp": {
+    "message": "Alege un export Quicktext. Verifică fiecare răspuns în format text simplu înainte de salvare."
+  },
+  "qtReplace": {
+    "message": "Înlocuiește exemplele nemodificate"
+  },
+  "qtSkip": {
+    "message": "Scripturi, duplicate sau răspunsuri nevalide omise ($1)"
+  },
+  "qtNow": {
+    "message": "Gata de folosit ($1)"
+  },
+  "qtWaiting": {
+    "message": "În așteptare în Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Salvează selecția"
+  },
+  "qtBad": {
+    "message": "Alege un export Quicktext valid în limitele indicate."
+  },
+  "qtSync": {
+    "message": "Conectează biblioteca pentru a sincroniza răspunsurile. Pentru mai mult spațiu, treci la Personal și sincronizează din nou."
+  },
   "locale": {
     "message": "ro"
   }

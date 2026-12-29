@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Já utiliza o Slashtype ou quer ter estes modelos também nos seus outros dispositivos?"
   },
+  "bringOpen": {
+    "message": "Trazer modelos de outra aplicação"
+  },
+  "bringWaiting": {
+    "message": "Importados, mas acima do limite gratuito: $1."
+  },
+  "qtImport": {
+    "message": "Importar do Quicktext"
+  },
+  "qtHelp": {
+    "message": "Escolha um ficheiro exportado do Quicktext. Reveja cada resposta em texto simples antes de guardar."
+  },
+  "qtReplace": {
+    "message": "Substituir exemplos inalterados"
+  },
+  "qtSkip": {
+    "message": "Scripts, duplicados ou respostas inválidas ignorados ($1)"
+  },
+  "qtNow": {
+    "message": "Prontas a usar ($1)"
+  },
+  "qtWaiting": {
+    "message": "Em espera no Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Guardar seleção"
+  },
+  "qtBad": {
+    "message": "Escolha uma exportação válida do Quicktext dentro dos limites indicados."
+  },
+  "qtSync": {
+    "message": "Ligue a biblioteca para sincronizar as respostas. Para ter mais espaço, mude para Personal e volte a sincronizar."
+  },
   "locale": {
     "message": "pt_PT"
   }

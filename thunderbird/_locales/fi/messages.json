@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Käytätkö jo Slashtypea, tai haluatko nämä tekstipohjat muillekin laitteillesi?"
   },
+  "bringOpen": {
+    "message": "Tuo tekstipohjia toisesta sovelluksesta"
+  },
+  "bringWaiting": {
+    "message": "Tuotu, mutta yli ilmaisen rajan: $1."
+  },
+  "qtImport": {
+    "message": "Tuo Quicktextistä"
+  },
+  "qtHelp": {
+    "message": "Valitse Quicktextistä viety tiedosto. Tarkista jokainen vastaus pelkkänä tekstinä ennen tallennusta."
+  },
+  "qtReplace": {
+    "message": "Korvaa muokkaamattomat esimerkit"
+  },
+  "qtSkip": {
+    "message": "Ohitetut komentosarjat, kaksoiskappaleet tai virheelliset vastaukset ($1)"
+  },
+  "qtNow": {
+    "message": "Heti käytettävissä ($1)"
+  },
+  "qtWaiting": {
+    "message": "Odottaa Thunderbirdissä ($1)"
+  },
+  "qtSave": {
+    "message": "Tallenna valitut vastaukset"
+  },
+  "qtBad": {
+    "message": "Valitse kelvollinen Quicktext-tiedosto yllä olevien rajojen puitteissa."
+  },
+  "qtSync": {
+    "message": "Synkronoi vastaukset yhdistämällä kirjasto. Jos tarvitset lisää tilaa, päivitä Personal-versioon ja synkronoi uudelleen."
+  },
   "locale": {
     "message": "fi"
   }

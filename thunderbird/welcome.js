@@ -23,6 +23,18 @@
     box.focus();
   });
 
+  if (api.windows?.openDefaultBrowser) {
+    $("bring").textContent = t("qtImport");
+    $("bring").href = api.runtime.getURL("quicktext.html");
+    $("bring").addEventListener("click", event => {
+      event.preventDefault();
+      void api.tabs.create({ url: $("bring").href });
+    });
+    $("try").closest("section").append($("bring-line"));
+  } else void api.runtime.sendMessage({ type: "slashtype:status" }).then((status) => {
+    if (status?.site) $("bring").href = `${status.site}/import-snippets?utm_source=${status.store}&utm_medium=extension&utm_campaign=welcome`;
+  }).catch(() => {});
+
   $("own-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const problem = $("own-problem");

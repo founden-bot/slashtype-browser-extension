@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Textbausteine & Text Expander - Slashtype"
+    "message": "Textbausteine & Vorlagen für E-Mails - Slashtype"
   },
   "extDescription": {
     "message": "Textbausteine für E-Mails: Tippe ein /Kürzel in deine Nachricht und erhalte deine Vorlage, Antwort oder Grußformel. Ohne Konto."
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "Nutzt du Slashtype schon, oder möchtest du diese Textbausteine auf deinen anderen Geräten?"
+  },
+  "bringOpen": {
+    "message": "Textbausteine aus einer anderen App holen"
+  },
+  "bringWaiting": {
+    "message": "Importiert, aber über dem kostenlosen Limit: $1."
+  },
+  "qtImport": {
+    "message": "Aus Quicktext importieren"
+  },
+  "qtHelp": {
+    "message": "Wähle einen Quicktext-Export. Prüfe jede Antwort vor dem Speichern als reinen Text."
+  },
+  "qtReplace": {
+    "message": "Unveränderte Beispiele ersetzen"
+  },
+  "qtSkip": {
+    "message": "Übersprungene Skripte, Duplikate oder ungültige Antworten ($1)"
+  },
+  "qtNow": {
+    "message": "Sofort nutzbar ($1)"
+  },
+  "qtWaiting": {
+    "message": "Warten in Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Auswahl speichern"
+  },
+  "qtBad": {
+    "message": "Wähle einen gültigen Quicktext-Export innerhalb der genannten Grenzen."
+  },
+  "qtSync": {
+    "message": "Verbinde deine Bibliothek, um deine Antworten zu synchronisieren. Für mehr Platz wechsle zu Personal und synchronisiere erneut."
   },
   "locale": {
     "message": "de"

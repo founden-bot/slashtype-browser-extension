@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Sudah memakai Slashtype, atau ingin template ini di perangkat Anda yang lain?"
   },
+  "bringOpen": {
+    "message": "Bawa template dari aplikasi lain"
+  },
+  "bringWaiting": {
+    "message": "Sudah diimpor, tetapi melebihi batas gratis: $1."
+  },
+  "qtImport": {
+    "message": "Impor dari Quicktext"
+  },
+  "qtHelp": {
+    "message": "Pilih hasil ekspor Quicktext. Periksa setiap balasan dalam teks biasa sebelum menyimpan."
+  },
+  "qtReplace": {
+    "message": "Ganti contoh yang belum diubah"
+  },
+  "qtSkip": {
+    "message": "Skrip, duplikat, atau balasan tidak valid yang dilewati ($1)"
+  },
+  "qtNow": {
+    "message": "Siap digunakan ($1)"
+  },
+  "qtWaiting": {
+    "message": "Menunggu di Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Simpan pilihan"
+  },
+  "qtBad": {
+    "message": "Pilih ekspor Quicktext yang valid sesuai batas di atas."
+  },
+  "qtSync": {
+    "message": "Hubungkan pustaka untuk menyinkronkan balasan. Untuk ruang tambahan, tingkatkan ke Personal lalu sinkronkan lagi."
+  },
   "locale": {
     "message": "id"
   }

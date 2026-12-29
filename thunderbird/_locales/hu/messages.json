@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Már használja a Slashtype-ot, vagy más eszközein is szeretné ezeket a sablonokat?"
   },
+  "bringOpen": {
+    "message": "Sablonok áthozása másik alkalmazásból"
+  },
+  "bringWaiting": {
+    "message": "Importálva, de az ingyenes korlát felett: $1."
+  },
+  "qtImport": {
+    "message": "Importálás a Quicktextből"
+  },
+  "qtHelp": {
+    "message": "Válasszon egy Quicktext-exportot. Mentés előtt ellenőrizze a válaszokat egyszerű szövegként."
+  },
+  "qtReplace": {
+    "message": "A változatlan példák lecserélése"
+  },
+  "qtSkip": {
+    "message": "Kihagyott szkriptek, ismétlődések vagy érvénytelen válaszok ($1)"
+  },
+  "qtNow": {
+    "message": "Azonnal használható ($1)"
+  },
+  "qtWaiting": {
+    "message": "Várakozik a Thunderbirdben ($1)"
+  },
+  "qtSave": {
+    "message": "Kijelöltek mentése"
+  },
+  "qtBad": {
+    "message": "Válasszon a fenti korlátoknak megfelelő Quicktext-exportot."
+  },
+  "qtSync": {
+    "message": "Csatlakoztassa a könyvtárat a válaszok szinkronizálásához. Több helyért váltson Personal csomagra, majd szinkronizáljon újra."
+  },
   "locale": {
     "message": "hu"
   }

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Skróty tekstowe i szablony - Slashtype"
+    "message": "Szablony e-mail i skróty tekstowe - Slashtype"
   },
   "extDescription": {
     "message": "Szablony i gotowe odpowiedzi do e-maili: wpisz /skrót w wiadomości, a wstawi się cały tekst, odpowiedź lub podpis. Bez konta."
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "Używasz już Slashtype albo chcesz mieć te szablony na innych urządzeniach?"
+  },
+  "bringOpen": {
+    "message": "Przenieś szablony z innej aplikacji"
+  },
+  "bringWaiting": {
+    "message": "Zaimportowane, ale ponad darmowy limit: $1."
+  },
+  "qtImport": {
+    "message": "Importuj z Quicktext"
+  },
+  "qtHelp": {
+    "message": "Wybierz eksport z Quicktext. Przed zapisaniem sprawdź każdą odpowiedź jako zwykły tekst."
+  },
+  "qtReplace": {
+    "message": "Zastąp niezmienione przykłady"
+  },
+  "qtSkip": {
+    "message": "Pominięte skrypty, duplikaty lub błędne odpowiedzi ($1)"
+  },
+  "qtNow": {
+    "message": "Gotowe do użycia ($1)"
+  },
+  "qtWaiting": {
+    "message": "Czekają w Thunderbirdzie ($1)"
+  },
+  "qtSave": {
+    "message": "Zapisz wybrane odpowiedzi"
+  },
+  "qtBad": {
+    "message": "Wybierz poprawny eksport z Quicktext w podanych limitach."
+  },
+  "qtSync": {
+    "message": "Połącz bibliotekę, aby zsynchronizować odpowiedzi. Aby uzyskać więcej miejsca, przejdź na Personal i zsynchronizuj ponownie."
   },
   "locale": {
     "message": "pl"

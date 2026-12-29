@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "כבר משתמשים ב-Slashtype, או רוצים את התבניות האלה גם במכשירים האחרים שלכם?"
   },
+  "bringOpen": {
+    "message": "ייבוא תבניות מאפליקציה אחרת"
+  },
+  "bringWaiting": {
+    "message": "יובאו, אבל מעל המגבלה החינמית: $1."
+  },
+  "qtImport": {
+    "message": "ייבוא מ־Quicktext"
+  },
+  "qtHelp": {
+    "message": "בחרו קובץ שיוצא מ־Quicktext. בדקו כל תשובה כטקסט פשוט לפני השמירה."
+  },
+  "qtReplace": {
+    "message": "החלפת דוגמאות שלא נערכו"
+  },
+  "qtSkip": {
+    "message": "דילוג על סקריפטים, כפילויות או תשובות לא תקינות ($1)"
+  },
+  "qtNow": {
+    "message": "מוכנות לשימוש ($1)"
+  },
+  "qtWaiting": {
+    "message": "ממתינות ב־Thunderbird‏ ($1)"
+  },
+  "qtSave": {
+    "message": "שמירת התשובות שנבחרו"
+  },
+  "qtBad": {
+    "message": "בחרו קובץ Quicktext תקין במגבלות שלמעלה."
+  },
+  "qtSync": {
+    "message": "חברו את הספרייה כדי לסנכרן את התשובות. למקום נוסף שדרגו ל־Personal וסנכרנו שוב."
+  },
   "locale": {
     "message": "he"
   }

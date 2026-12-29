@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Expansor de texto y plantillas - Slashtype"
+    "message": "Plantillas de correo y respuestas - Slashtype"
   },
   "extDescription": {
     "message": "Plantillas y respuestas para tu correo: escribe un /atajo en el mensaje y se convierte en tu texto, respuesta o firma. Sin cuenta."
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "¿Ya usas Slashtype o quieres estos fragmentos en tus otros dispositivos?"
+  },
+  "bringOpen": {
+    "message": "Traer fragmentos de otra aplicación"
+  },
+  "bringWaiting": {
+    "message": "Importados, pero por encima del límite gratuito: $1."
+  },
+  "qtImport": {
+    "message": "Importar desde Quicktext"
+  },
+  "qtHelp": {
+    "message": "Elige una exportación de Quicktext. Revisa cada respuesta en texto sin formato antes de guardarla."
+  },
+  "qtReplace": {
+    "message": "Reemplazar los ejemplos sin modificar"
+  },
+  "qtSkip": {
+    "message": "Scripts, duplicados o respuestas no válidas omitidos ($1)"
+  },
+  "qtNow": {
+    "message": "Disponibles ahora ($1)"
+  },
+  "qtWaiting": {
+    "message": "Pendientes en Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Guardar la selección"
+  },
+  "qtBad": {
+    "message": "Elige una exportación válida de Quicktext dentro de los límites indicados."
+  },
+  "qtSync": {
+    "message": "Conecta tu biblioteca para sincronizar las respuestas. Para tener más espacio, cambia a Personal y vuelve a sincronizar."
   },
   "locale": {
     "message": "es"

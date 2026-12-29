@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "已经在用 Slashtype，或者想在其他设备上使用这些快捷短语？"
   },
+  "bringOpen": {
+    "message": "从其他应用导入快捷短语"
+  },
+  "bringWaiting": {
+    "message": "已导入，但超出免费上限：$1 条。"
+  },
+  "qtImport": {
+    "message": "从 Quicktext 导入"
+  },
+  "qtHelp": {
+    "message": "选择 Quicktext 导出的文件。保存前请以纯文本形式检查每条回复。"
+  },
+  "qtReplace": {
+    "message": "替换未修改的示例"
+  },
+  "qtSkip": {
+    "message": "已跳过脚本、重复项或无效回复（$1 条）"
+  },
+  "qtNow": {
+    "message": "可立即使用（$1 条）"
+  },
+  "qtWaiting": {
+    "message": "在 Thunderbird 中等待（$1 条）"
+  },
+  "qtSave": {
+    "message": "保存选中的回复"
+  },
+  "qtBad": {
+    "message": "请选择符合上述限制的有效 Quicktext 导出文件。"
+  },
+  "qtSync": {
+    "message": "连接资料库以同步回复。如需更多空间，请升级到 Personal 后再次同步。"
+  },
   "locale": {
     "message": "zh_CN"
   }

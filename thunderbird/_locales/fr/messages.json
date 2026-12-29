@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Raccourcis texte & réponses types - Slashtype"
+    "message": "Modèles de mail & réponses types - Slashtype"
   },
   "extDescription": {
     "message": "Modèles et réponses types pour vos e-mails : tapez un /raccourci dans le message, il devient votre texte. Aucun compte nécessaire."
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "Vous utilisez déjà Slashtype, ou voulez ces extraits sur vos autres appareils ?"
+  },
+  "bringOpen": {
+    "message": "Importer des extraits d’une autre application"
+  },
+  "bringWaiting": {
+    "message": "Importés, mais au-delà de la limite gratuite : $1."
+  },
+  "qtImport": {
+    "message": "Importer depuis Quicktext"
+  },
+  "qtHelp": {
+    "message": "Choisissez un export Quicktext. Vérifiez le texte brut de chaque réponse avant de l’enregistrer."
+  },
+  "qtReplace": {
+    "message": "Remplacer les exemples non modifiés"
+  },
+  "qtSkip": {
+    "message": "Scripts, doublons ou réponses non valides ignorés ($1)"
+  },
+  "qtNow": {
+    "message": "Disponibles maintenant ($1)"
+  },
+  "qtWaiting": {
+    "message": "En attente dans Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Enregistrer la sélection"
+  },
+  "qtBad": {
+    "message": "Choisissez un export Quicktext valide qui respecte les limites indiquées."
+  },
+  "qtSync": {
+    "message": "Connectez votre bibliothèque pour synchroniser vos réponses. Pour plus de place, passez à Personal puis relancez la synchronisation."
   },
   "locale": {
     "message": "fr"

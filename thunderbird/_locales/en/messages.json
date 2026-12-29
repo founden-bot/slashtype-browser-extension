@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Text Expander & Snippets - Slashtype"
+    "message": "Email Templates & Text Expander - Slashtype"
   },
   "extDescription": {
-    "message": "Text expander for email: type a /keyword in a message and it becomes your template, reply or sign-off. No account needed."
+    "message": "Email templates and canned responses: type a /keyword in a message and it becomes your text, reply or sign-off. No account needed."
   },
   "menuSave": {
     "message": "Save as a Slashtype snippet"
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "Already use Slashtype, or want these snippets on your other devices?"
+  },
+  "bringOpen": {
+    "message": "Bring snippets from another app"
+  },
+  "bringWaiting": {
+    "message": "Imported, but over the free limit: $1."
+  },
+  "qtImport": {
+    "message": "Import from Quicktext"
+  },
+  "qtHelp": {
+    "message": "Choose a Quicktext export. Review each reply as plain text before saving."
+  },
+  "qtReplace": {
+    "message": "Replace the unchanged sample snippets"
+  },
+  "qtSkip": {
+    "message": "Skipped scripts, duplicates or invalid replies ($1)"
+  },
+  "qtNow": {
+    "message": "Ready to use now ($1)"
+  },
+  "qtWaiting": {
+    "message": "Waiting in Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Save selected replies"
+  },
+  "qtBad": {
+    "message": "Choose a valid Quicktext export within the limits above."
+  },
+  "qtSync": {
+    "message": "Connect to sync your saved replies. Upgrade to Personal for more space, then sync again."
   },
   "locale": {
     "message": "en"

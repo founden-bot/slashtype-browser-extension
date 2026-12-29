@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Bruger du allerede Slashtype, eller vil du have dine standardtekster på dine andre enheder?"
   },
+  "bringOpen": {
+    "message": "Hent standardtekster fra en anden app"
+  },
+  "bringWaiting": {
+    "message": "Importeret, men over den gratis grænse: $1."
+  },
+  "qtImport": {
+    "message": "Importér fra Quicktext"
+  },
+  "qtHelp": {
+    "message": "Vælg en eksport fra Quicktext. Tjek hvert svar som ren tekst, før du gemmer."
+  },
+  "qtReplace": {
+    "message": "Erstat uændrede eksempler"
+  },
+  "qtSkip": {
+    "message": "Sprunget over pga. scripts, dubletter eller ugyldige svar ($1)"
+  },
+  "qtNow": {
+    "message": "Klar til brug ($1)"
+  },
+  "qtWaiting": {
+    "message": "Venter i Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Gem valgte svar"
+  },
+  "qtBad": {
+    "message": "Vælg en gyldig Quicktext-eksport inden for grænserne ovenfor."
+  },
+  "qtSync": {
+    "message": "Forbind biblioteket for at synkronisere svarene. Skift til Personal for mere plads, og synkroniser igen."
+  },
   "locale": {
     "message": "da"
   }

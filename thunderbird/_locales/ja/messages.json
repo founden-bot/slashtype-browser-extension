@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "定型文入力・テキスト展開 - Slashtype"
+    "message": "メール定型文・テンプレート入力 - Slashtype"
   },
   "extDescription": {
     "message": "メールの定型文入力ツール。本文で「/orei」のような短いキーワードを打つと、登録した定型文、返信文、署名に変わります。アカウント登録は不要。"
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "すでにSlashtypeをお使いの方や、この定型文をほかの端末でも使いたい方はこちら。"
+  },
+  "bringOpen": {
+    "message": "ほかのアプリの定型文を取り込む"
+  },
+  "bringWaiting": {
+    "message": "取り込み済みですが、無料の上限を超えています: $1件。"
+  },
+  "qtImport": {
+    "message": "Quicktext から読み込む"
+  },
+  "qtHelp": {
+    "message": "Quicktext のエクスポートファイルを選び、保存前に各返信をプレーンテキストで確認してください。"
+  },
+  "qtReplace": {
+    "message": "未編集のサンプルを置き換える"
+  },
+  "qtSkip": {
+    "message": "スクリプト、重複、無効な返信を除外（$1 件）"
+  },
+  "qtNow": {
+    "message": "すぐに使える返信（$1 件）"
+  },
+  "qtWaiting": {
+    "message": "Thunderbird で待機中（$1 件）"
+  },
+  "qtSave": {
+    "message": "選択した返信を保存"
+  },
+  "qtBad": {
+    "message": "上記の制限内で有効な Quicktext のファイルを選んでください。"
+  },
+  "qtSync": {
+    "message": "ライブラリを接続すると返信を同期できます。容量を増やすには Personal にアップグレードし、もう一度同期してください。"
   },
   "locale": {
     "message": "ja"

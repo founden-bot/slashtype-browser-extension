@@ -55,6 +55,9 @@
     }
   })();
   const view = inDocs ? window.parent : window;
+  /** In Safari on an iPhone or iPad, where this same file is part of the Slashtype app (github.com/founden-bot/slashtype-ios,
+   *  Safari/): there is a keyboard on the screen, and no Tab on it. */
+  const onPhone = navigator.maxTouchPoints > 1 && api.runtime.getURL("").startsWith("safari-web-extension:");
   const page = view.document;
 
   function useLibrary(library) {
@@ -116,10 +119,11 @@
   }
 
   async function readClipboard() {
+    // (On an iPhone Safari shows its own Paste button first, so the person gets the time to press it.)
     // The mail's window has no clipboard of its own to ask (it is no secure page), so the background reads it.
     if (inMail) return (await api.runtime.sendMessage({ type: "slashtype:clipboard" }).catch(() => null))?.text ?? "";
     try {
-      return await Promise.race([navigator.clipboard.readText(), new Promise((resolve) => setTimeout(() => resolve(""), 400))]);
+      return await Promise.race([navigator.clipboard.readText(), new Promise((resolve) => setTimeout(() => resolve(""), onPhone ? 8000 : 400))]);
     } catch {
       return "";
     }
@@ -175,7 +179,7 @@
       caretAt = start + (el.tagName === "INPUT" ? head.replace(/[\r\n]/g, "") : head).length;
     }
     if (!fillIn({ kind: "value", el }, value, start)) el.setSelectionRange(caretAt, caretAt);
-    else filling.fresh = typed === keyword;
+    else filling.fresh = typed.toLowerCase() === keyword.toLowerCase();
     counted(value, typed);
   }
 
@@ -415,7 +419,7 @@
     if (inMail && !node.data.slice(0, start).trim() && !node.data.slice(end).trim()) removeSelected();
     if (!await insertRich(host, value.text)) return;
     await caretInRich(host, value, after);
-    if (filling) filling.fresh = typed === keyword;
+    if (filling) filling.fresh = typed.toLowerCase() === keyword.toLowerCase();
     counted(value, typed);
   }
 
@@ -649,7 +653,7 @@
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-label", "Slashtype");
     found.keywords.forEach((keyword, i) => {
-      const row = node("div", { display: "flex", alignItems: "baseline", gap: "10px", padding: "7px 8px", borderRadius: "5px", cursor: "pointer", background: i === 0 ? c.first : "transparent" });
+      const row = node("div", { display: "flex", alignItems: "baseline", gap: "10px", padding: onPhone ? "13px 10px" : "7px 8px", borderRadius: "5px", cursor: "pointer", background: i === 0 ? c.first : "transparent" });
       row.setAttribute("role", "option");
       row.setAttribute("aria-selected", String(i === 0));
       const [key, name] = [
@@ -658,7 +662,7 @@
       ];
       key.dir = name.dir = "auto";
       row.append(key, name);
-      if (i === 0) row.append(node("span", { flex: "none", color: c.muted, border: `1px solid ${c.line}`, borderRadius: "4px", padding: "0 5px", fontSize: "11px" }, "Tab"));
+      if (i === 0 && !onPhone) row.append(node("span", { flex: "none", color: c.muted, border: `1px solid ${c.line}`, borderRadius: "4px", padding: "0 5px", fontSize: "11px" }, "Tab"));
       row.addEventListener("mouseenter", () => { for (const r of list.children) r.style.background = r === row ? c.first : "transparent"; });
       row.addEventListener("mousedown", (event) => {
         if (event.isTrusted && event.button === 0) take(keyword);
@@ -675,7 +679,9 @@
     }
     root.append(list);
     const size = list.getBoundingClientRect();
-    const below = place.bottom + 6 + size.height <= view.innerHeight || place.top - 6 - size.height < 0;
+    // On a phone the keyboard covers the lower part of the page; what is left of it is the visual viewport.
+    const seen = onPhone && view.visualViewport ? view.visualViewport.offsetTop + view.visualViewport.height : view.innerHeight;
+    const below = place.bottom + 6 + size.height <= seen || place.top - 6 - size.height < 0;
     const want = { left: Math.max(8, Math.min(place.left, view.innerWidth - size.width - 8)), top: below ? place.bottom + 6 : place.top - 6 - size.height };
     // Inside a dialog that is moved by a transform, "fixed" counts from the dialog: what the browser made of 0, 0 is taken off.
     host.style.left = `${want.left - size.left}px`;
@@ -708,18 +714,30 @@
   /** Whether what was typed last came through an input method (rules.js, match: `late`). */
   let composed = false;
 
+  /** A phone's keyboard may make the first letter of a sentence a capital, so "/addr" comes out as "/Addr": here the text
+   *  as the person keeps the keyword, where no keyword begins with that capital. */
+  function asKept(text) {
+    const at = onPhone ? /[^\p{L}\p{M}\p{N}\s](\p{Lu})\S*\s?$/u.exec(text) : null;
+    if (!at) return text;
+    const small = at[1].toLowerCase();
+    const known = (start) => idx.prefixes.has(start) || idx.set.has(start);
+    if (small.length !== at[1].length || known(at[0][0] + at[1]) || !known(at[0][0] + small)) return text;
+    return text.slice(0, at.index + 1) + small + text.slice(at.index + 1 + small.length);
+  }
+
   /** After a key: a keyword that is complete becomes its snippet; one still being typed is offered what it may become. */
   async function look(field, typed, complete, late = false, waitDraw = false) {
     const turn = ++looks;
     await (waitDraw ? drawn() : tick());
-    const before = beforeCaret(field);
-    if (!before) return closeOffers();
+    const read = beforeCaret(field);
+    if (!read) return closeOffers();
+    const before = { ...read, text: asKept(read.text) };
     if (complete && before.text.endsWith(typed)) {
       const hit = R.match(idx, before.text, before.from === 0, late);
       if (hit) {
         begun = false;
         closeOffers();
-        await putIn(field, { ...hit, node: before.node, start: before.from + hit.start, end: before.from + hit.end });
+        await putIn(field, { ...hit, typed: read.text.slice(hit.start, hit.end), node: before.node, start: before.from + hit.start, end: before.from + hit.end });
         return;
       }
     }
@@ -731,7 +749,7 @@
       return;
     }
     const end = before.from + before.text.length;
-    showOffers(field, found, { node: before.node, start: end - found.typed.length, end, typed: found.typed });
+    showOffers(field, found, { node: before.node, start: end - found.typed.length, end, typed: read.text.slice(-found.typed.length) });
   }
 
   function typedInto(event, typed, late, { target = null, waitDraw = false } = {}) {
@@ -952,5 +970,27 @@
       if (++asks < 300) setTimeout(ask, 2000);
     };
     setTimeout(ask, 1500);
+  }
+
+  // The website's importer (background.js, IMPORT_PAGE): it reads another app's file in this tab, and hands the snippets
+  // over when the person presses its button. The background answers that page alone; no page is ever told a snippet.
+  if (location.hostname === "slashtype.co" && location.pathname === "/import-snippets" && window === window.top) {
+    const tell = (words) => window.postMessage({ from: "slashtype-extension", ...words }, location.origin);
+    const here = async () => {
+      // An extension that was updated or removed since this page opened throws here: the page then hears nothing.
+      try {
+        const room = await api.runtime.sendMessage({ type: "slashtype:room" });
+        if (room) tell({ says: "here", ...room });
+      } catch { /* the page goes on without the extension */ }
+    };
+    window.addEventListener("message", async (event) => {
+      if (event.source !== window || event.origin !== location.origin || event.data?.from !== "slashtype-site") return;
+      if (event.data.says === "hello") void here();
+      if (event.data.says !== "bring") return;
+      let answer = null;
+      try { answer = await api.runtime.sendMessage({ type: "slashtype:bring", snippets: event.data.snippets }); } catch { /* as above */ }
+      tell({ says: "brought", ...(answer ?? { ok: false }) });
+    });
+    void here();
   }
 })();

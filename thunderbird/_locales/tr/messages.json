@@ -263,6 +263,39 @@
   "welcomeConnect": {
     "message": "Slashtype’ı zaten kullanıyor musunuz ya da bu hazır metinleri diğer cihazlarınızda da ister misiniz?"
   },
+  "bringOpen": {
+    "message": "Başka bir uygulamadan hazır metin getir"
+  },
+  "bringWaiting": {
+    "message": "İçe aktarıldı ama ücretsiz sınırın üzerinde: $1."
+  },
+  "qtImport": {
+    "message": "Quicktext’ten içe aktar"
+  },
+  "qtHelp": {
+    "message": "Quicktext dışa aktarma dosyasını seçin. Kaydetmeden önce her yanıtı düz metin olarak inceleyin."
+  },
+  "qtReplace": {
+    "message": "Değiştirilmemiş örnekleri değiştir"
+  },
+  "qtSkip": {
+    "message": "Atlanan betikler, kopyalar veya geçersiz yanıtlar ($1)"
+  },
+  "qtNow": {
+    "message": "Hemen kullanılabilir ($1)"
+  },
+  "qtWaiting": {
+    "message": "Thunderbird’de bekliyor ($1)"
+  },
+  "qtSave": {
+    "message": "Seçilen yanıtları kaydet"
+  },
+  "qtBad": {
+    "message": "Yukarıdaki sınırlara uygun bir Quicktext dosyası seçin."
+  },
+  "qtSync": {
+    "message": "Yanıtları eşitlemek için kitaplığı bağlayın. Daha fazla alan için Personal’a yükseltip yeniden eşitleyin."
+  },
   "locale": {
     "message": "tr"
   }

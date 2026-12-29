@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Tekstuitbreiding & tekstsjablonen - Slashtype"
+    "message": "E-mailsjablonen & standaardteksten - Slashtype"
   },
   "extDescription": {
     "message": "Sjablonen en standaardantwoorden voor e-mail: typ een /trefwoord in je bericht en krijg je tekst of afsluiting. Zonder account."
@@ -262,6 +262,39 @@
   },
   "welcomeConnect": {
     "message": "Gebruik je Slashtype al, of wil je deze tekstfragmenten op je andere apparaten?"
+  },
+  "bringOpen": {
+    "message": "Tekstfragmenten uit een andere app halen"
+  },
+  "bringWaiting": {
+    "message": "Geïmporteerd, maar boven de gratis limiet: $1."
+  },
+  "qtImport": {
+    "message": "Importeren uit Quicktext"
+  },
+  "qtHelp": {
+    "message": "Kies een export van Quicktext. Bekijk elk antwoord als platte tekst voordat je het opslaat."
+  },
+  "qtReplace": {
+    "message": "Ongewijzigde voorbeelden vervangen"
+  },
+  "qtSkip": {
+    "message": "Overgeslagen scripts, dubbele of ongeldige antwoorden ($1)"
+  },
+  "qtNow": {
+    "message": "Direct te gebruiken ($1)"
+  },
+  "qtWaiting": {
+    "message": "Wachten in Thunderbird ($1)"
+  },
+  "qtSave": {
+    "message": "Selectie opslaan"
+  },
+  "qtBad": {
+    "message": "Kies een geldig Quicktext-bestand binnen de aangegeven limieten."
+  },
+  "qtSync": {
+    "message": "Koppel je bibliotheek om je antwoorden te synchroniseren. Stap voor meer ruimte over op Personal en synchroniseer opnieuw."
   },
   "locale": {
     "message": "nl"
