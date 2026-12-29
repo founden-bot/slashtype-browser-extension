@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "取り込み済みですが、無料の上限を超えています: $1件。"
+  },
+  "locale": {
+    "message": "ja"
   }
 }

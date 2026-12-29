@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Połącz bibliotekę, aby zsynchronizować odpowiedzi. Aby uzyskać więcej miejsca, przejdź na Personal i zsynchronizuj ponownie."
   },
+  "qtLiteral": {
+    "message": "Sprawdź tę odpowiedź. Znaczniki w podwójnych nawiasach kwadratowych pozostaną bez zmian."
+  },
   "locale": {
     "message": "pl"
   }

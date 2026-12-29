@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Yanıtları eşitlemek için kitaplığı bağlayın. Daha fazla alan için Personal’a yükseltip yeniden eşitleyin."
   },
+  "qtLiteral": {
+    "message": "Bu yanıtı kontrol edin. Çift köşeli ayraç içindeki etiketler olduğu gibi görünür."
+  },
   "locale": {
     "message": "tr"
   }

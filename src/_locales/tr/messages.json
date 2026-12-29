@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "İçe aktarıldı ama ücretsiz sınırın üzerinde: $1."
+  },
+  "locale": {
+    "message": "tr"
   }
 }

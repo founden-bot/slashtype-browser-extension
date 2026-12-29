@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "יובאו, אבל מעל המגבלה החינמית: $1."
+  },
+  "locale": {
+    "message": "he"
   }
 }

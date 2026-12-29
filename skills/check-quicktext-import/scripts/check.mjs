@@ -1,4 +1,4 @@
-// The companion reader is the exact reader.js in the Thunderbird 1.8.2 package.
+// The companion reader is the exact reader.js in the Thunderbird 1.8.3 package.
 // Only the count report leaves this process. No network, writes or template execution.
 import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import './reader.js';
@@ -40,7 +40,7 @@ try {
 const parsed = report.entries.length + report.unsupported.length;
 if (!parsed || parsed > reader.IMPORT_MAX_ROWS) fail('Expected between 1 and 1,000 replies recognized by the importer.');
 const seen = new Set();
-let invalid = 0, duplicates = 0, leftoverTags = 0, clipboard = 0;
+let invalid = 0, duplicates = 0, leftoverTags = 0, clipboard = 0, fieldCount = 0;
 for (const row of report.entries) {
   const { snippet } = reader.checkSnippet({
     ...row, keyword: reader.importKeyword(row.keyword, true), text: row.text.replace(/\r\n?/g, '\n')
@@ -48,6 +48,7 @@ for (const row of report.entries) {
   if (!snippet) { invalid++; continue; }
   if (seen.has(snippet.keyword)) { duplicates++; continue; }
   seen.add(snippet.keyword);
+  fieldCount += reader.findBlanks(snippet.text).length;
   if (snippet.text.includes('[[')) leftoverTags++;
   if (snippet.text.includes('{clipboard}')) clipboard++;
 }
@@ -55,6 +56,7 @@ const available = occupied === undefined ? undefined : 20 - Number(occupied);
 console.log(JSON.stringify({
   format: xml ? 'xml' : 'json', recognized: parsed, previewable: seen.size,
   skipped: { unsupported: report.unsupported.length, invalid, duplicates },
+  manualFields: fieldCount,
   checkInPreview: { possibleRemainingTags: leftoverTags, usesClipboard: clipboard },
   ...(available === undefined ? {} : { beforeExistingKeywordConflicts: {
     fitsNow: Math.min(seen.size, available), waitsLocally: Math.max(0, seen.size - available)

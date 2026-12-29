@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "連接資料庫以同步回覆。如需更多空間，請升級至 Personal 後再次同步。"
   },
+  "qtLiteral": {
+    "message": "請檢查這則回覆。雙層方括號內的標籤會原樣保留。"
+  },
   "locale": {
     "message": "zh_TW"
   }

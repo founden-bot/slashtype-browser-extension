@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Kết nối thư viện để đồng bộ câu trả lời. Để có thêm chỗ, hãy nâng cấp lên Personal rồi đồng bộ lại."
   },
+  "qtLiteral": {
+    "message": "Kiểm tra câu trả lời này. Các thẻ trong dấu ngoặc vuông kép sẽ được giữ nguyên."
+  },
   "locale": {
     "message": "vi"
   }

@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Připojte knihovnu a synchronizujte odpovědi. Pro více místa přejděte na Personal a synchronizujte znovu."
   },
+  "qtLiteral": {
+    "message": "Zkontrolujte odpověď. Značky ve dvojitých hranatých závorkách zůstanou beze změny."
+  },
   "locale": {
     "message": "cs"
   }

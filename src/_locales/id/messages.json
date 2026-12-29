@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Sudah diimpor, tetapi melebihi batas gratis: $1."
+  },
+  "locale": {
+    "message": "id"
   }
 }

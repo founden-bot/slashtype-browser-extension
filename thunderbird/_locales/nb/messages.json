@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Koble til biblioteket for å synkronisere svarene. Oppgrader til Personal for mer plass og synkroniser igjen."
   },
+  "qtLiteral": {
+    "message": "Sjekk dette svaret. Koder i doble hakeparenteser vises slik de står."
+  },
   "locale": {
     "message": "no"
   }

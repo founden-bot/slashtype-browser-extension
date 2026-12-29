@@ -15,6 +15,7 @@
     $("problem").hidden = !key;
     if (key) $("problem").scrollIntoView({ block: "nearest" });
   }
+  const needsReview = row => row.text.includes("[[");
   function preview(row, input) {
     const box = document.createElement("div");
     box.className = "row";
@@ -22,7 +23,25 @@
     const details = document.createElement("details");
     const summary = document.createElement("summary");
     summary.append(el("code", row.keyword), el("span", row.name ? "  " + row.name : ""));
-    details.append(summary, el("pre", row.text));
+    if (needsReview(row)) summary.append(el("span", " · " + t("qtLiteral")));
+    const body = el("pre", "");
+    details.append(summary, body);
+    // Build the preview only when opened. A large export can contain thousands of fields.
+    details.addEventListener("toggle", () => {
+      if (!details.open || body.hasChildNodes()) return;
+      const fields = R.findBlanks(row.text);
+      let end = 0;
+      for (const field of fields) {
+        body.append(row.text.slice(end, field.start), el("mark", row.text.slice(field.start, field.end)));
+        end = field.end;
+      }
+      body.append(row.text.slice(end));
+      if (fields.length) {
+        const note = el("p", t("addBlanks"));
+        note.className = "small";
+        details.append(note);
+      }
+    });
     box.append(details);
     return box;
   }
@@ -47,7 +66,7 @@
       const input = document.createElement("input");
       input.type = "checkbox";
       input.disabled = taken.has(row.keyword);
-      input.checked = !input.disabled && (old.get(row) ?? true);
+      input.checked = !input.disabled && (old.get(row) ?? !needsReview(row));
       input.setAttribute("aria-label", row.keyword + " " + row.name);
       const box = preview(row, input);
       if (input.disabled) box.querySelector("summary").append(el("span", " · " + t("exists", row.keyword)));

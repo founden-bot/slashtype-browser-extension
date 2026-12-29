@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Importováno, ale nad bezplatný limit: $1."
+  },
+  "locale": {
+    "message": "cs"
   }
 }

@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Anslut biblioteket för att synka svaren. Uppgradera till Personal för mer plats och synka igen."
   },
+  "qtLiteral": {
+    "message": "Kontrollera svaret. Taggar inom dubbla hakparenteser visas som de står."
+  },
   "locale": {
     "message": "sv"
   }

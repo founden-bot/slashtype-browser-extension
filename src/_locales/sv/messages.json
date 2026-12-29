@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Importerade, men över gratisgränsen: $1."
+  },
+  "locale": {
+    "message": "sv"
   }
 }

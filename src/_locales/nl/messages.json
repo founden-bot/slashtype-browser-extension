@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Geïmporteerd, maar boven de gratis limiet: $1."
+  },
+  "locale": {
+    "message": "nl"
   }
 }

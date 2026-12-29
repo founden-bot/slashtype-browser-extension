@@ -9,11 +9,12 @@
  *   come in with a / in front by default (slashByDefault).
  * - An HTML template comes in as its text: Slashtype's snippets are plain text.
  * - [[CURSOR]], [[CLIPBOARD]], [[DATE]] and [[TIME]] become Slashtype's own, and [[TEXT=group|name]] the text of that
- *   template. The recipient's name ([[TO=firstname]]), a question and a selection are what the person types there, so
- *   the first of them becomes the cursor. An attachment (from version 7 a tag in the text), a recipient and a notice
+ *   template. Recipient and sender details, questions and selected text become manual Tab fields. A choice is a prompt
+ *   for its value, never an automatic choice. An attachment (from version 7 a tag in the text), a recipient and a notice
  *   print nothing there and are taken out. Every other tag stays as written, and the import says so.
  * - A template that runs a script or fetches a file is left out with that reason.
  */
+import { cleanBlankLabel, findBlanks } from "./import-blanks";
 
 type Read = { entries: Record<string, unknown>[]; unsupported: { keyword: string; reason: string }[] };
 type Template = { group: string; name: string; text: string; html: boolean; keyword: string };
@@ -51,8 +52,39 @@ export function plainText(html: string): string {
   return unescaped(text).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-/** Tags that stand for something only the person knows in that moment. */
-const ASKED = String.raw`\[\[(?:TO|INPUT|SELECTION)(?:[=_][^\]\n]*)?\]\]`;
+// https://github.com/jobisoft/quicktext/wiki/List-of-all-supported-tags
+// Only the label of an INPUT belongs in a draft. Leave its choices, defaults and separators in the source file.
+const FIELD = /\[\[(TO|FROM|INPUT|SELECTION)(?:[=_]([^[\]\r\n|]*)(?:\|[^[\]\r\n]*)?)?\]\]/gi;
+const CONTACT = new Map([
+  ["firstname", "first name"], ["lastname", "last name"], ["fullname", "full name"],
+  ["displayname", "display name"], ["nickname", "nickname"], ["email", "email"],
+]);
+
+function manualFields(text: string): string {
+  const parts: string[] = [];
+  let at = 0;
+  for (const match of text.matchAll(FIELD)) {
+    const type = match[1].toUpperCase();
+    const original = (match[2] ?? "").trim();
+    const detail = CONTACT.get(original.toLowerCase()) ?? original;
+    const label = type === "INPUT" ? cleanBlankLabel(original, "text")
+      : type === "SELECTION" ? "selection"
+      : type === "FROM" ? cleanBlankLabel("sender " + detail, "sender")
+      : cleanBlankLabel(detail, "recipient");
+    const field = "[" + label + "]";
+    const end = match.index + match[0].length;
+    const between = text.slice(at, match.index);
+    // Two consecutive fields need a separator to be selectable. Never insert spaces into a URL or word.
+    // If a field would be literal there, leave its tag visible for review.
+    const prefix = between === "" && at > 0 ? " " : between;
+    const tail = text.slice(end, end + 9);
+    const context = prefix.slice(-2) + field + (tail.startsWith("[[") ? " " : tail);
+    if (!findBlanks(context).some(b => b.start === prefix.slice(-2).length)) continue;
+    parts.push(prefix, field);
+    at = end;
+  }
+  return parts.join("") + text.slice(at);
+}
 const FETCHED = /\[\[(?:E?SCRIPT|CSCRIPT|URL|FILE|VFSFILE|IMAGE)\b/i;
 
 /** Tags that print nothing: with the line break after them, as Quicktext itself takes them out. */
@@ -68,7 +100,7 @@ function withPlaceholders(text: string): string {
     .replace(/\[\[DATE[=_]monthname\]\]/gi, '{date format="MMMM"}')
     .replace(/\[\[TIME(?:[=_]noseconds)?\]\]/gi, "{time}")
     .replace(/\[\[TIME[=_]seconds\]\]/gi, '{date format="HH:mm:ss"}');
-  return out.includes("{cursor}") ? out : out.replace(new RegExp(`${ASKED}(?: ${ASKED})*`, "i"), "{cursor}");
+  return manualFields(out);
 }
 
 const word = (value: unknown) => (typeof value === "string" ? value : "");

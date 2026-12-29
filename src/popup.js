@@ -39,13 +39,22 @@
   }
 
   // In a mail program a link opens in the person's own browser (background.js, openPage), not in a tab of the program.
-  if (api.windows?.openDefaultBrowser) {
+  const mail = Boolean(api.windows?.openDefaultBrowser);
+  if (mail) {
+    $("bring").textContent = t("qtImport");
+    $("bring").href = api.runtime.getURL("quicktext.html");
+    $("bring").addEventListener("click", openImport);
     document.addEventListener("click", (event) => {
       const a = event.target.closest?.("a[href^='https:']");
       if (!a) return;
       event.preventDefault();
       void send("slashtype:open", { url: a.href }).then(() => window.close());
     });
+  }
+
+  function openImport(event) {
+    event.preventDefault();
+    void api.tabs.create({ url: api.runtime.getURL("quicktext.html") }).then(() => window.close());
   }
 
   function link(text, href) {
@@ -68,6 +77,13 @@
     const plan = planNow();
     const line = $("plan");
     const free = plan && !plan.personal ? plan.freeSnippets : null;
+    if (mail && current.waiting) {
+      line.hidden = false;
+      const manage = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: t("qtWaiting", current.waiting) });
+      manage.addEventListener("click", openImport);
+      line.replaceChildren(manage);
+      return;
+    }
     line.hidden = !free;
     if (!free) return;
     const count = current?.connected ? current.remoteCount : current?.kept ?? snippets.length;
@@ -337,9 +353,7 @@
       $("problem").hidden = status.connected || status.problem !== "key_off";
       $("synced").textContent = status.problem === "offline" ? t("syncFailed") : status.syncedAt ? ago(status.syncedAt) : t("notSynced");
       $("edit").href = utm("/app");
-      // The importer hands snippets to the extension of the browser it is open in, so not to a mail program's.
-      $("bring").hidden = Boolean(api.windows?.openDefaultBrowser);
-      $("bring").href = fromHere(`${status.site}/import-snippets`, "bring");
+      if (!mail) $("bring").href = fromHere(`${status.site}/import-snippets`, "bring");
       renderList();
       renderToday();
       renderRate();

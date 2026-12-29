@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "已导入，但超出免费上限：$1 条。"
+  },
+  "locale": {
+    "message": "zh_CN"
   }
 }

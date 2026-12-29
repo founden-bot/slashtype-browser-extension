@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "가져왔지만 무료 한도를 넘은 상용구: $1개."
+  },
+  "locale": {
+    "message": "ko"
   }
 }

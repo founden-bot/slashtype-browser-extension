@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Csatlakoztassa a könyvtárat a válaszok szinkronizálásához. Több helyért váltson Personal csomagra, majd szinkronizáljon újra."
   },
+  "qtLiteral": {
+    "message": "Ellenőrizd a választ. A kettős szögletes zárójelben lévő címkék változatlanul jelennek meg."
+  },
   "locale": {
     "message": "hu"
   }

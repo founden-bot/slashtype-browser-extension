@@ -1,6 +1,7 @@
 (() => {
-const exports = {};
 // keywords.ts
+const part0 = (() => {
+const exports = {};
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TEXT_MAX = exports.NAME_MAX = exports.KEYWORD_MAX = void 0;
@@ -53,7 +54,47 @@ function importKeyword(keyword, slash) {
     return slash && isPlainKeyword(keyword) && keyword.length < exports.KEYWORD_MAX ? `/${keyword}` : keyword;
 }
 
+return exports;
+})();
+// import-blanks.ts
+const part1 = (() => {
+const exports = {};
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.findBlanks = findBlanks;
+exports.cleanBlankLabel = cleanBlankLabel;
+const BLANK = /(?<![\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}_\])!\\[$])\[(?=\p{L}|\d[^[\]\n]* [^[\]\n]*\p{L}|\d[^[\]\n]*\p{L}[^[\]\n]* )([^[\]\n"`{}<>=\\|]{2,60})\](?![([]|: ?https?:)/gu;
+function findBlanks(text) {
+    if (!text || !text.includes("["))
+        return [];
+    const found = [];
+    for (const m of text.matchAll(BLANK)) {
+        const idx = m.index ?? 0;
+        const opensLine = idx === 0 || text[idx - 1] === "\n";
+        if (m[1] === "sic" || (opensLine && m[1] === m[1].toUpperCase() && m[1] !== m[1].toLowerCase()))
+            continue;
+        found.push({ start: idx, end: idx + m[0].length, label: m[1] });
+    }
+    return found;
+}
+function cleanBlankLabel(raw, fallback) {
+    const cleaned = raw
+        .replace(/[[\]\n"`{}<>=\\|]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 60)
+        .replace(/[\uD800-\uDBFF]$/, "");
+    const allCaps = cleaned === cleaned.toUpperCase() && cleaned !== cleaned.toLowerCase();
+    return [...cleaned].length >= 2 && /^\p{L}/u.test(cleaned) && cleaned.toLowerCase() !== "sic"
+        ? (allCaps ? cleaned.toLowerCase() : cleaned)
+        : fallback;
+}
+
+return exports;
+})();
 // import-quicktext.ts
+const part2 = (() => {
+const exports = {};
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.plainText = plainText;
@@ -61,6 +102,7 @@ exports.isQuicktext = isQuicktext;
 exports.quicktextEntries = quicktextEntries;
 exports.quicktextXmlEntries = quicktextXmlEntries;
 exports.keywordNamer = keywordNamer;
+const import_blanks_1 = part1;
 const ENTITIES = {
     amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", auml: "ä", ouml: "ö", uuml: "ü", Auml: "Ä", Ouml: "Ö", Uuml: "Ü", szlig: "ß",
     eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", euro: "€", copy: "©", reg: "®", ndash: "\u2013", mdash: "\u2014", hellip: "…",
@@ -92,7 +134,35 @@ function plainText(html) {
         .replace(/<[^>]*>/g, "");
     return unescaped(text).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
-const ASKED = String.raw `\[\[(?:TO|INPUT|SELECTION)(?:[=_][^\]\n]*)?\]\]`;
+const FIELD = /\[\[(TO|FROM|INPUT|SELECTION)(?:[=_]([^[\]\r\n|]*)(?:\|[^[\]\r\n]*)?)?\]\]/gi;
+const CONTACT = new Map([
+    ["firstname", "first name"], ["lastname", "last name"], ["fullname", "full name"],
+    ["displayname", "display name"], ["nickname", "nickname"], ["email", "email"],
+]);
+function manualFields(text) {
+    const parts = [];
+    let at = 0;
+    for (const match of text.matchAll(FIELD)) {
+        const type = match[1].toUpperCase();
+        const original = (match[2] ?? "").trim();
+        const detail = CONTACT.get(original.toLowerCase()) ?? original;
+        const label = type === "INPUT" ? (0, import_blanks_1.cleanBlankLabel)(original, "text")
+            : type === "SELECTION" ? "selection"
+                : type === "FROM" ? (0, import_blanks_1.cleanBlankLabel)("sender " + detail, "sender")
+                    : (0, import_blanks_1.cleanBlankLabel)(detail, "recipient");
+        const field = "[" + label + "]";
+        const end = match.index + match[0].length;
+        const between = text.slice(at, match.index);
+        const prefix = between === "" && at > 0 ? " " : between;
+        const tail = text.slice(end, end + 9);
+        const context = prefix.slice(-2) + field + (tail.startsWith("[[") ? " " : tail);
+        if (!(0, import_blanks_1.findBlanks)(context).some(b => b.start === prefix.slice(-2).length))
+            continue;
+        parts.push(prefix, field);
+        at = end;
+    }
+    return parts.join("") + text.slice(at);
+}
 const FETCHED = /\[\[(?:E?SCRIPT|CSCRIPT|URL|FILE|VFSFILE|IMAGE)\b/i;
 const SILENT = /\[\[(?:ATTACHMENT|HEADER|ALERT)=(?:\[\[[^\]\n]*\]\]|(?!\]\])[^\n])*\]\]\n?/gi;
 function withPlaceholders(text) {
@@ -105,7 +175,7 @@ function withPlaceholders(text) {
         .replace(/\[\[DATE[=_]monthname\]\]/gi, '{date format="MMMM"}')
         .replace(/\[\[TIME(?:[=_]noseconds)?\]\]/gi, "{time}")
         .replace(/\[\[TIME[=_]seconds\]\]/gi, '{date format="HH:mm:ss"}');
-    return out.includes("{cursor}") ? out : out.replace(new RegExp(`${ASKED}(?: ${ASKED})*`, "i"), "{cursor}");
+    return manualFields(out);
 }
 const word = (value) => (typeof value === "string" ? value : "");
 function isQuicktext(data) {
@@ -187,7 +257,11 @@ function read(templates) {
     return out;
 }
 
+return exports;
+})();
 // import-parts.ts
+const part3 = (() => {
+const exports = {};
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MAX_SELECTION_ROWS = exports.MAX_MERGE_ROWS = exports.MAX_IMPORT_FILES = exports.IMPORT_MAX_ROWS = exports.IMPORT_MAX_BYTES = void 0;
@@ -230,5 +304,7 @@ function importParts(rows, base = "converted-snippets") {
     }));
 }
 
-globalThis.SlashtypeReader = exports;
+return exports;
+})();
+globalThis.SlashtypeReader = Object.assign({}, part0, part1, part2, part3);
 })();

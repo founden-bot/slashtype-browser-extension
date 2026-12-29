@@ -72,15 +72,18 @@ async function own() {
   return Array.isArray(list) ? list : [];
 }
 
-/** Writes `library`, the one list the pages type from: the connected library, and the ones kept here beside it. */
-async function publish() {
-  const { key, remote } = await api.storage.local.get(["key", "remote"]);
-  if (key && !remote) return; // connected, and the library has not arrived yet: what is there goes on typing
-  const kept = await own();
+/** The one list the pages type from, including snippets kept here beside a connected library. */
+function typedLibrary(key, remote, kept) {
   const theirs = key && Array.isArray(remote?.snippets) ? remote.snippets : [];
   const taken = new Set(theirs.map((s) => s.keyword));
   const here = kept.filter((s) => !taken.has(s.keyword) && !(key && s.starter)).map((s) => ({ ...s, here: true }));
-  await api.storage.local.set({ library: { version: Number(remote?.version ?? 0), snippets: [...theirs, ...here] } });
+  return { version: Number(remote?.version ?? 0), snippets: [...theirs, ...here] };
+}
+
+async function publish() {
+  const { key, remote } = await api.storage.local.get(["key", "remote"]);
+  if (key && !remote) return; // connected, and the library has not arrived yet: what is there goes on typing
+  await api.storage.local.set({ library: typedLibrary(key, remote, await own()) });
 }
 
 /** The ready-made snippets of a new install, in the browser's language: something to type before any is made. */
@@ -146,10 +149,22 @@ async function moveOwn(expected) {
     if (!response || (!response.ok && response.status !== 400 && response.status !== 409)) break;
     if (!response.ok) continue;
     moved++;
-    // A successful upload confirms only the exact copy sent, never a later edit.
-    await changeOwn(async (list) => {
-      if ((await api.storage.local.get("key")).key !== key) return;
-      return { list: list.filter(x => x.keyword !== s.keyword || x.text !== s.text || x.name !== s.name) };
+    // Keep the accepted reply available even if the full read after the last upload fails.
+    // Move only the exact copy the server confirmed, never an edit made while it was sending.
+    const added = (await response.json().catch(() => null))?.added;
+    const matches = x => x?.keyword === s.keyword && x.text === s.text && x.name === s.name;
+    if (!matches(added)) continue;
+    await commit(async () => {
+      const current = await api.storage.local.get(["key", "remote", "own"]);
+      if (current.key !== key || !current.remote || !current.own?.some(matches)) return;
+      const stored = current.remote.snippets.find(x => x.keyword === s.keyword);
+      if (stored && !matches(stored)) return;
+      const next = stored ? current.remote : {
+        ...current.remote, snippets: [...current.remote.snippets, { keyword: s.keyword, name: s.name, text: s.text }],
+      };
+      const kept = current.own.filter(x => !matches(x));
+      ++reading; // A read started before this upload was accepted could leave the reply out.
+      await api.storage.local.set({ remote: next, own: kept, library: typedLibrary(key, next, kept) });
     });
   }
   return moved;
@@ -190,7 +205,7 @@ function bringIn(list, review = null) {
     }
     if (review && existing) return { ok: false, reason: "changed" };
     if (waiting.length > WAITING_MAX) return { ok: false, reason: "limit" };
-    const library = { version: 0, snippets: next.map(s => ({ ...s, here: true })) };
+    const library = typedLibrary(null, null, next);
     await api.storage.local.set({ own: next, waiting, library });
     return { ok: true, added: next.length - kept.length, existing, waiting: waiting.length, limit: OWN_LIMIT };
   });

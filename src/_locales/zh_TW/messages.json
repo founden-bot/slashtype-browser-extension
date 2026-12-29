@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "已匯入，但超過免費上限：$1 則。"
+  },
+  "locale": {
+    "message": "zh_TW"
   }
 }

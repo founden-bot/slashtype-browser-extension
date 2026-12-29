@@ -3,7 +3,7 @@
     "message": "Textbausteine & Vorlagen für E-Mails - Slashtype"
   },
   "extDescription": {
-    "message": "Textbausteine für E-Mails: Tippe ein /Kürzel in deine Nachricht und erhalte deine Vorlage, Antwort oder Grußformel. Ohne Konto."
+    "message": "Textbausteine und E-Mail-Vorlagen per Kürzel einfügen. Quicktext-Dateien (JSON, XML) als Text importieren. 20 gratis ohne Konto."
   },
   "menuSave": {
     "message": "Als Slashtype-Textbaustein speichern"
@@ -295,6 +295,9 @@
   },
   "qtSync": {
     "message": "Verbinde deine Bibliothek, um deine Antworten zu synchronisieren. Für mehr Platz wechsle zu Personal und synchronisiere erneut."
+  },
+  "qtLiteral": {
+    "message": "Prüfe diese Antwort. Tags in doppelten eckigen Klammern bleiben im Text stehen."
   },
   "locale": {
     "message": "de"

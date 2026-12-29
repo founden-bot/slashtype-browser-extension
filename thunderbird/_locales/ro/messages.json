@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Conectează biblioteca pentru a sincroniza răspunsurile. Pentru mai mult spațiu, treci la Personal și sincronizează din nou."
   },
+  "qtLiteral": {
+    "message": "Verifică acest răspuns. Etichetele dintre paranteze drepte duble vor apărea ca atare."
+  },
   "locale": {
     "message": "ro"
   }

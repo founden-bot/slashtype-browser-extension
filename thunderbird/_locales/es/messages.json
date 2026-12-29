@@ -3,7 +3,7 @@
     "message": "Plantillas de correo y respuestas - Slashtype"
   },
   "extDescription": {
-    "message": "Plantillas y respuestas para tu correo: escribe un /atajo en el mensaje y se convierte en tu texto, respuesta o firma. Sin cuenta."
+    "message": "Escribe un atajo o importa tus plantillas de Quicktext (JSON o XML) como texto sin formato. 20 respuestas gratis sin cuenta."
   },
   "menuSave": {
     "message": "Guardar como fragmento de Slashtype"
@@ -295,6 +295,9 @@
   },
   "qtSync": {
     "message": "Conecta tu biblioteca para sincronizar las respuestas. Para tener más espacio, cambia a Personal y vuelve a sincronizar."
+  },
+  "qtLiteral": {
+    "message": "Revisa esta respuesta. Las etiquetas entre corchetes dobles aparecerán tal cual."
   },
   "locale": {
     "message": "es"

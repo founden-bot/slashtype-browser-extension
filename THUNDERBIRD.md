@@ -6,7 +6,7 @@ Want to reuse plain-text replies in Thunderbird and a browser help desk? Test a 
 
 ## Try it with 12 support replies
 
-1. In Thunderbird 140 or later, open **Add-ons and Themes**, search for **Slashtype**, and check that you have [version 1.8.2 or newer](https://addons.thunderbird.net/thunderbird/addon/slashtype/).
+1. In Thunderbird 140 or later, open **Add-ons and Themes**, search for **Slashtype**, and check that you have [version 1.8.3 or newer](https://addons.thunderbird.net/thunderbird/addon/slashtype/).
 2. Save the [English replies](https://github.com/founden-bot/slashtype-browser-extension/releases/download/thunderbird-1.8.2/support-en.json) or [deutsche Antworten](https://github.com/founden-bot/slashtype-browser-extension/releases/download/thunderbird-1.8.2/support-de.json). The files use the same shortcuts, so choose one language. Both are free to edit and use at work.
 3. On the welcome page or under the Slashtype button in a new message, choose **Import from Quicktext**. Pick the JSON file. Open a row to read it, select the replies you want, then choose **Save selected replies**.
 4. Type `/steps` in the message body. The English version asks what the customer clicked and what they expected. Try `/nextcheck` to fill in a deadline. Use Tab to move through the blanks. Check every time, commitment and link before sending.
@@ -24,10 +24,14 @@ Want to reuse plain-text replies in Thunderbird and a browser help desk? Test a 
 
 In Quicktext Manager, open **Storage Locations**, choose the storage and export a copy. Choose that JSON or an older Quicktext XML file instead of the sample. The preview shows the shortcut it will use. A template with no shortcut gets one from its name. For example, “Payment reminder” becomes `/payment-reminder`. A conflicting saved shortcut stays as it was.
 
-| What your reply uses | What to check in Slashtype 1.8.2 |
+For example, `Hi [[TO=firstname]], your case [[INPUT=Case number]] is [[INPUT=Status|select|open;resolved]].` becomes `Hi [first name], your case [Case number] is [Status].` In the draft, type a name, press Tab, type a number, press Tab again and type the status. Sender details and selected text also become manual fields. Each occurrence is filled separately.
+
+The preview highlights fields. Replies that still show double brackets start unchecked in the Thunderbird add-on. Inspect them before selecting them. Tags inside words may stay literal.
+
+| What your reply uses | What to check in Slashtype 1.8.3 |
 | --- | --- |
 | Plain text or HTML | The text comes over. Check spacing and links. Formatting is lost. |
-| Recipient details and questions | Fill these yourself. Check the cursor position and any tags still visible. |
+| Recipient details and questions | Type the name or answer and press Tab for the next field. Type choices manually. Defaults and menus stay in Quicktext. |
 | Clipboard, date or time | Check what will appear in a draft. A clipboard placeholder can insert sensitive text. |
 | Subjects or attached files | Add them manually or keep these templates in Quicktext. |
 | Scripts or fetching files | These templates are skipped. Keep them in Quicktext. |

@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Importati, ma oltre il limite gratuito: $1."
+  },
+  "locale": {
+    "message": "it"
   }
 }

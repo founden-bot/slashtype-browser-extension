@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Synkronoi vastaukset yhdistämällä kirjasto. Jos tarvitset lisää tilaa, päivitä Personal-versioon ja synkronoi uudelleen."
   },
+  "qtLiteral": {
+    "message": "Tarkista tämä vastaus. Kaksinkertaisissa hakasulkeissa olevat tunnisteet jäävät tekstiin sellaisinaan."
+  },
   "locale": {
     "message": "fi"
   }

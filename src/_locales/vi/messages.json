@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Đã nhập nhưng vượt giới hạn miễn phí: $1."
+  },
+  "locale": {
+    "message": "vi"
   }
 }

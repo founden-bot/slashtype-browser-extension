@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Imported, but over the free limit: $1."
+  },
+  "locale": {
+    "message": "en"
   }
 }

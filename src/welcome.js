@@ -23,9 +23,15 @@
     box.focus();
   });
 
-  // The importer hands snippets to the extension of the browser it is open in, so not to a mail program's.
-  $("bring-line").hidden = Boolean(api.windows?.openDefaultBrowser);
-  void api.runtime.sendMessage({ type: "slashtype:status" }).then((status) => {
+  if (api.windows?.openDefaultBrowser) {
+    $("bring").textContent = t("qtImport");
+    $("bring").href = api.runtime.getURL("quicktext.html");
+    $("bring").addEventListener("click", event => {
+      event.preventDefault();
+      void api.tabs.create({ url: $("bring").href });
+    });
+    $("try").closest("section").append($("bring-line"));
+  } else void api.runtime.sendMessage({ type: "slashtype:status" }).then((status) => {
     if (status?.site) $("bring").href = `${status.site}/import-snippets?utm_source=${status.store}&utm_medium=extension&utm_campaign=welcome`;
   }).catch(() => {});
 

@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "تم استيرادها لكنها فوق الحد المجاني: $1."
+  },
+  "locale": {
+    "message": "ar"
   }
 }

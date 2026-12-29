@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Tuotu, mutta yli ilmaisen rajan: $1."
+  },
+  "locale": {
+    "message": "fi"
   }
 }

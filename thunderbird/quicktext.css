@@ -27,3 +27,4 @@ button:disabled { opacity: .6; cursor: default; }
 button { max-width: 100%; }
 #skips { margin: 6px 0; font-size: 14px; }
 #skips ul { margin-top: 8px; }
+pre mark { background: var(--paper); color: var(--ink); font-weight: 600; border-radius: 4px; }

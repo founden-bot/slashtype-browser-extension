@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "นำเข้าแล้ว แต่เกินจำนวนฟรี: $1 รายการ"
+  },
+  "locale": {
+    "message": "th"
   }
 }

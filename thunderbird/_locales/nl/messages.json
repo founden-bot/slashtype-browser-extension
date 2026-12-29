@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Koppel je bibliotheek om je antwoorden te synchroniseren. Stap voor meer ruimte over op Personal en synchroniseer opnieuw."
   },
+  "qtLiteral": {
+    "message": "Controleer dit antwoord. Tags tussen dubbele blokhaken blijven letterlijk staan."
+  },
   "locale": {
     "message": "nl"
   }

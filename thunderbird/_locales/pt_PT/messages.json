@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Ligue a biblioteca para sincronizar as respostas. Para ter mais espaço, mude para Personal e volte a sincronizar."
   },
+  "qtLiteral": {
+    "message": "Verifique esta resposta. As etiquetas entre parênteses retos duplos ficam como estão."
+  },
   "locale": {
     "message": "pt_PT"
   }

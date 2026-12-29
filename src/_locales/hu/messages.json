@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Importálva, de az ingyenes korlát felett: $1."
+  },
+  "locale": {
+    "message": "hu"
   }
 }

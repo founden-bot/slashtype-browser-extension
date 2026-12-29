@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Importate, dar peste limita gratuită: $1."
+  },
+  "locale": {
+    "message": "ro"
   }
 }

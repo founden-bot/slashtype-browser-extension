@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Hubungkan pustaka untuk menyinkronkan balasan. Untuk ruang tambahan, tingkatkan ke Personal lalu sinkronkan lagi."
   },
+  "qtLiteral": {
+    "message": "Periksa balasan ini. Tag dalam kurung siku ganda akan muncul apa adanya."
+  },
   "locale": {
     "message": "id"
   }

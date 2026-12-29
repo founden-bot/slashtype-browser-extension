@@ -268,5 +268,8 @@
   },
   "bringWaiting": {
     "message": "Importeret, men over den gratis grænse: $1."
+  },
+  "locale": {
+    "message": "da"
   }
 }

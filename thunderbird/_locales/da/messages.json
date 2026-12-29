@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Forbind biblioteket for at synkronisere svarene. Skift til Personal for mere plads, og synkroniser igen."
   },
+  "qtLiteral": {
+    "message": "Tjek dette svar. Koder i dobbelte kantede parenteser vises, som de står."
+  },
   "locale": {
     "message": "da"
   }

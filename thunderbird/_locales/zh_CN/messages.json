@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "连接资料库以同步回复。如需更多空间，请升级到 Personal 后再次同步。"
   },
+  "qtLiteral": {
+    "message": "请检查这条回复。双方括号内的标签会原样保留。"
+  },
   "locale": {
     "message": "zh_CN"
   }

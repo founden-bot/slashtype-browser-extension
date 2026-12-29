@@ -296,6 +296,9 @@
   "qtSync": {
     "message": "Conecte a biblioteca para sincronizar as respostas. Para ter mais espaço, mude para Personal e sincronize de novo."
   },
+  "qtLiteral": {
+    "message": "Confira esta resposta. As tags entre colchetes duplos vão aparecer como estão."
+  },
   "locale": {
     "message": "pt_BR"
   }
