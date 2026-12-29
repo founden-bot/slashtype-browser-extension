@@ -3,7 +3,7 @@
     "message": "Modèles de mail & réponses types - Slashtype"
   },
   "extDescription": {
-    "message": "Modèles et réponses types pour vos e-mails : tapez un /raccourci dans le message, il devient votre texte. Aucun compte nécessaire."
+    "message": "Insérez vos réponses par raccourci ou importez vos modèles Quicktext (JSON, XML) en texte brut. 20 modèles gratuits sans compte."
   },
   "menuSave": {
     "message": "Enregistrer comme extrait Slashtype"

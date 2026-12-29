@@ -3,7 +3,7 @@
     "message": "メール定型文・テンプレート入力 - Slashtype"
   },
   "extDescription": {
-    "message": "メールの定型文入力ツール。本文で「/orei」のような短いキーワードを打つと、登録した定型文、返信文、署名に変わります。アカウント登録は不要。"
+    "message": "メールの定型文を短いキーワードで挿入。Quicktext の JSON・XML ファイルをプレーンテキストで取り込めます。アカウント不要で20件まで無料。"
   },
   "menuSave": {
     "message": "Slashtypeの定型文として保存"

@@ -3,7 +3,7 @@
     "message": "Modelli email e risposte pronte - Slashtype"
   },
   "extDescription": {
-    "message": "Modelli e risposte pronte per le email: digita una /abbreviazione nel messaggio e compare il tuo testo o la firma. Senza account."
+    "message": "Usa una scorciatoia o importa i modelli di Quicktext (JSON o XML) come testo semplice. 20 risposte gratis senza account."
   },
   "menuSave": {
     "message": "Salva come snippet di Slashtype"

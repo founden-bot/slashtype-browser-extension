@@ -3,7 +3,7 @@
     "message": "Email Templates & Text Expander - Slashtype"
   },
   "extDescription": {
-    "message": "Email templates and canned responses: type a /keyword in a message and it becomes your text, reply or sign-off. No account needed."
+    "message": "Email templates and canned responses. Type /thanks or import Quicktext JSON or XML as plain text. 20 snippets free, no account."
   },
   "menuSave": {
     "message": "Save as a Slashtype snippet"
