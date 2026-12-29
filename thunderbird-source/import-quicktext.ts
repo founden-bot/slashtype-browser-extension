@@ -78,7 +78,8 @@ function manualFields(text: string): string {
     // If a field would be literal there, leave its tag visible for review.
     const prefix = between === "" && at > 0 ? " " : between;
     const tail = text.slice(end, end + 9);
-    const context = prefix.slice(-2) + field + (tail.startsWith("[[") ? " " : tail);
+    // The line after it stands for the rest of the template: brackets that are a whole snippet are a mark, not a field.
+    const context = prefix.slice(-2) + field + (tail.startsWith("[[") ? " " : tail) + "\n.";
     if (!findBlanks(context).some(b => b.start === prefix.slice(-2).length)) continue;
     parts.push(prefix, field);
     at = end;

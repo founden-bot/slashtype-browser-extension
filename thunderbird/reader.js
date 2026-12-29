@@ -204,7 +204,7 @@ function manualFields(text) {
         const between = text.slice(at, match.index);
         const prefix = between === "" && at > 0 ? " " : between;
         const tail = text.slice(end, end + 9);
-        const context = prefix.slice(-2) + field + (tail.startsWith("[[") ? " " : tail);
+        const context = prefix.slice(-2) + field + (tail.startsWith("[[") ? " " : tail) + "\n.";
         if (!(0, import_blanks_1.findBlanks)(context).some(b => b.start === prefix.slice(-2).length))
             continue;
         parts.push(prefix, field);
