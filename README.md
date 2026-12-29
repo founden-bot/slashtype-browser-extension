@@ -25,6 +25,8 @@ It speaks 29 languages (`src/_locales`), right to left in Arabic and Hebrew, and
 
 ## Slashtype for Thunderbird
 
+[Try 12 support replies in English or German, or check a Quicktext export locally](THUNDERBIRD.md). Includes a count-only check for the command line and local AI assistants.
+
 The same snippets while you write an email in Thunderbird 140 or later, on Windows, Mac and Linux. Free for 20 snippets without an account.
 
 - **Install:** in Thunderbird open **Add-ons and Themes**, search for **Slashtype** and add it. Its page: [Thunderbird Add-ons](https://addons.thunderbird.net/thunderbird/addon/slashtype/). More on [slashtype.co/thunderbird](https://slashtype.co/thunderbird?utm_source=github).

@@ -1,0 +1,85 @@
+{
+  "templates": {
+    "groups": [
+      {
+        "name": "Support"
+      }
+    ],
+    "texts": [
+      [
+        {
+          "keyword": "steps",
+          "name": "Reproduce an issue",
+          "text": "What did you click just before this happened? A short list of steps and what you expected to see would help me reproduce it.",
+          "type": 0
+        },
+        {
+          "keyword": "when",
+          "name": "Time of an error",
+          "text": "About what time did the error appear? Please include the date and time zone so I can check the right window.",
+          "type": 0
+        },
+        {
+          "keyword": "scope",
+          "name": "Who is affected",
+          "text": "Does this happen to everyone on your team or only to you? A count is enough. Please leave out names and email addresses.",
+          "type": 0
+        },
+        {
+          "keyword": "screen",
+          "name": "Redacted screenshot",
+          "text": "Could you send a cropped screenshot of the error? Please hide names, addresses, account numbers and any private messages.",
+          "type": 0
+        },
+        {
+          "keyword": "version",
+          "name": "App version",
+          "text": "Which version of the app are you using, and on which operating system? If you use the web version, the browser name and version will help.",
+          "type": 0
+        },
+        {
+          "keyword": "lostmail",
+          "name": "Missing email",
+          "text": "Could you check your spam folder and any rules that move incoming mail? If the message is still missing, let me know when you requested it.",
+          "type": 0
+        },
+        {
+          "keyword": "noreset",
+          "name": "Password reset",
+          "text": "For your security, please keep the reset link and any one-time codes private. Which step did you reach before you got stuck?",
+          "type": 0
+        },
+        {
+          "keyword": "billcheck",
+          "name": "Possible duplicate charge",
+          "text": "Do both entries show as completed, or is one still pending? Please share only the dates and amounts, without card details or bank statements.",
+          "type": 0
+        },
+        {
+          "keyword": "nextcheck",
+          "name": "Next update",
+          "text": "I will check again and send you an update by [day and time with time zone], even if the issue is still open.",
+          "type": 0
+        },
+        {
+          "keyword": "workaround",
+          "name": "Temporary option",
+          "text": "Until we have a fix, you can try [steps]. This works for [use case]. The main limitation is [limitation].",
+          "type": 0
+        },
+        {
+          "keyword": "handoff",
+          "name": "Shift handoff",
+          "text": "My colleague [name] will take over from here. I have passed along what you already tried and the question about [topic].",
+          "type": 0
+        },
+        {
+          "keyword": "retest",
+          "name": "Confirm the result",
+          "text": "Could you try [action] once more and tell me whether you now see [expected result]? If it still fails, you can reply here.",
+          "type": 0
+        }
+      ]
+    ]
+  }
+}

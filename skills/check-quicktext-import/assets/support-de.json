@@ -1,0 +1,85 @@
+{
+  "templates": {
+    "groups": [
+      {
+        "name": "Support"
+      }
+    ],
+    "texts": [
+      [
+        {
+          "keyword": "steps",
+          "name": "Fehler nachstellen",
+          "text": "Was haben Sie kurz davor angeklickt? Mit den einzelnen Schritten und dem erwarteten Ergebnis kann ich den Fehler besser nachstellen.",
+          "type": 0
+        },
+        {
+          "keyword": "when",
+          "name": "Zeitpunkt eines Fehlers",
+          "text": "Wann ist der Fehler ungefähr aufgetreten? Mit Datum, Uhrzeit und Zeitzone kann ich gezielt nachsehen.",
+          "type": 0
+        },
+        {
+          "keyword": "scope",
+          "name": "Betroffene Personen",
+          "text": "Betrifft das Ihr ganzes Team oder nur Sie? Die Anzahl reicht aus. Namen und E-Mail-Adressen können Sie weglassen.",
+          "type": 0
+        },
+        {
+          "keyword": "screen",
+          "name": "Bildschirmfoto",
+          "text": "Könnten Sie ein Bildschirmfoto schicken, auf dem nur die Fehlermeldung zu sehen ist? Bitte verdecken Sie Namen, Adressen, Kontonummern und private Nachrichten.",
+          "type": 0
+        },
+        {
+          "keyword": "version",
+          "name": "Version der App",
+          "text": "Welche Version der App und welches Betriebssystem verwenden Sie? Bei der Webversion helfen mir Name und Version des Browsers.",
+          "type": 0
+        },
+        {
+          "keyword": "lostmail",
+          "name": "Fehlende E-Mail",
+          "text": "Bitte prüfen Sie den Spamordner und die Regeln für eingehende Nachrichten. Falls die E-Mail fehlt, wann haben Sie sie angefordert?",
+          "type": 0
+        },
+        {
+          "keyword": "noreset",
+          "name": "Passwort zurücksetzen",
+          "text": "Bitte behalten Sie den Link zum Zurücksetzen und alle Einmalcodes für sich. Bei welchem Schritt kommen Sie nicht weiter?",
+          "type": 0
+        },
+        {
+          "keyword": "billcheck",
+          "name": "Doppelte Abbuchung",
+          "text": "Sind beide Beträge bereits gebucht oder ist einer noch vorgemerkt? Bitte nennen Sie nur Datum und Betrag, ohne Kartendaten oder Kontoauszüge.",
+          "type": 0
+        },
+        {
+          "keyword": "nextcheck",
+          "name": "Nächste Rückmeldung",
+          "text": "Ich prüfe das erneut und melde mich bis [Tag und Uhrzeit mit Zeitzone] bei Ihnen, auch wenn das Problem dann noch besteht.",
+          "type": 0
+        },
+        {
+          "keyword": "workaround",
+          "name": "Zwischenlösung",
+          "text": "Bis zur Behebung können Sie [Schritte] ausprobieren. Das hilft bei [Anwendungsfall]. Bitte beachten Sie dabei [Einschränkung].",
+          "type": 0
+        },
+        {
+          "keyword": "handoff",
+          "name": "Übergabe",
+          "text": "[Name] übernimmt ab jetzt die Bearbeitung. Ich habe Ihre bisherigen Schritte und die Frage zu [Thema] weitergegeben.",
+          "type": 0
+        },
+        {
+          "keyword": "retest",
+          "name": "Ergebnis prüfen",
+          "text": "Könnten Sie [Aktion] noch einmal versuchen? Sehen Sie jetzt [erwartetes Ergebnis]? Falls es noch nicht klappt, antworten Sie einfach hier.",
+          "type": 0
+        }
+      ]
+    ]
+  }
+}

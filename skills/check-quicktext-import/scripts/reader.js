@@ -1,0 +1,234 @@
+(() => {
+const exports = {};
+// keywords.ts
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.TEXT_MAX = exports.NAME_MAX = exports.KEYWORD_MAX = void 0;
+exports.isKeywordBoundary = isKeywordBoundary;
+exports.checkKeyword = checkKeyword;
+exports.checkSnippet = checkSnippet;
+exports.overlaps = overlaps;
+exports.isPlainKeyword = isPlainKeyword;
+exports.importKeyword = importKeyword;
+exports.KEYWORD_MAX = 64;
+exports.NAME_MAX = 200;
+exports.TEXT_MAX = 100_000;
+function isKeywordBoundary(before) {
+    return !/[\p{Letter}\p{Mark}\p{Number}/\\.:_~@$%#&=+\-]$/u.test(before);
+}
+function checkKeyword(raw) {
+    const keyword = raw.trim();
+    if (!keyword)
+        return { error: "Give the snippet a keyword, such as /sig." };
+    if (/\s/.test(keyword))
+        return { error: "A keyword has no spaces." };
+    if (keyword.length > exports.KEYWORD_MAX)
+        return { error: `A keyword is at most ${exports.KEYWORD_MAX} characters.` };
+    if (keyword.length < 2)
+        return { error: "Use at least two characters, such as /x, so it does not expand by accident." };
+    return { keyword };
+}
+function checkSnippet(fields) {
+    const keyword = checkKeyword(fields.keyword);
+    if ("error" in keyword)
+        return keyword;
+    const name = fields.name.trim();
+    if (name.length > exports.NAME_MAX)
+        return { error: `A name is at most ${exports.NAME_MAX} characters.` };
+    if (!fields.text.length)
+        return { error: "The snippet needs text to type." };
+    if (fields.text.length > exports.TEXT_MAX)
+        return { error: `A snippet is at most ${exports.TEXT_MAX.toLocaleString("en-US")} characters.` };
+    return { snippet: { keyword: keyword.keyword, name, text: fields.text } };
+}
+function overlaps(keyword, all) {
+    const longer = all.filter((k) => k !== keyword && k.startsWith(keyword)).sort();
+    const shorter = all.filter((k) => k !== keyword && keyword.startsWith(k)).sort();
+    return { longer, shorter };
+}
+function isPlainKeyword(keyword) {
+    return /^[\p{Letter}\p{Number}]/u.test(keyword);
+}
+function importKeyword(keyword, slash) {
+    return slash && isPlainKeyword(keyword) && keyword.length < exports.KEYWORD_MAX ? `/${keyword}` : keyword;
+}
+
+// import-quicktext.ts
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.plainText = plainText;
+exports.isQuicktext = isQuicktext;
+exports.quicktextEntries = quicktextEntries;
+exports.quicktextXmlEntries = quicktextXmlEntries;
+exports.keywordNamer = keywordNamer;
+const ENTITIES = {
+    amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", auml: "ä", ouml: "ö", uuml: "ü", Auml: "Ä", Ouml: "Ö", Uuml: "Ü", szlig: "ß",
+    eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", euro: "€", copy: "©", reg: "®", ndash: "\u2013", mdash: "\u2014", hellip: "…",
+    bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", bull: "•", middot: "·", rarr: "→",
+};
+function unescaped(raw) {
+    return raw.replace(/&(?:#x([0-9a-f]{1,6})|#(\d{1,7})|([a-z]+));/gi, (whole, hex, digits, name) => {
+        if (name)
+            return ENTITIES[name] ?? whole;
+        const code = hex ? parseInt(hex, 16) : Number(digits);
+        return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    });
+}
+function plainText(html) {
+    const text = html
+        .replace(/<!--[\s\S]*?-->|<(style|script|head|title)\b[\s\S]*?<\/\1>/gi, "")
+        .replace(/\s+/g, " ")
+        .replace(/<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1[^>]*>(.*?)<\/a>/gi, (_, _q, href, label) => {
+        const shown = label.replace(/<[^>]*>/g, "").trim();
+        const address = href.replace(/^mailto:/i, "");
+        return !shown || shown === address || address.replace(/^https?:\/\/|\/$/g, "") === shown.replace(/^https?:\/\/|\/$/g, "") ? shown || address : `${shown} (${address})`;
+    })
+        .replace(/<\/(?:div|tr|li)> ?(?=<(?:div|tr|li)\b)/gi, "")
+        .replace(/ ?<br\b[^>]*> ?/gi, "\n")
+        .replace(/ ?<li\b[^>]*> ?/gi, "\n- ")
+        .replace(/<\/t[dh]>/gi, "\t")
+        .replace(/ ?<\/?(?:p|h[1-6]|ul|ol|table|blockquote)\b[^>]*> ?/gi, "\n\n")
+        .replace(/ ?<\/?(?:div|tr|hr|li)\b[^>]*> ?/gi, "\n")
+        .replace(/<[^>]*>/g, "");
+    return unescaped(text).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+const ASKED = String.raw `\[\[(?:TO|INPUT|SELECTION)(?:[=_][^\]\n]*)?\]\]`;
+const FETCHED = /\[\[(?:E?SCRIPT|CSCRIPT|URL|FILE|VFSFILE|IMAGE)\b/i;
+const SILENT = /\[\[(?:ATTACHMENT|HEADER|ALERT)=(?:\[\[[^\]\n]*\]\]|(?!\]\])[^\n])*\]\]\n?/gi;
+function withPlaceholders(text) {
+    const out = text
+        .replace(SILENT, "")
+        .replace(/\[\[CURSOR\]\]/gi, "{cursor}")
+        .replace(/\[\[CLIPBOARD(?:=[^\]\n]*)?\]\]/gi, "{clipboard}")
+        .replace(/\[\[DATE(?:[=_](?:short))?\]\]/gi, "{date}")
+        .replace(/\[\[DATE[=_]long\]\]/gi, "{date:long}")
+        .replace(/\[\[DATE[=_]monthname\]\]/gi, '{date format="MMMM"}')
+        .replace(/\[\[TIME(?:[=_]noseconds)?\]\]/gi, "{time}")
+        .replace(/\[\[TIME[=_]seconds\]\]/gi, '{date format="HH:mm:ss"}');
+    return out.includes("{cursor}") ? out : out.replace(new RegExp(`${ASKED}(?: ${ASKED})*`, "i"), "{cursor}");
+}
+const word = (value) => (typeof value === "string" ? value : "");
+function isQuicktext(data) {
+    const templates = data && typeof data === "object" ? data.templates : null;
+    return !!templates && Array.isArray(templates.groups) && Array.isArray(templates.texts);
+}
+function quicktextEntries(data) {
+    return read(data.templates.texts.flatMap((texts, i) => (Array.isArray(texts) ? texts : []).map((t) => ({
+        group: word(data.templates.groups[i]?.name),
+        name: word(t?.name).trim(), text: word(t?.text), html: t?.type === "text/html" || String(t?.type) === "1", keyword: word(t?.keyword).trim(),
+    }))));
+}
+function quicktextXmlEntries(content) {
+    const xml = content.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, raw) => raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+    const field = (part, tag) => unescaped(part.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1] ?? "");
+    return read([...xml.matchAll(/<menu>([\s\S]*?)<\/menu>/g)].flatMap(([, menu]) => [...menu.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].map(([, attributes, part]) => ({
+        group: field(menu, "title"), name: field(part, "name").trim(), text: field(part, "body"),
+        html: !/\btype="0"/.test(attributes), keyword: field(part, "keyword").trim(),
+    }))));
+}
+function keywordNamer(used = []) {
+    const taken = new Set(used);
+    return (name) => {
+        const slug = name.normalize("NFC").toLowerCase().replace(/[^\p{Letter}\p{Mark}\p{Number}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");
+        if (!slug)
+            return "";
+        let keyword = `/${slug}`;
+        for (let i = 2; taken.has(keyword); i++)
+            keyword = `/${slug}-${i}`;
+        taken.add(keyword);
+        return keyword;
+    };
+}
+function read(templates) {
+    const out = { entries: [], unsupported: [] };
+    const key = (group, name) => JSON.stringify([group.trim().toLowerCase(), name.trim().toLowerCase()]);
+    const byName = new Map();
+    for (const t of templates) {
+        const id = key(t.group, t.name);
+        if (!byName.has(id))
+            byName.set(id, t);
+    }
+    const normalized = new Map();
+    let budget = 5_000_000;
+    function textOf(template, stack = []) {
+        if (stack.length > 5 || stack.includes(template))
+            return null;
+        if (!normalized.has(template))
+            normalized.set(template, template.html ? plainText(template.text) : template.text);
+        const raw = normalized.get(template);
+        budget -= raw.length + 1;
+        if (budget < 0)
+            return null;
+        const pieces = [];
+        let start = 0;
+        for (const match of raw.matchAll(/\[\[TEXT=([^|\]\n]*)\|([^|\]\n]*)(?:\|[^\]\n]*)?\]\]/gi)) {
+            const found = byName.get(key(match[1], match[2]));
+            if (!found)
+                continue;
+            const body = textOf(found, [...stack, template]);
+            if (body === null)
+                return null;
+            pieces.push(raw.slice(start, match.index), body);
+            start = match.index + match[0].length;
+        }
+        return pieces.length ? pieces.join("") + raw.slice(start) : raw;
+    }
+    const named = keywordNamer(templates.map((t) => t.keyword).filter(Boolean));
+    for (const template of templates) {
+        const text = textOf(template);
+        const keyword = template.keyword || named(template.name);
+        if (text === null)
+            out.unsupported.push({ keyword: keyword.slice(0, 40), reason: "The linked templates repeat or are too large to expand." });
+        else if (FETCHED.test(text))
+            out.unsupported.push({ keyword: keyword.slice(0, 40), reason: "It runs a script or fetches a file, which Slashtype does not do." });
+        else
+            out.entries.push({ keyword, name: template.name, text: withPlaceholders(text) });
+    }
+    return out;
+}
+
+// import-parts.ts
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.MAX_SELECTION_ROWS = exports.MAX_MERGE_ROWS = exports.MAX_IMPORT_FILES = exports.IMPORT_MAX_ROWS = exports.IMPORT_MAX_BYTES = void 0;
+exports.importBatches = importBatches;
+exports.importParts = importParts;
+exports.IMPORT_MAX_BYTES = 1_000_000;
+exports.IMPORT_MAX_ROWS = 1000;
+exports.MAX_IMPORT_FILES = 10;
+exports.MAX_MERGE_ROWS = 2 * exports.IMPORT_MAX_ROWS;
+exports.MAX_SELECTION_ROWS = exports.MAX_MERGE_ROWS + (exports.MAX_IMPORT_FILES - 1) * exports.IMPORT_MAX_ROWS;
+function importBatches(rows) {
+    const encoder = new TextEncoder();
+    const parts = [];
+    let size = 2;
+    let entries = [];
+    function finish() {
+        if (entries.length)
+            parts.push(entries);
+        entries = [];
+        size = 2;
+    }
+    for (const row of rows) {
+        const json = JSON.stringify(row);
+        const length = encoder.encode(json).byteLength;
+        if (entries.length >= exports.IMPORT_MAX_ROWS || size + length + Number(entries.length > 0) > exports.IMPORT_MAX_BYTES)
+            finish();
+        size += length + Number(entries.length > 0);
+        entries.push(row);
+    }
+    finish();
+    return parts;
+}
+function importParts(rows, base = "converted-snippets") {
+    const parts = importBatches(rows);
+    const encoder = new TextEncoder();
+    return parts.map((batch, index) => ({
+        bytes: encoder.encode(JSON.stringify(batch)),
+        type: "application/json",
+        fileName: `${base}${parts.length === 1 ? "" : `-${index + 1}`}.json`,
+    }));
+}
+
+globalThis.SlashtypeReader = exports;
+})();
