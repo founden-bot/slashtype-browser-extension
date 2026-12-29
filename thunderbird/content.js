@@ -82,6 +82,9 @@
 
   /** The editable field a node is, or null: a text input or textarea, or a rich text editor (contenteditable). */
   function fieldOf(node) {
+    // Thunderbird 140 edits the whole document. The HTML element receives input and
+    // focus, but isContentEditable is false even while designMode is on.
+    if (inMail && document.designMode === "on" && document.body) return { kind: "rich", el: document.body };
     if (!node || node.nodeType !== 1) return null;
     const tag = node.tagName;
     if (tag === "TEXTAREA") return node.readOnly || node.disabled ? null : { kind: "value", el: node };

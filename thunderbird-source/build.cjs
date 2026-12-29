@@ -13,6 +13,7 @@ function sharedReader(name, files) {
 }
 const batching = sharedReader("SlashtypeParts", ["import-parts"]);
 const reader = sharedReader("SlashtypeReader", ["keywords", "import-quicktext", "import-parts"]);
+
 const dest = path.resolve(__dirname, "../thunderbird");
 fs.writeFileSync(path.join(dest, "reader.js"), reader);
 const bg = fs.readFileSync(path.join(__dirname, "background.js"), "utf8").replace('"__STORE__"', '"thunderbird-addons"');
