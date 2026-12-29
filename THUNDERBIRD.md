@@ -1,5 +1,7 @@
 # Using Quicktext replies in Thunderbird with Slashtype
 
+[Deutsch](THUNDERBIRD.de.md)
+
 Want to reuse plain-text replies in Thunderbird and a browser help desk? Test a single reply in an unsent draft before moving a library. Slashtype reads a Quicktext export locally. You can leave Quicktext installed and keep your original file.
 
 ## Try it with 12 support replies
