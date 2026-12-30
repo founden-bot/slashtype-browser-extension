@@ -1,5 +1,8 @@
 # Slashtype for the Browser and Thunderbird
 
+
+> **New Year 2027 offer (through January 31, 2027):** [Slashtype Personal Lifetime is **$19 once**](https://slashtype.co/deal/newyear?utm_source=github) instead of $39 (code `NEWYEAR27` applied automatically) — unlimited snippets across up to 5 Mac & Windows computers, no subscription. Teams: **$99/yr flat** for up to 10 computers ([Team Starter](https://slashtype.co/pricing?plan=team_starter_year&utm_source=github#plans)).
+
 > **Try live in your browser (zero install):** test `/keyword` expansion with Tab-filled `[blanks]` in the [Slashtype Playground](https://slashtype.co/playground?utm_source=github-browser-ext&utm_medium=readme&utm_campaign=browser-tryout), or drop your TextExpander / Raycast / Alfred / Espanso file into the [local browser importer](https://slashtype.co/import-snippets?utm_source=github-browser-ext&utm_medium=readme&utm_campaign=browser-tryout).
 
 - **Live on Google Workspace Marketplace (Gmail Add-on):** [Slashtype for Gmail](https://workspace.google.com/marketplace/app/slashtype_text_expander_and_canned_respo/531809974917) — 1-click canned responses in Gmail web & mobile, **compose-only permission (cannot read your mail)**, 20 free snippets with your Google account, 29 languages, synced to Mac, Windows & phones ([slashtype.co/gmail](https://slashtype.co/gmail?utm_source=github-readme)).
